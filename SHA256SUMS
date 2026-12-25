@@ -1,0 +1,17 @@
+d534e0d20256a89472d9c23badba3047315096d0d68f035fb38db75a21edfe4f  ./.gitignore
+8b505dcc3a1eaac42265480b685d474c63680122cba41dbd1212450a597976af  ./README.md
+bac9b1709db1e493264932155c8429b79e8e1e44769ac7e8183dd9a56a83a644  ./atlas.html
+733e592d7ca850b146c0a5b6715628ab8043114e225203bd86024b82833ca155  ./install.sh
+24c233f9eac7e2ae88d830bb0c83efa964c80c40265447d5dcec77391a129148  ./mac-test.sh
+cbfedd221b26d6a997463fac700ef7385f37ff600c26ccaa4a7c49083b69a4a9  ./publish-github.sh
+d498733d3b6ebf40301524bd89a083b76f9f190b403c811a6df441e98bfe1c2f  ./skills/smotr-design/SKILL.md
+43a43a54ea93ff702eaa1bdfda776b13f94f552e05c98c4c4a85b817f8dbc463  ./skills/smotr-design/agents/openai.yaml
+dad7dc1200ee2af285d6696fccf8c579176b3465f4717469c3e80868114825c5  ./skills/smotr-design/references/art-direction.md
+44629c1d9eb70614002aa5384bd37ab2dccc3acdfff20a103b35cbe0154394e9  ./skills/smotr-design/references/atlas.json
+326a5e25e170d050682f237fb539b588cd66cbef9613fc51461afc4e3aaddb8e  ./skills/smotr-design/references/calibration.md
+e90961a0e09691dd5d23d8d6675b067304e4156dc4a64dd45a9ce03487ce4d30  ./skills/smotr-design/references/index.md
+44fdb6654e26eeddbd2662a11843383db257b46234bc89c3edddd598fa50f5ba  ./skills/smotr-design/references/product-design.md
+75932bb5ffa06615bcb05057c9a1a440bb2599f018c9914e7cf4794a1f9cd003  ./skills/smotr-design/references/review.md
+e8b6bf449d58d06b1af2e896096a538d684b17fced521d67d4d83c454a295054  ./skills/smotr-design/scripts/atlas.py
+51946ca531e5cdd6f64d7133abb46e47cc080758f38aca048e968cf8d18fcbef  ./skills/smotr-design/scripts/studio.py
+dae57a918804ffc438eb3a74e08d03176fef79bece57c2d1f57ff9a018c9cbed  ./test-smotr.py

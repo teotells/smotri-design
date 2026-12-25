@@ -1,0 +1,63 @@
+#!/bin/bash
+# Optional. Creates only a NEW PRIVATE github.com repository.
+set -euo pipefail
+umask 077
+unset CDPATH GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_COMMON_DIR GIT_NAMESPACE
+export GH_HOST=github.com
+fail() { printf '%s\n' "$*" >&2; exit 1; }
+[ "$#" -le 1 ] || fail 'Вызови bash publish-github.sh или bash publish-github.sh --dry-run'
+mode=${1:-publish}
+case "$mode" in
+  publish|--dry-run) ;;
+  *) fail 'Вызови bash publish-github.sh или bash publish-github.sh --dry-run' ;;
+esac
+base=$(cd -P "$(dirname "$0")" && pwd -P)
+cd "$base"
+[ -f SHA256SUMS ] && [ ! -L SHA256SUMS ] || fail 'Нет списка контрольных сумм.'
+stage=$(mktemp -d "${TMPDIR:-/tmp}/smotr-github.XXXXXXXX")
+trap 'rm -rf "$stage"' EXIT
+trap 'exit 130' HUP INT TERM
+for dir in skills skills/smotr-design skills/smotr-design/agents skills/smotr-design/references skills/smotr-design/scripts; do
+  [ -d "$dir" ] && [ ! -L "$dir" ] || fail "Не найдена папка $dir или обнаружена ссылка"
+  mkdir -p "$stage/$dir"
+done
+skill=skills/smotr-design
+for path in README.md .gitignore install.sh mac-test.sh test-smotr.py publish-github.sh atlas.html SHA256SUMS \
+  "$skill/SKILL.md" "$skill/agents/openai.yaml" \
+  "$skill/scripts/atlas.py" "$skill/scripts/studio.py" \
+  "$skill/references/atlas.json" "$skill/references/art-direction.md" "$skill/references/product-design.md" \
+  "$skill/references/calibration.md" "$skill/references/index.md" "$skill/references/review.md"; do
+  [ -s "$path" ] && [ ! -L "$path" ] || fail "Не найден файл $path или обнаружена ссылка"
+  cp "$path" "$stage/$path"
+done
+cd "$stage"
+command -v shasum >/dev/null || fail 'Для проверки нужен shasum.'
+shasum -a 256 -c SHA256SUMS || fail 'Поставка изменена. Возьми исходную копию.'
+if [ "$mode" = --dry-run ]; then
+  printf '%s\n' 'Состав проверен. Файлы выше и SHA256SUMS готовы. Сетевых запросов не было.'
+  exit 0
+fi
+command -v git >/dev/null && git --version >/dev/null || fail 'Для публикации нужен Git.'
+command -v gh >/dev/null || fail 'Для публикации установи GitHub CLI с https://cli.github.com/ и повтори команду.'
+if ! gh auth status --hostname github.com >/dev/null 2>&1; then
+  gh auth login --hostname github.com --git-protocol https --web
+fi
+owner=$(gh api user --jq .login)
+case "$owner" in ''|*[!A-Za-z0-9-]*) fail 'Не удалось определить личный аккаунт GitHub.' ;; esac
+repo="$owner/smotr-design"
+if gh repo view "$repo" >/dev/null 2>&1; then
+  fail "https://github.com/$repo уже существует. Файлы в нём не изменены."
+fi
+printf 'Будет создан приватный репозиторий https://github.com/%s\n' "$repo"
+printf 'Проверь аккаунт. Для публикации напечатай его логин и нажми Enter. Для отмены нажми Enter.\n'
+IFS= read -r confirmed
+[ "$confirmed" = "$owner" ] || fail 'Публикация отменена.'
+git init -q
+git symbolic-ref HEAD refs/heads/main
+git add -f -- .
+git -c user.name='Smotr Design' -c user.email="$owner@users.noreply.github.com" -c commit.gpgSign=false commit -qm 'Smotr Design 1.0.0 for Codex'
+gh repo create "$repo" --private --source=. --remote=origin --push --description 'Смотр · Дизайн — арт-дирекция и проектирование интерфейсов в Codex'
+[ "$(gh repo view "$repo" --json visibility --jq .visibility)" = PRIVATE ] || fail "Проверь права доступа на https://github.com/$repo"
+[ "$(gh api "repos/$repo/commits/main" --jq .sha)" = "$(git rev-parse HEAD)" ] || fail "Проверь содержимое https://github.com/$repo"
+printf 'Готово. Приватный репозиторий https://github.com/%s\n' "$repo"
+printf '%s\n' 'Для доступа по ссылке добавь друга в Collaborators. Архив можно передать напрямую.'

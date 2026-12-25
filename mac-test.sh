@@ -1,0 +1,102 @@
+#!/bin/bash
+# Only exercise the package installer inside an isolated temporary HOME.
+set -euo pipefail
+unset CDPATH SMOTR_SKILLS_DIR
+umask 077
+here=$(cd -P "$(dirname "$0")" && pwd -P)
+input=${1:-}
+installer="$here/mac-install.sh"
+if [ ! -f "$installer" ]; then installer="$here/install.sh"; fi
+if [ -z "$input" ] && [ -d "$here/skills/smotr-design" ]; then input="$here/skills/smotr-design"; fi
+tmp_root=${TMPDIR:-$PWD}
+[ -d "$tmp_root" ] || tmp_root=$PWD
+scratch=$(mktemp -d "$tmp_root/smotr-test.XXXXXXXX")
+trap 'rm -rf "$scratch"' EXIT
+export HOME="$scratch/Дом с пробелами"
+release="$scratch/Новая поставка"
+source_dir="$release/skills/smotr-design"
+mkdir -p "$HOME" "$release/skills"
+cp "$installer" "$release/install.sh"
+if [ -n "$input" ]; then
+  [ ! -L "$input" ] && [ -d "$input" ] || exit 2
+  cp -R -P "$input" "$source_dir"
+else
+  mkdir -p "$source_dir"/{agents,references,scripts}
+  printf '%s\n' '---' 'name: smotr-design' '---' 'Temporary installer fixture' > "$source_dir/SKILL.md"
+  printf '%s\n' 'fixture' > "$source_dir/agents/openai.yaml"
+  printf '%s\n' '{}' > "$source_dir/references/atlas.json"
+  for part in references/art-direction.md references/product-design.md references/index.md references/review.md references/calibration.md scripts/atlas.py scripts/studio.py; do
+    printf '%s\n' '# fixture' > "$source_dir/$part"
+  done
+fi
+target="$HOME/.agents/skills/smotr-design"
+support="$HOME/Library/Application Support/Smotr Design"
+backups="$support/Backups"
+invoke() { /bin/bash "$release/install.sh" "$@" >"$scratch/last.log" 2>&1; }
+must_fail() { if invoke "$@"; then printf 'Unexpected success %s\n' "$*" >&2; exit 1; fi; }
+invoke --help
+must_fail --unexpected
+must_fail --check
+[ ! -e "$HOME/.agents" ]
+invoke --remove
+invoke
+invoke --check
+invoke
+[ ! -e "$backups" ]
+cmp "$target/SKILL.md" "$source_dir/SKILL.md"
+printf 'Личные изменения\n' >> "$target/SKILL.md"
+printf 'private\n' > "$target/my_notes.txt"
+must_fail --check
+printf 'Release 2\n' >> "$source_dir/SKILL.md"
+invoke
+invoke --check
+[ ! -f "$target/my_notes.txt" ]
+grep -q 'Личные изменения' "$backups"/*/smotr-design/SKILL.md
+grep -q 'private' "$backups"/*/smotr-design/my_notes.txt
+invoke
+[ "$(find "$backups" -name SKILL.md | wc -l | tr -d ' ')" = 1 ]
+mv "$source_dir/references/atlas.json" "$scratch/missing"
+must_fail
+[ -s "$target/references/atlas.json" ]
+mv "$scratch/missing" "$source_dir/references/atlas.json"
+ln -s "$source_dir/SKILL.md" "$source_dir/symbolic"
+must_fail
+rm "$source_dir/symbolic"
+ln -s "$scratch/no-such-file" "$target/dangling"
+must_fail
+must_fail --remove
+[ -L "$target/dangling" ]
+rm "$target/dangling"
+mkdir "$support/.install-lock"
+must_fail --remove
+rmdir "$support/.install-lock"
+invoke --check
+invoke --remove
+[ ! -e "$target" ]
+[ "$(find "$backups" -name SKILL.md | wc -l | tr -d ' ')" = 2 ]
+invoke --remove
+mkdir "$target"
+cp "$source_dir/SKILL.md" "$target"
+must_fail
+must_fail --remove
+cmp "$target/SKILL.md" "$source_dir/SKILL.md"
+mv "$target" "$scratch/foreign"
+ln -s "$scratch/foreign" "$target"
+must_fail
+must_fail --remove
+[ -L "$target" ]
+rm "$target"
+mv "$HOME/.agents" "$scratch/alternate"
+ln -s "$scratch/alternate" "$HOME/.agents"
+must_fail
+[ ! -e "$scratch/alternate/skills/smotr-design" ]
+rm "$HOME/.agents"
+export SMOTR_SKILLS_DIR="$HOME/Мои скиллы"
+invoke
+invoke --check
+[ -d "$SMOTR_SKILLS_DIR/smotr-design" ]
+invoke --remove
+[ ! -e "$SMOTR_SKILLS_DIR/smotr-design" ]
+export SMOTR_SKILLS_DIR="$HOME/Другие/../Тест"
+must_fail
+printf '%s\n' 'Smotr installer regression passed.'
