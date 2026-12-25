@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.jsonl
+smotr-answers*
+candidate.json
+atlas-offline.html
+.env
+.env.*
+*.tar.gz
