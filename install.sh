@@ -74,7 +74,7 @@ source_ok() {
   [ ! -e "$src/$marker" ] || fail 'В поставке обнаружена служебная метка прежней установки.'
   has_name "$src" || fail 'В поставке отсутствует SKILL.md с именем smotr-design.'
   local part
-  for part in agents/openai.yaml references/atlas.json references/art-direction.md references/product-design.md references/index.md references/review.md references/calibration.md scripts/atlas.py scripts/studio.py; do
+  for part in agents/openai.yaml references/atlas.json references/art-direction.md references/product-design.md references/index.md references/review.md references/calibration.md scripts/atlas.py scripts/studio.py scripts/design.py scripts/probe.js references/collection.json references/anchors.json references/styles.json references/kits.json references/studies.json references/screens.json references/catalog-notes.json references/gallery.html scripts/gallery.py references/web.md references/production.md references/evidence.md references/perception.md references/humanizer.md references/humanizer-LICENSE.txt scripts/copycheck.py references/books.json references/reading.md references/figma.md scripts/handoff.py; do
     [ -s "$src/$part" ] || fail "В поставке отсутствует или пуст файл $part"
   done
 }

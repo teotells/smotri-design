@@ -156,7 +156,7 @@ def search(rows, args):
 def render(row, short):
     first = f"[{row['id']}] {row['title']}"
     parts = [first, row["source"], row["category"], row["year"], row["status"]]
-    print(" · ".join(part for part in parts if part != "—"))
+    print(" — ".join(part for part in parts if part != "—"))
     if short:
         print("  Совпадения — " + ", ".join(row["matched"]))
         print("  Пример — " + (row.get("observation") or row["style"]))
@@ -172,7 +172,7 @@ def render(row, short):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Смотр · локальный указатель приёмов и источников")
+    parser = argparse.ArgumentParser(description="Смотр — локальный указатель приёмов и источников")
     sub = parser.add_subparsers(dest="cmd", required=True)
     find = sub.add_parser("search", help="Поиск по терминам, названиям и темам")
     find.add_argument("query", help="Например, 'админка фильтр таблица'")
@@ -193,6 +193,9 @@ def main():
             result = {"references": len(rows), "visual": sum(bool(r.get("imageUrl")) for r in rows),
                       "sources": dict(Counter(r["source"] for r in rows)),
                       "dimensions": len(data["dimensions"]), "tests": len(data["tests"])}
+            sys.dont_write_bytecode = True
+            from design import load, counters
+            result["collection"] = counters(load("collection"), load("studies"))
         elif args.cmd == "show":
             by_id = {r["id"]: r for r in rows}
             missing = [x for x in args.ids if key(x) not in by_id]
@@ -209,7 +212,7 @@ def main():
             print(json.dumps(result, ensure_ascii=False, indent=2))
         elif args.cmd == "dimensions":
             for x in result:
-                print(f"[{x['id']}] {x['dimension']} · {x['prompt']}")
+                print(f"[{x['id']}] {x['dimension']} — {x['prompt']}")
                 print("  " + " / ".join(x["options"]))
                 print("  Проверка — " + x["check"])
         elif not result:

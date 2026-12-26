@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; script-src 'self' file: 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Смотр — визуальный атлас</title>
+<style>
+:root{--ink:#1b1b19;--mute:#62615d;--line:#cecfc7;--paper:#f8f8f4;--red:#bd341c;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace;--book:Georgia,"Times New Roman",serif;--pad:clamp(16px,4vw,80px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,button,select,input{color:var(--ink);font:16px/1.4 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.015em}
+body{background:var(--paper);margin:0}
+body:has(dialog[open]){overflow:hidden}
+button,select,summary{cursor:pointer}
+button,select,input{background:transparent;border:0;padding:0;min-width:0}
+button,a{touch-action:manipulation}
+button:hover,a:hover,summary:hover{color:var(--red)}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid #1256ce;outline-offset:3px}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+.wrap{max-width:1820px;padding:0 var(--pad);margin:auto}
+header,.brand,nav,.heading,.finder,.tools,.readbar,.label,.meta,.pager,.palette,.rail,.search,.stack{display:flex;align-items:center}
+header{border-bottom:1px solid var(--ink);height:88px;gap:clamp(36px,7vw,148px)}
+.brand{font-size:34px;font-weight:700;letter-spacing:-.059em;gap:10px}
+.brand svg{width:46px;height:34px;color:#d3381e}
+nav{align-self:stretch;align-items:stretch;gap:clamp(24px,3vw,60px)}
+nav button{display:flex;align-items:center;gap:7px;position:relative;font-weight:500;color:var(--mute)}
+nav button[aria-pressed=true]{color:var(--ink)}
+nav button[aria-pressed=true]:after{content:'';position:absolute;bottom:-1px;width:100%;height:3px;background:var(--red)}
+nav small{font:11px var(--mono);margin-top:-9px;letter-spacing:-.04em}
+nav [aria-pressed=true] small{color:var(--red)}
+#about{margin-left:auto;min-height:40px;display:flex;align-items:center;gap:8px;font-size:14px}
+#about b{border:1.5px solid;border-radius:50%;width:19px;line-height:17px;font-family:var(--book);font-style:italic}
+.heading{justify-content:space-between;gap:24px;margin:44px 0 33px;align-items:flex-end}
+h1{font:normal clamp(54px,6vw,100px)/.99 var(--book);letter-spacing:-.049em;word-spacing:.045em}
+h1 em{font-weight:400;letter-spacing:-.052em}
+.search{width:33%;border-bottom:1px solid var(--ink);padding:11px 1px;gap:12px;margin-bottom:3px}
+.search:focus-within{border-color:var(--red)}
+.search input{flex:1;font-size:17px}
+.search input:focus-visible{outline:none}
+.search input::placeholder{color:var(--mute)}
+kbd{font:12px var(--mono);padding:2px 6px;border:1px solid var(--line);border-radius:4px}
+.tools{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px;gap:14px}
+.finder{gap:9px;flex-wrap:wrap}
+select,.toggle,.reset{font-size:14px;line-height:1.18;max-width:100%}
+select,.toggle{padding:11px 14px;border:1px solid var(--line);border-radius:5px;max-width:198px;text-overflow:ellipsis}
+select{padding-right:29px;appearance:none;background:linear-gradient(45deg, transparent 48%,currentColor 50% 62%,transparent 65%) right 16px center / 6px 6px no-repeat,linear-gradient(135deg,transparent 48%,currentColor 50% 62%,transparent 65%) right 12px center / 6px 6px no-repeat}
+select:hover,.toggle:hover{border-color:var(--ink)}
+select.on,.toggle[aria-pressed=true]{color:var(--paper);background-color:var(--ink);border-color:var(--ink)}
+.toggle{display:flex;align-items:center;gap:8px}
+.toggle svg,.meta svg{color:#cf3419;flex:none}
+.toggle[aria-pressed=true] svg{color:#ff8164}
+.reset{color:var(--red);text-decoration:underline;text-underline-offset:3px;min-height:40px;padding:0 6px}
+#count{white-space:nowrap;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px clamp(14px,1.6vw,32px);padding:23px 0 38px}
+.card{display:flex;flex-direction:column;text-align:left;align-items:stretch;gap:0;word-break:normal;overflow-wrap:anywhere}
+.frame{display:grid;place-items:center;width:100%;aspect-ratio:4/3;overflow:hidden;background:#ecece6;isolation:isolate;position:relative}
+.card .frame{background:color-mix(in srgb,var(--mat,#999) 16%,var(--paper))}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.frame:after{content:'';position:absolute;inset:0;border:1px solid rgb(0 0 0/.055);pointer-events:none}
+.meta{font-size:13px;line-height:1.3;color:var(--mute);gap:8px;margin:12px 0 5px}
+.meta .date{margin-left:auto;font:12px var(--mono)}
+.meta .source{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cardTitle{font-size:clamp(16px,1.24vw,21px);line-height:1.22;letter-spacing:-.025em;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card:hover .cardTitle{text-decoration:underline;text-underline-offset:3px}
+#grid.guides{grid-template-columns:repeat(3,minmax(0,1fr))}
+.guides .card{border-top:1px solid var(--line);padding-top:15px;gap:14px}
+.tools:has(#source[hidden]){border:0;padding:0}
+.tools:has(#source[hidden]):has(#kit[hidden]):has(#reset[hidden]){display:none}
+.guides .cardTitle{font:normal clamp(24px,2.1vw,34px)/1.05 var(--book);letter-spacing:-.032em;display:block}
+.guides p{font-size:15px;line-height:1.43;color:var(--mute)}
+.rail{justify-content:space-between;font:12px var(--mono);color:var(--mute)}
+.rail i{font:24px/1 Arial}
+.swatch{display:flex;height:106px}
+.swatch span:first-child{flex:5}
+.swatch span:nth-child(2){flex:3}
+.swatch span{display:flex;align-items:flex-end;flex:2;padding:9px;font:11px var(--mono);outline:1px solid rgb(0 0 0/.055);outline-offset:-1px}
+.stack{gap:3px}
+.stack .frame{flex:1;aspect-ratio:1}
+#empty{padding:12vh 0;text-align:center}
+#empty h2{font:36px var(--book);letter-spacing:-.04em}
+.pager{justify-content:center;gap:8px;margin:0 0 54px;flex-wrap:wrap}
+.pager button,.readbar button{min-width:40px;height:40px;border:1px solid var(--line);border-radius:4px;font-size:14px}
+.pager button[aria-current]{background:var(--ink);color:var(--paper)}
+.pager button:disabled,.readbar button:disabled{opacity:.3;cursor:default;color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:20px 0 35px;color:var(--mute);font-size:13px}
+dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(1080px,94vw);height:auto;max-width:none;max-height:91dvh;overscroll-behavior:contain;scrollbar-gutter:stable}
+dialog::backdrop{background:rgb(20 20 16/.55)}
+.readbar{position:sticky;top:0;background:var(--paper);z-index:2;border-bottom:1px solid var(--line);padding:10px 24px;gap:8px}
+#position{margin-right:auto;font:12px var(--mono);color:var(--mute)}
+.readbar button{font-size:23px;font-weight:400;line-height:1}
+#close{margin-left:12px;border-color:transparent}
+#content{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);align-items:start;gap:clamp(24px,3vw,50px);padding:32px}
+#content.solo{display:block;max-width:740px;margin:auto}
+dialog:has(.solo){width:min(760px,94vw)}
+#content article,#content aside{min-width:0;overflow-wrap:anywhere}
+#content aside{position:sticky;top:88px}
+#content .frame{background:transparent;aspect-ratio:auto;min-height:120px}
+#content .frame img{position:static;width:auto;max-width:100%;height:auto;max-height:42vh;min-width:min(100%,310px)}
+#content .frame:after{border:0}
+h2{font:normal clamp(30px,3vw,48px)/1.05 var(--book);letter-spacing:-.036em;text-wrap:balance}
+h3{font-size:21px;line-height:1.17;font-weight:500;letter-spacing:-.035em;margin:27px 0 10px}
+.label{color:var(--red);font:12px/1.45 var(--mono);letter-spacing:.015em;text-transform:uppercase;margin-bottom:12px}
+article p,.hint,aside p,.bodytext{margin:10px 0;line-height:1.47}
+.hint,aside p{font-size:14px;color:var(--mute)}
+.palette{margin:20px 0 8px;gap:0}
+.palette span{flex:1;font:11px/1 var(--mono);text-align:center;padding:32px 0 8px;outline:1px solid rgb(0 0 0/.055);outline-offset:-1px}
+dl{margin:6px 0 18px}
+dt{margin:17px 0 4px;font-size:14px;color:var(--mute)}
+dd{line-height:1.4}
+.measure{display:grid;grid-template-columns:auto minmax(0,1fr);font-size:14px;gap:5px 12px}
+.measure dt{margin:0}
+.measure dd{text-align:right}
+summary{padding:14px 0;list-style:none;display:flex;gap:8px;align-items:center;justify-content:space-between;line-height:1.25}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:21px;font-weight:400;line-height:1}
+details[open]>summary:after{content:'−'}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+details>dl>dt:first-child{margin-top:0}
+#content .jump{display:block;text-align:left;border-bottom:1px solid var(--line);padding:10px 0;width:100%}
+.jump:after{content:' ↗';color:var(--red)}
+article .original{display:inline-block;margin-top:12px;font-size:15px}
+.noimg{color:var(--mute);font:italic 20px var(--book)}
+@media(min-width:1580px){#grid:not(.guides){grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:1100px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}#grid.guides{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{align-items:flex-start}.search{width:40%}#count{padding-top:10px}.finder{gap:7px}}
+@media(max-width:850px),(max-height:670px){#content aside{position:static}}
+@media(max-width:800px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.heading{margin:30px 0 22px}.heading h1{font-size:48px}header{gap:28px;height:74px}.brand{font-size:29px}.brand svg{width:36px}#about span{display:none}#about{padding:10px 0 10px 8px}.tools{display:block}#count{display:block;font-size:13px}.finder select{max-width:190px}#content{grid-template-columns:1fr;gap:16px;padding:22px}#content .frame img{max-height:36dvh;min-width:min(100%,330px)}.readbar{padding:9px 18px}}
+@media(max-width:640px){
+header{height:auto;display:grid;grid-template-columns:1fr auto;gap:4px;padding-top:15px}
+nav{grid-column:1/-1;grid-row:2;gap:0;justify-content:space-between}
+nav button{min-height:48px;font-size:15px}
+.brand{font-size:30px}
+#about span{display:block}
+.heading{flex-direction:column;align-items:stretch;gap:12px;margin:22px 0 12px}
+.heading h1{font-size:clamp(41px,11.6vw,58px)}
+.search{width:100%;gap:10px}
+.search input{font-size:16px}
+kbd{display:none}
+.finder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.finder select,.toggle{width:100%;max-width:none;font-size:14px;padding-left:10px;min-height:44px}
+.toggle{justify-content:center;padding-right:10px;gap:6px}
+.tools{padding-bottom:12px}
+#grid{gap:23px 12px;padding:15px 0 26px}
+#grid.guides{grid-template-columns:1fr}
+.guides .card:first-child{border:0;padding-top:0}
+.guides .cardTitle{font-size:28px}
+.meta{font-size:12px;gap:4px;margin:8px 0 4px}
+.meta .date{display:none}
+.cardTitle{font-size:15px;line-height:1.25;-webkit-line-clamp:3}
+.pager{gap:4px;margin-bottom:28px}
+.pager button{min-width:36px;min-height:42px;font-size:13px}
+dialog,dialog:has(.solo){width:100%;max-height:100dvh;min-height:100dvh;margin:0}
+.readbar{padding:8px 15px}
+#position{font-size:11px}
+#close{margin-left:2px}
+#content{padding:16px 18px 46px}
+#content .palette{margin:13px 0}
+.palette span{font-size:10px;padding-top:24px}
+h2{font-size:31px}
+#empty h2{font-size:27px}
+}
+@media(prefers-reduced-motion:no-preference){button,a{transition:color .15s ease}.card .frame img{transition:transform .3s ease}.card:hover .frame img{transform:scale(1.035)}}
+#grid .book .rail{font-size:12px;color:var(--red)}
+#grid .book .cardTitle{font-size:clamp(22px,1.8vw,28px);line-height:1.14;text-wrap:pretty}
+#grid .book .spine{margin-top:auto;display:block;color:var(--mute);font-size:13px;padding-top:5px}
+#grid .book p{color:var(--ink)}
+#grid .book:hover .cardTitle{text-decoration-color:var(--red)}
+#content .reference{margin:10px 0 7px;border-top:1px solid var(--line);padding-top:13px;overflow-wrap:anywhere}
+#content .reference a{display:block;margin:5px 0 8px}
+#content .reference .jump{border:0;text-decoration:underline;text-underline-offset:3px;color:var(--red)}
+#content .reference small{font-size:14px;color:var(--mute)}
+#content .reference .thumb{width:104px;float:right;margin-left:16px}
+.reference:after{content:'';display:table;clear:both}
+@media(max-width:940px){nav{gap:20px}header{gap:22px}}
+@media(max-width:740px){nav{gap:15px}nav small{display:none}nav button{font-size:15px}header{gap:19px}}
+@media(max-width:640px){nav{gap:6px}}
+.meta .nshots{font:12px var(--mono);color:var(--red);flex:none}
+#content article h3{scroll-margin-top:86px}
+#content .extra{padding:18px 0 12px;border-top:1px solid var(--line)}
+#content .assetlinks{display:flex;flex-wrap:wrap;gap:0 18px;line-height:1.7}
+#content .extra img{display:block;max-width:100%;max-height:425px;width:auto;margin:12px auto 16px}
+#content .extra a{display:inline-block;margin:6px 0 0;text-underline-offset:3px}
+#content .extra figcaption{line-height:1.45}
+#content .extra .cap{color:var(--mute);font:13px/1.42 var(--mono)}
+#content .extra .label{display:block;text-transform:none;letter-spacing:0;font-size:16px;line-height:1.35;font-weight:500}
+#content .readmore{display:block;color:var(--red);font-size:15px;padding-top:12px;text-align:left;text-decoration:underline;text-underline-offset:4px}
+.frame.described{display:flex;align-items:center;text-align:left;padding:clamp(10px,1.5vw,25px);background:#efeee8;color:var(--ink);border-top:8px solid var(--accent,var(--red))}
+.description{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;font:normal clamp(15px,1.45vw,25px)/1.15 var(--book);overflow-wrap:anywhere}
+#content .description{-webkit-line-clamp:unset}
+@media(max-width:580px){.description{-webkit-line-clamp:4;font-size:14px;line-height:1.15}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand"><svg viewBox="0 0 48 32" fill="none" aria-hidden="true"><path d="M2 16Q24 -10 46 16Q24 42 2 16Z" stroke="currentColor" stroke-width="3.5"/><circle cx="24" cy="16" r="9" fill="currentColor"/><circle cx="27" cy="13" r="2.7" fill="var(--paper)"/></svg>Смотр</div>
+<nav aria-label="Разделы" id="tabs"></nav>
+<button id="about" aria-label="Как читать атлас"><b aria-hidden="true">i</b><span>Как читать атлас</span></button>
+</header>
+<main>
+<div class="heading"><h1 id="heading"></h1>
+<label class="search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8.5" cy="8.5" r="6.7"/><path d="M13.5 13.5L19 19"/></svg><input type="search" id="query" autocomplete="off" aria-label="Поиск" aria-keyshortcuts="/"><kbd>/</kbd></label>
+</div>
+<section class="tools" aria-label="Фильтры">
+<div class="finder">
+<select id="source" aria-label="Источник"></select>
+<select id="kind" aria-label="Тип работы"></select>
+<select id="element" aria-label="Элемент"></select>
+<select id="shots" aria-label="Дополнительные кадры"></select>
+<select id="group" aria-label="Раздел библиотеки" hidden></select>
+<select id="kit" aria-label="Кит"></select>
+<button class="toggle" aria-pressed="false" id="reviewed"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 3Q4 2 8 4Q12 2 15 3V14Q12 13 8 15Q4 13 1 14Z M8 4V15"/></svg>С разбором</button>
+<button class="reset" id="reset" hidden>Сбросить</button>
+</div>
+<output id="count" aria-live="polite"></output>
+</section>
+<div id="grid"></div>
+<div id="empty" hidden><h2>Совпадений нет</h2><button class="reset">Показать всё</button></div>
+<div class="pager" role="navigation" aria-label="Страницы"></div>
+</main>
+<footer id="foot"></footer>
+</div>
+<dialog aria-labelledby="detailtitle" id="panel">
+<div class="readbar"><span id="position"></span><button id="prev" aria-label="Предыдущая запись">←</button><button id="next" aria-label="Следующая запись">→</button><button id="close" aria-label="Закрыть" autofocus>×</button></div>
+<div id="content"></div>
+</dialog>
+<script src="library.js"></script>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+function el(tag,text='',cls=''){
+  const node=document.createElement(tag);
+  if(cls)node.className=cls;
+  if(text!=='')node.textContent=text;
+  return node;
+}
+function button(text,fn,cls){
+  const b=el('button',text,cls);b.onclick=fn;return b;
+}
+const grid=by('grid'),panel=by('panel'),content=by('content'),query=by('query'),
+      pager=document.querySelector('.pager'),filters=['source','kind','element','kit','group','shots'].map(by);
+const fmt=n=>n.toLocaleString('ru-RU');
+const norm=s=>String(s).toLowerCase().replaceAll('ё','е').replace(/[_–—-]/g,' ');
+const cleanColor=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#eeeeee';
+const options=(id,title,items)=>by(id).replaceChildren(new Option(title,''),...items.map(([k,v])=>new Option(v,k)));
+const index=(rows)=>new Map(rows.map(r=>[r.id,r]));
+function palette(colors,compact=false){
+  const node=el('span','',compact?'swatch':'palette');
+  for(const c of colors.map(cleanColor)){
+    const chip=el('span',c);
+    chip.style.background=c;
+    const [r,g,b]=c.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);
+    chip.style.color=.2126*r+.7152*g+.0722*b>.179?'#111':'#fff';
+    node.append(chip);
+  }
+  return node;
+}
+function frame(w){
+  const box=el('span','','frame');
+  if(w.palette?.length)box.style.setProperty("--mat",cleanColor(w.palette[0]));
+  function missing(){box.replaceChildren(el('span','Без кадра','noimg'))}
+  const local=!window.SMOTR.mode;
+  const external=window.SMOTR.mode==='online'&&w.image?.startsWith('https:')&&!/\.(mp4|webm|pdf)\b/i.test(w.image);
+  const preview=()=>{
+    const note=window.SMOTR.studies[w.id]?.seen||w.medium||w.title;
+    const body=el('span',note,'description');
+    if(w.palette?.[0])box.style.setProperty('--accent',cleanColor(w.palette[0]));
+    box.replaceChildren(body);box.classList.add('described');
+  };
+  if(w.image && !local && !external)preview();
+  else if(w.image&&/^[\w-]+$/.test(w.id)){
+    const img=el('img');
+    img.alt='';img.loading='lazy';img.decoding='async';img.onerror=missing;
+    img.referrerPolicy='no-referrer';img.onerror=preview;img.src=external?w.image:'frames/'+w.id+'.jpg';box.append(img);
+  }else missing();
+  return box;
+}
+function list(source,labels,cls=''){
+  const dl=el('dl','',cls);
+  for(const [key,title] of Object.entries(labels)){
+    if(source[key]!==undefined&&source[key]!==null&&source[key]!=='')dl.append(el('dt',title),el('dd',source[key]));
+  }
+  return dl;
+}
+function start({works,kits,styles,facets,studies,books,screens={},catalogNotes={}}){
+  const roles={screen:'Экран или макет интерфейса',fragment:'Фрагмент интерфейса',graphic:'Графика или фотография',diagram:'Схема или разбор процесса',presentation:'Презентация дизайна или носитель'};
+  const extras=new Map(Object.entries(screens)),notes=new Map(Object.entries(catalogNotes));
+  const hasShot=(key,what)=>{
+    if(!what)return true;
+    const pics=extras.get(key)?.pictures||[];
+    if(what==='none')return notes.has(key);
+    if(what==='all')return pics.length>0;
+    if(what==='pair')return pics.length===2;
+    if(what==='motion')return pics.some(p=>Number.isFinite(p.at));
+    return pics.some(p=>p.role===roles[what]);
+  };
+  options('shots','Все кадры',[['all','С дополнительными кадрами'],['pair','С парой кадров'],...Object.entries(roles),['motion','С отметкой времени'],['none','Только описание']]);
+  const kitIndex=index(kits),studyIndex=new Map(Object.entries(studies)),facetIndex=new Map(Object.entries(facets));
+  const section={works:['Работы','Атлас','работ','Работа, приём, деталь или ID'],kits:['Киты','Дизайн','по задаче','Поиск по задачам и форматам'],styles:['Стили','Библиотека','стилей','Поиск по стилям и приёмам'],books:['Книги','Книги','в работе','Автор, книга, вопрос или ID']};
+  const groups={studio:'Издательство Студии',books:'Дизайн и UX',kovodstvo:'Ководство'};
+  const byWork=new Map(), workId=index(works);
+  for(const b of books){
+    b.name=b.sources[0].title;
+    for(const s of b.sources)if(workId.has(s.id))byWork.set(s.id,b);
+  }
+  options('group','Все разделы',Object.entries(groups));
+  const field=id=>facetIndex.get(id)?.name;
+  const strings=new Map();
+  for(const w of works){
+    const extra=extras.get(w.id);
+    const lines=extra?[...extra.pictures.flatMap(p=>[p.role,p.seen]),extra.mind,extra.transfer,extra.test]:[];
+    strings.set(w,norm([...lines,...Object.values(notes.get(w.id)||{}),w.id,w.title,w.year,w.source,w.source.replace(/[_ ]/g,''),w.kind,w.award,w.medium,w.layout,...Object.values(studyIndex.get(w.id)||{}),...w.details.map(field),...w.kits.map(k=>kitIndex.get(k)?.name)].join(' ')));
+  }
+  for(const x of [...kits,...styles])strings.set(x,norm([x.name,x.tags,x.id].join(' ')));
+  for(const b of books)strings.set(b,norm([b.id,b.topic,b.basis,b.apply,b.test,groups[b.group],...b.sources.flatMap(s=>[s.id,s.title,s.level]),...b.kits.map(k=>kitIndex.get(k)?.name)].join(' ')));
+  // Обложки первого разворота чередуют масштаб, материал и тип носителя.
+  const lead=['AW8C3D73E74','LE5913','AW124A5FCB4','AG009BBAB0C','AW9F2EE570B','AWCE3ECE288','LE5918','CP82EB075D1','AW9C2B04DCC','LE5911','AWCE3F07966','WGBFEF04A42'];
+  const first=new Map(lead.map((k,i)=>[k,i]));
+  const sources=new Map(),rank=new Map(),rounds=new Map();
+  for(const w of works){
+    sources.set(w.source,1+(sources.get(w.source)||0));
+    if(first.has(w.id)){rank.set(w,first.get(w.id));continue}
+    const tier=studyIndex.has(w.id)?1:w.image?2:3;
+    const key=tier+'-'+w.source;
+    const round=rounds.get(key)||0;
+    rank.set(w,tier*(works.length+lead.length)+round);
+    rounds.set(key,round+1);
+  }
+  const featured=['book-artdir','grid','kov-136','book-forms','cyrillic','kov-188','book-color','symbol','kov-171','book-writing','lighting','kov-78'];
+  const shelf=featured.map(id=>books.find(v=>v.id===id)).filter(Boolean).concat(books.filter(v=>!featured.includes(v.id)));
+  const rows={works:works.slice().sort((a,b)=>rank.get(a)-rank.get(b)),kits,styles,books:shelf};
+  const entries=new Map();
+  for(const [mode,items] of Object.entries(rows)){
+    for(const [i,x] of items.entries())entries.set(mode==='works'?x.id:mode+'-'+x.id,{mode,x,num:i+1});
+  }
+  const size=48;
+  let mode='works',result=[],page=0,viewing=null;
+  for(const key of ['source','kind']){
+    const values=[...new Set(works.map(w=>w[key]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
+    options(key,key==='source'?'Все источники':'Все типы',values.map(v=>[v,v]));
+  }
+  options('element','Все элементы',[...facetIndex].map(([k,f])=>[k,f.name]).sort((a,b)=>a[1].localeCompare(b[1],'ru')));
+  options('kit','Все киты',kits.map(x=>[x.id,x.name]));
+  for(const [key,[title]] of Object.entries(section)){
+    const tab=button(title,()=>change(key));
+    tab.dataset.tab=key;
+    tab.append(el('small',fmt(rows[key].length)));
+    by('tabs').append(tab);
+  }
+  function change(key,kit=''){
+    mode=key;
+    const [,title,second,placeholder]=section[key];
+    by('heading').replaceChildren(title+' ',el('em',second));query.placeholder=placeholder;
+    for(const tab of by('tabs').children)tab.setAttribute('aria-pressed',tab.dataset.tab===mode);
+    for(const f of filters) f.hidden=f.id==='group'?mode!=='books':mode!=='works' && !(['styles','books'].includes(mode)&&f.id==='kit');
+    by('reviewed').hidden=mode!=='works';
+    by('foot').textContent=mode==='books'?'Число в разделе означает количество разборов. Для каждого указан доступный источник. Применение и проверку предлагает «Смотр».':mode==='works'?'Значок книги отмечает разбор. Число с плюсом показывает дополнительные кадры. Признаки миниатюры определены автоматически.':mode==='kits'?'Каждый кит объединяет структуру, элементы, поведение и проверку на сложном сценарии.':'Палитры показывают фон, текст и акцент. Проверь контраст в конечном макете.';
+    reset(kit);
+  }
+  function reset(kit=''){
+    query.value='';for(const f of filters) f.value='';by('kit').value=kit;
+    by('reviewed').setAttribute('aria-pressed','false');filter();
+  }
+  function filter(){
+    const terms=norm(query.value).trim().split(/\s+/).filter(Boolean);
+    const [source,kind,facet,kit,kindOfBook,shots]=filters.map(f=>f.value);
+    for(const f of filters){
+      f.classList.toggle('on',!!f.value);
+      f.title=f.selectedOptions[0]?.text||'';
+    }
+    const reviewed=by('reviewed').getAttribute('aria-pressed')==='true';
+    const active=!!(terms.length||source||kind||facet||kit||reviewed||kindOfBook||shots);
+    result=rows[mode].filter(x=>(!source||x.source===source)&&(!kind||x.kind===kind)&&
+      (!facet||x.details.includes(facet))&&(!kit||(x.kits||x.fits).includes(kit))&&
+      hasShot(x.id,shots)&&(!kindOfBook||x.group===kindOfBook)&&(!reviewed||studyIndex.has(x.id))&&terms.every(t=>strings.get(x).includes(t)));
+    by('reset').hidden=!active;
+    by('count').textContent=active?fmt(result.length)+' из '+fmt(rows[mode].length):
+      (mode==='works'?'Источников в атласе — '+fmt(sources.size):mode==='kits'?'Подбор по типу задачи':mode==='books'?fmt(books.length)+' разборов':'Подбор по характеру');
+    by('empty').hidden=!!result.length;
+    showPage(0);
+  }
+  for(const f of filters)f.onchange=filter;
+  by('reviewed').onclick=e=>{
+    const b=e.currentTarget;
+    b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');filter();
+  };
+  query.oninput=filter;
+  document.querySelectorAll('.reset').forEach(b=>b.onclick=()=>reset());
+  function card(x){
+    const key=mode==='works'?x.id:mode+'-'+x.id;
+    const b=button('',()=>openKey(key),'card');
+    b.title=x.title||x.name;
+    if(mode==='works'){
+      const meta=el('span','','meta');
+      meta.append(el('span',x.source,'source'));
+      if(studyIndex.has(x.id)){
+        const icon=by('reviewed').firstElementChild.cloneNode(true);
+        icon.setAttribute('aria-hidden','false');icon.setAttribute('aria-label','Есть разбор');
+        meta.append(icon);
+      }
+      if(extras.has(x.id)){
+        const count=extras.get(x.id).pictures.length;
+        const plus=el('span','+'+count,'nshots');plus.setAttribute('aria-label','Дополнительных кадров '+count);meta.append(plus);
+      }
+      if(x.year)meta.append(el('span',x.year,'date'));
+      b.append(frame(x),meta,el('span',x.title,'cardTitle'));
+    }else{
+      const rail=el('span',String(entries.get(key).num).padStart(2,'0'),'rail');rail.append(el('i','↗'));
+      b.append(rail);
+      if(mode==='books'){
+        b.classList.add('book');rail.firstChild.textContent=groups[x.group];
+        b.append(el('span',x.name,'cardTitle'),el('p',x.basis),el('span',x.sources[0].level+(x.sources.length>1?'  + '+(x.sources.length-1):''),'spine'));return b;
+      }
+      if(mode==='styles') b.append(palette(x.palette,true));
+      else{
+        const related=rows.works.filter(w=>w.image&&w.kits.includes(x.id));
+        const samples=[...related.filter(w=>w.kits[0]===x.id),...related.filter(w=>w.kits[0]!==x.id)].slice(0,3);
+        if(samples.length>1){
+          const stack=el('span','','stack');
+          stack.append(...samples.map(frame));b.append(stack);
+        }
+      }
+      b.append(el('span',x.name,'cardTitle'),el('p',x.goal||x.composition));
+    }
+    return b;
+  }
+  function showPage(n,jump=false){
+    page=n;grid.classList.toggle('guides',mode!=='works');
+    grid.replaceChildren(...result.slice(n*size,(n+1)*size).map(card));
+    pager.replaceChildren();
+    const pages=Math.ceil(result.length/size);
+    if(pages>1){
+      const add=(label,idx,title)=>{
+        const b=button(label,()=>showPage(idx,true));
+        b.setAttribute('aria-label',title);
+        b.disabled=idx<0||idx>=pages;
+        if(idx===page)b.setAttribute('aria-current','page');
+        pager.append(b);
+      };
+      add('←',n-1,'Предыдущая страница');
+      const middle=Math.min(pages-3,Math.max(2,n));
+      let prev=-1;
+      for(const i of [...new Set([0,middle-1,middle,middle+1,pages-1])].filter(i=>i>=0&&i<pages)){
+        if(i>prev+1)pager.append(el('span','…'));
+        add(String(i+1),i,'Страница '+(i+1));prev=i;
+      }
+      add('→',n+1,'Следующая страница');
+    }
+    if(jump){grid.firstChild?.focus({preventScroll:true});window.scrollTo(0,0)}
+  }
+  function openKey(key,replace=false){
+    if(replace)history.replaceState(null,'','#'+key);
+    else history.pushState(null,'','#'+key);
+    sync();
+  }
+  function dismiss(){
+    history.replaceState(null,'',location.href.split('#')[0]);sync();
+  }
+  const jumpTo=(key,text)=>button(text,()=>openKey(key),'jump');
+  function linkTo(url,title){
+    const a=el('a',title);a.target='_blank';a.rel='noopener noreferrer';
+    try{const u=new URL(url);if(u.protocol==='https:')a.href=u.href}catch{}
+    return a;
+  }
+  function showExtra(w,article){
+    const group=extras.get(w.id),note=notes.get(w.id);
+    if(note){
+      article.append(el('h3','Текстовая заметка'),list(note,{basis:'По источнику',boundary:'Граница вывода',mind:'Гипотеза для новой задачи',transfer:'Как применить',test:'Как проверить'}),linkTo(note.source,'Источник сведений ↗'));
+    }
+    if(!group)return;
+    const timed=group.pictures.some(p=>Number.isFinite(p.at));
+    const title=el('h3',timed?'Кадры из анимации':'Внутри кейса');title.tabIndex=-1;
+    const go=button('Перейти к дополнительным кадрам',()=>{title.scrollIntoView({block:'start'});title.focus({preventScroll:true})},'readmore');
+    article.querySelector('h3')?.before(go);
+    article.append(title,el('p',timed?'Время приблизительное. Показаны отдельные состояния ролика.':'Порядок иллюстраций не подтверждает переходы в самом продукте.','hint'));
+    group.pictures.forEach((pic,i)=>{
+      const f=el('figure','','extra');
+      const at=Number.isFinite(pic.at)?' / около '+String(pic.at).replace('.',',')+' с':'';
+      f.append(el('div','Кадр '+(i+1)+at,'cap'),el('div',pic.role,'label'));
+      const external=window.SMOTR.mode==='online'&&pic.url.startsWith('https:')&&!/\.(mp4|webm|pdf)\b/i.test(pic.url);
+      if((!window.SMOTR.mode||external)&&/^[a-z0-9_-]+[.]jpg$/i.test(pic.file)){
+        const img=el('img');img.alt='';img.decoding='async';
+        img.onerror=()=>img.replaceWith(el('p','Кадр недоступен локально. Используй ссылку на публикацию.','hint'));
+        img.referrerPolicy='no-referrer';img.src=external?pic.url:'screens/'+pic.file;f.append(img);
+      }
+      f.append(el('figcaption',pic.seen));
+      const links=el('div','','assetlinks');
+      links.append(linkTo(pic.source,'К публикации ↗'));
+      if(pic.url!==pic.source)links.append(linkTo(pic.url,Number.isFinite(pic.at)?'Ролик ↗':'Исходное изображение ↗'));
+      f.append(links);
+      article.append(f);
+    });
+    article.append(list(group,{mind:'Гипотеза о восприятии',transfer:'Как перенести в проект',test:'Как проверить'}));
+  }
+  function workDetail(w,article){
+    const aside=el('aside');
+    if(w.image){
+      aside.append(frame(w));
+      if(w.palette.length)aside.append(palette(w.palette));
+      const measures=el('details');
+      measures.open=matchMedia('(min-width:801px)').matches;
+      measures.append(el('summary','Измерения миниатюры'),list({...w,tone:w.tone+' / 255',chroma:w.chroma+' / 255',edges:w.edges+'%'},{
+        tone:'Светлота',chroma:'Размах каналов RGB',edges:'Доля резких границ',focus:'Больше всего границ'
+      },'measure'));
+      aside.append(measures);
+    }else aside.append(el('p','Есть только запись в каталоге. Изображение не оценивалось.'));
+    content.prepend(aside);
+    article.append(el('p',[w.kind,w.year,w.award].filter(Boolean).join(' / '),'hint'));
+    try{
+      const url=new URL(w.url);
+      if(['https:','http:'].includes(url.protocol)){
+        const a=el('a',w.url.endsWith('/timeline/')?'Открыть хронологию ↗':'Открыть оригинал ↗','original');
+        a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';article.append(a);
+      }
+    }catch{}
+    if(window.SMOTR.mode&&w.image)article.append(el('br'),linkTo(w.image,'Кадр у автора ↗'));
+    const study=studyIndex.get(w.id);
+    if(study){
+      article.append(el('h3','Разбор кадра'),list(study,{
+        seen:'Наблюдение',mind:'Гипотеза о восприятии',transfer:'Как перенести приём',limit:'Где он может подвести',test:'Как проверить'
+      }));
+    }
+    showExtra(w,article);
+    if(w.image){
+      article.append(el('h3','Элементы кадра'));
+      if(w.medium||w.layout)article.append(el('p',[w.medium,w.layout].filter(Boolean).join(' / ')));
+      article.append(el('p','Элементы отмечены автоматически. Возможные реакции зрителя — гипотезы для проверки.','hint'));
+      for(const key of w.details){
+        const f=facetIndex.get(key);if(!f)continue;
+        const block=el('details');
+        block.append(el('summary',f.name),list(f,{mind:'Как может восприниматься',risk:'Риск',test:'Проверка'}));
+        article.append(block);
+      }
+    }
+    const reading=byWork.get(w.id);
+    if(reading)article.append(el('h3','Книга в работе'),jumpTo('books-'+reading.id,reading.apply));
+    if(w.kits.length) article.append(el('h3','Киты по задаче'));
+    for(const id of w.kits)if(kitIndex.has(id))article.append(jumpTo('kits-'+id,kitIndex.get(id).name));
+  }
+  function bookDetail(x,article){
+    article.append(el('p',groups[x.group],'hint'),list(x,{basis:'Основание',apply:'Что попробовать',test:'Как проверить'}));
+    article.append(el('h3','Источники'),el('p','Применение и проверка предложены «Смотром». В названиях сохранены издания и форматы.','hint'));
+    for(const s of x.sources){
+      const box=el('div','','reference');
+      const work=workId.get(s.id);
+      if(work){
+        const image=frame(work);image.classList.add('thumb');box.append(image);
+      }
+      box.append(el('small',s.level+' / '+s.id));
+      for(const [i,link] of [s.url,...(s.more||[])].entries()){
+        if(!/^https:\/\//.test(link))continue;
+        const label=i===0?s.title:link.includes('w3.org')?'Как проверить размер по WCAG 2.2':link.endsWith('.pdf')?'Открытый фрагмент PDF '+(s.more.length>1?i:''):'Дополнительный материал';
+        const a=el('a',label+' ↗');a.href=link;a.target='_blank';a.rel='noopener noreferrer';box.append(a);
+      }
+      if(work)box.append(jumpTo(work.id,'Посмотреть разбор обложки'));
+      article.append(box);
+    }
+    article.append(el('h3','Подходящие киты'));
+    for(const id of x.kits)if(kitIndex.has(id))article.append(jumpTo('kits-'+id,kitIndex.get(id).name));
+  }
+  function guideDetail(x,article){
+    if(x.fits){
+      article.append(palette(x.palette),el('p','Фон / Текст / Акцент','hint'),
+        list(x,{composition:'Композиция',type:'Типографика',color:'Цвет',material:'Материал',motion:'Движение и статика',mobile:'Малый формат',perception:'Гипотеза о восприятии',avoid:'Ограничение'}),el('h3','Подходящие киты'));
+      for(const id of x.fits)if(kitIndex.has(id))article.append(jumpTo('kits-'+id,kitIndex.get(id).name));
+      const examples=window.SMOTR.anchors?.[x.id]||[];
+      if(examples.length)article.append(el('h3','На что посмотреть'));
+      for(const v of examples){
+        const work=works.find(w=>w.id===v.id);
+        if(work) article.append(jumpTo(v.id,work.title),el('p',v.why));
+      }
+    }else{
+      article.append(el('p',x.goal),list(x,{structure:'Композиция',components:'Состав',states:'Состояния',signature:'Характерная деталь',small:'Малый формат',behavior:'Гипотеза о поведении',check:'Как проверить'}));
+      for(const key of ['works','books','styles']){
+        const count=rows[key].filter(w=>(w.kits||w.fits).includes(x.id)).length;
+        if(count)article.append(button(section[key][0]+' ('+fmt(count)+')',()=>{dismiss();change(key,x.id);window.scrollTo(0,0)},'jump'));
+      }
+    }
+  }
+  function about(article){
+    article.append(el('p','В коллекции '+fmt(works.length)+' работ. Для '+fmt(works.filter(x=>x.image).length)+' есть ссылки на иллюстрации. Значком книги отмечены индивидуальные разборы ('+studyIndex.size+').'),
+      el('h3','Внутри кейсов'),el('p','У '+fmt(extras.size)+' записей есть дополнительные разборы. Всего в них '+fmt([...extras.values()].reduce((n,x)=>n+x.pictures.length,0))+' изображений. Выбери формат кадра в фильтре. Число со знаком плюс показывает, сколько дополнительных кадров в карточке. Отдельные публикации и концепты могут относиться к одному продукту.'),
+      el('h3','Коллекция по источникам'),
+      list(Object.fromEntries([...sources].map(([s,n])=>[s,fmt(n)])),Object.fromEntries([...sources.keys()].map(s=>[s,s])),'measure'),
+      el('h3','Как читать разборы'),el('p','Наблюдение относится к изображению. Раскрой элемент кадра, чтобы увидеть гипотезу о восприятии, возможный риск и способ проверки. Проверка рабочего сценария требует доступа к самому продукту.'),
+      el('h3','Книги в работе'),el('p','В библиотеке '+fmt(books.length)+' практических разборов по открытым материалам. Полнота источника указана у каждой ссылки. Среди 127 проектов издательства и 62 позиций магазина есть переиздания, другие форматы и один отменённый проект. Отдельно учтены 160 позиций онлайн-оглавления «Ководства» и 31 разбор по другим работам.'),
+      el('h3','Что измерено'),el('p','Палитра и показатели вычислены по уменьшенному изображению. Светлота отражает средний тон, размах каналов RGB — выраженность цвета. Границы указывают на перепады тона. Они не измеряют внимание человека.'),
+      el('h3','Как пользоваться'),el('p','Подбери кит по задаче, затем открой совместимые стили или примеры работ. Для исходных материалов перейди по ссылке на сайт автора. Используй приёмы, сохраняя права авторов на изображения.'),
+      el('h3','Клавиатура'),el('p','Клавиша / переводит фокус в поиск. Стрелки влево и вправо листают записи. Escape закрывает просмотр.'));
+  }
+  function sync(){
+    const key=location.hash.slice(1),info=entries.get(key);
+    if(!info&&key!=='about'){if(panel.open)panel.close();viewing=null;return}
+    const article=el('article'),heading=el('h2',info?(info.x.title||info.x.name):'Как читать атлас');
+    heading.id='detailtitle';
+    content.classList.toggle('solo',info?.mode!=='works');
+    content.replaceChildren(article);
+    viewing=null;
+    if(info){
+      const {mode:m,x}=info;
+      const group=m===mode&&result.includes(x)?result:rows[m];
+      const pos=group.indexOf(x);
+      viewing={group,pos,mode:m};
+      by('position').textContent=fmt(pos+1)+' / '+fmt(group.length);
+      by('prev').disabled=pos<=0;by('next').disabled=pos===group.length-1;
+      article.append(el('span',(x.source||section[m][0])+' / '+x.id,'label'),heading);
+      if(m==='works')workDetail(x,article);else if(m==='books')bookDetail(x,article);else guideDetail(x,article);
+    }else{
+      by('position').textContent='СМОТР';
+      article.append(heading);about(article);
+    }
+    by('next').hidden=by('prev').hidden=!info;
+    if(!panel.open)panel.showModal();
+    panel.scrollTop=0;
+  }
+  function step(by){
+    if(!viewing)return;
+    const item=viewing.group[viewing.pos+by];
+    if(item)openKey(viewing.mode==='works'?item.id:viewing.mode+'-'+item.id,true);
+  }
+  by('prev').onclick=()=>step(-1);
+  by('next').onclick=()=>step(1);
+  by('close').onclick=dismiss;by('about').onclick=()=>openKey('about');
+  panel.oncancel=e=>{e.preventDefault();dismiss()};
+  panel.onclick=e=>{
+    if(e.target!==panel)return;
+    const r=panel.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss();
+  };
+  window.addEventListener('hashchange',sync);
+  window.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(panel.open){
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+    }else if(e.key==='/'&&document.activeElement!==query){e.preventDefault();query.focus()}
+  });
+  change(entries.get(location.hash.slice(1))?.mode||'works');sync();
+}
+if(window.SMOTR)start(window.SMOTR);
+else by('heading').textContent='Рядом с альбомом нужен файл library.js';
+</script>
+</body>
+</html>

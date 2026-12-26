@@ -42,6 +42,192 @@ class SmotrCLI(unittest.TestCase):
     def search(self, *args):
         return self.cli("atlas", "search", *args, "--json")
 
+    def test_editor(self):
+        text=(SKILL / "references/humanizer.md").read_text(encoding="utf-8")
+        self.assertIn("humanizer.md",(SKILL / "SKILL.md").read_text(encoding="utf-8"))
+        self.assertIn("Embedded",text)
+        for i in range(1,27):
+            self.assertIn("\n%d. "%i,text)
+        pairs=[line.split("|")[2:4] for line in text.splitlines() if line.startswith("| ")][1:]
+        self.assertEqual(len(pairs),12)
+        good=[dict(before=x.strip(),after=y.strip()) for x,y in pairs]
+        good.append(dict(before="Цена 1 590 ₽ в месяц",after="1 590 ₽ в месяц",keep=["в месяц"]))
+        self.assertEqual(self.cli("copycheck",self.write("copy.json",good))["issues"],[])
+        original="Оплата до 12:00. За {{name}} 15,90 ₽ в день. https://example.org/a"
+        bad=[dict(before=original,after=original.replace(x,y),keep=["до","в день"]) for x,y in
+             [("до","с"),("12:00","12:30"),("{{name}}","{{id}}"),("₽","$"),("в день","в год"),
+              ("15,90","1590"),("org/a","org/b")]]
+        res=subprocess.run([sys.executable,"-B",str(SKILL/"scripts/copycheck.py")],
+                           input=json.dumps(bad),capture_output=True,text=True,timeout=15)
+        self.assertEqual(res.returncode,1)
+        self.assertEqual([x["block"] for x in json.loads(res.stdout)["issues"]],list(range(1,len(bad)+1)))
+        for data in [[],{},[{"before":"A","after":"B","keep":["X"]}]]:
+            self.cli("copycheck",self.write("error.json",data),failure=True)
+
+    def test_figma_handoff(self):
+        self.assertIn("references/figma.md",(SKILL / "SKILL.md").read_text(encoding="utf-8"))
+        meta={"fileKey":"ExampleOnly", "version":"112", "scope":"Каталог", "behavior":"Из списка к товару",
+              "frames":[dict(nodeId="11:2",width=390,state="Список"),dict(nodeId="11:3",width=1440,state="Список")]}
+        original=self.write("frames.json",meta)
+        out=self.cli("handoff","review",original)
+        self.assertFalse(out["canImplement"])
+        self.assertEqual(len(out["frames"]),2)
+        self.assertIn("node-id=11-2",out["frames"][0])
+        fixture=dict(decision="approved",by="fixture",source="test",digest=out["digest"])
+        accepted=self.write("decision.json",fixture)
+        self.assertTrue(self.cli("handoff","check",original,accepted)["canImplement"])
+        for wrong in [dict(fixture,by=""),dict(fixture,source=""),dict(fixture,digest=None)]:
+            self.cli("handoff","check",original,self.write("bad.json",wrong),failure=True)
+        changes=[dict(meta,fileKey="another"),dict(meta,version="113"),dict(meta,frames=meta["frames"][:1]),
+                 dict(meta,behavior="Сразу к оплате"),dict(meta,scope="Магазин"),
+                 dict(meta,frames=[dict(meta["frames"][0],width=375), meta["frames"][1]])]
+        for d,decision in [(v,fixture) for v in changes]+[(meta,dict(fixture,decision="waiting")),(meta,{})]:
+            res=subprocess.run([sys.executable,"-B",str(SKILL/"scripts/handoff.py"),"check",
+                                str(self.write("changed.json",d)),str(self.write("no.json",decision))],
+                               capture_output=True, text=True, timeout=10)
+            self.assertEqual(res.returncode,1)
+            self.assertFalse(json.loads(res.stdout)["canImplement"])
+        for wrong in [{},dict(meta,fileKey="example.org/x"),dict(meta,frames=[]),
+                      dict(meta,frames=meta["frames"]*2),dict(meta,frames=[dict(meta["frames"][0],width=True)]),
+                      dict(meta,frames=[dict(meta["frames"][0],nodeId="task")])]:
+            self.cli("handoff","review",self.write("missing.json",wrong),failure=True)
+
+    def test_book_coverage(self):
+        rows=json.loads((SKILL/"references/books.json").read_text(encoding="utf-8"))
+        self.assertEqual(len({r["id"] for r in rows}),213)
+        self.assertEqual(len(rows),213)
+        sources=[s for r in rows for s in r["sources"]]
+        self.assertEqual(len({s["id"] for s in sources}),len(sources))
+        self.assertTrue(all(s["level"] and s["title"] and s["url"].startswith("https://") for s in sources))
+        self.assertEqual(sum(len(s.get("more",[]))for s in sources if s["id"].startswith("LE")),45)
+        for stem,n in (("LE",127),("ST",62),("K",160),("B-",31)):
+            self.assertEqual(sum(s["id"].startswith(stem)for s in sources),n)
+        for r in rows:
+            self.assertTrue(all(r[k] for k in ("apply","test","basis","topic","kits","sources")))
+        for q,target in [("K168","kov-168"),("LE4747","grid"),("Мюллер-Брокманн","grid"),
+                         ("ошибка формы","book-forms"),("Rocket Surgery","book-rocket")]:
+            self.assertEqual(self.cli("design","books",q,"--json","--limit",1)[0]["id"],target)
+        self.assertFalse(self.cli("design","books","NoSuchTextxyz","--json"))
+        self.cli("design","books","--limit",0,failure=True)
+        self.assertEqual(len(self.cli("design","books","--group","studio","--limit",100,"--json")),78)
+
+    def test_local_collection(self):
+        def data(name):
+            return json.loads((SKILL / "references" / (name + ".json")).read_text(encoding="utf-8"))
+        d=data("collection")
+        kits, styles, notes, anchors=map(data,("kits","styles","studies","anchors"))
+        ids={w["id"]:w for w in d["works"]}
+        self.assertEqual(len(ids),len(d["works"]))
+        self.assertGreaterEqual(len(ids),7300)
+        self.assertGreaterEqual(len(notes),5500)
+        self.assertTrue(set(notes)<=set(ids))
+        self.assertEqual(set(anchors),{s["id"] for s in styles})
+        picked=[r["id"]for pair in anchors.values()for r in pair]
+        self.assertEqual(len(set(picked)),2*len(styles))
+        self.assertTrue(all(ids[k]["image"] for k in picked))
+        kid={k["id"]for k in kits}
+        for k in kid:
+            self.assertGreaterEqual(sum(k in s["fits"]for s in styles),2)
+        for row in d["works"]:
+            self.assertTrue(row["title"] and row["url"].startswith("https://"))
+            self.assertTrue(set(row["kits"])<=kid,row["id"])
+            self.assertTrue(set(row["details"])<=set(d["facets"]))
+            self.assertEqual(bool(row["image"]),bool(row["details"]))
+        self.assertEqual(sum(not w["image"]for w in ids.values()),2)
+        for n in notes.values():
+            self.assertEqual(set(n),{"seen","mind","transfer","limit","test"})
+            self.assertTrue(all(v.strip()for v in n.values()))
+        def luminance(hex_color):
+            rgb=[int(hex_color[i:i+2],16)/255 for i in (1,3,5)]
+            return sum(t*(x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4)
+                       for x,t in zip(rgb,(.2126,.7152,.0722)))
+        for s in styles:
+            self.assertTrue(set(s["fits"])<=kid)
+            bg,fg,accent=map(luminance,s["palette"])
+            for value in (fg,accent):
+                self.assertGreaterEqual((max(bg,value)+.05)/(min(bg,value)+.05),4.5)
+        self.assertEqual(self.cli("design","stats"),self.cli("atlas","stats")["collection"])
+
+    def test_gallery(self):
+        target=self.work/"smotr.html"
+        self.cli("gallery",target,raw=True)
+        doc=target.read_text(encoding="utf-8")
+        self.assertIn("window.SMOTR=",doc)
+        self.assertNotIn('src="library.js"',doc)
+        self.assertNotIn('img-src https:',doc)
+        self.assertIn('"mode":"text"',doc)
+        self.cli("gallery",target,failure=True,raw=True)
+        self.assertEqual(target.read_text(encoding="utf-8"),doc)
+        self.cli("gallery",self.work/"a.exe",failure=True,raw=True)
+        target.unlink()
+        self.cli("gallery",target,"--online",raw=True)
+        self.assertIn("img-src https:",target.read_text(encoding="utf-8"))
+        target.unlink()
+
+    def test_extra_screens(self):
+        def read(name):
+            return json.loads((SKILL/"references"/(name+".json")).read_text(encoding="utf-8"))
+        more=read("screens")
+        ids={w["id"] for w in read("collection")["works"] if w["image"]}
+        self.assertTrue(set(more)<=ids)
+        self.assertGreaterEqual(len(more),10)
+        stats=self.cli("design","stats")
+        self.assertEqual(stats["extra_projects"],len(more))
+        self.assertEqual(stats["extra_frames"],sum(len(g["pictures"]) for g in more.values()))
+        self.assertEqual(stats["catalog_notes"],2)
+        seen=set()
+        for k,row in more.items():
+            self.assertIn(len(row["pictures"]),[1,2],k)
+            self.assertTrue(all(row[t].strip() for t in ("mind","test","transfer")),k)
+            for p in row["pictures"]:
+                self.assertRegex(p["file"],"^"+k+r"-[12]\.jpg$")
+                self.assertNotIn(p["file"],seen)
+                seen.add(p["file"])
+                self.assertTrue(p["source"].startswith("https://") and p["url"].startswith("https://"))
+                self.assertTrue(p["seen"] and p["role"])
+                if "at" in p:self.assertGreaterEqual(p["at"],0)
+        a,b,c=self.cli("design","show","LE953","LE3217","LE3257","--json")
+        self.assertIn("выбор даты",a["extra"]["transfer"])
+        for x in [b,c]:
+            self.assertTrue(x["catalog_note"]["boundary"])
+            self.assertFalse(x["study"] or x["frame"] or x["extra"])
+        for opt in [["--screen"],["--frame-type","fragment"],["--pair"],["--extra"]]:
+            result=self.cli("design","find","--source","lebedev",*opt,"--limit",3,"--json")
+            self.assertTrue(result)
+            for r in result:
+                self.assertTrue(r["extra"]["pictures"])
+                if opt[0]=="--screen":self.assertIn("Экран или макет интерфейса",r["extra_roles"])
+                if opt[0]=="--pair":self.assertEqual(len(r["extra_roles"]),2)
+                if opt[0]=="--frame-type":self.assertIn("Фрагмент интерфейса",r["extra_roles"])
+        self.cli("design","find","--screen","--frame-type","graphic",failure=True)
+
+    def test_local_design_plans(self):
+        examples=[("афиша выставки стекла","culture"),("упаковка кофе","packaging"),
+                  ("логотип школы","brand"),("TMA мобильное приложение","mobile"),
+                  ("админка очереди заявок","admin"),("checkout СБП оплата","checkout"),
+                  ("news email newsletter","email"),("личный кабинет","service"),
+                  ("dashboard for bank finance","data"),("интернет-магазин кофе премиум","commerce")]
+        for q,k in examples:
+            w=self.cli("design","plan",q,"--json")
+            self.assertEqual(w["kit"]["id"],k,q)
+            self.assertIn("Figma",w["workflow"])
+            self.assertEqual(len({s["id"]for s in w["directions"]}),2)
+            self.assertGreaterEqual(len(w["references"]),2)
+            self.assertEqual(len({b["group"] for b in w["reading"]}),2)
+            self.assertTrue(all(k in b["kits"] and b["test"] for b in w["reading"]))
+            self.assertTrue(all(k in s["fits"] for s in w["directions"]))
+        self.assertIn("кофе",w["references"][0]["title"].lower())
+        other=self.cli("design","plan",q,"--variant",2,"--json")
+        self.assertNotEqual(w["directions"][0]["id"],other["directions"][0]["id"])
+        example=self.cli("design","show","pc04","le3217","--json")
+        self.assertTrue(example[0]["study"]["mind"])
+        self.assertFalse(example[1]["elements"])
+        found=self.cli("design","find","--source","awwwards","--detail","headline","--studied","--json")
+        self.assertTrue(found and all(r["study"] and r["source"]=="Awwwards" for r in found))
+        self.cli("design","show","bogus",failure=True)
+        self.cli("design","find","--limit",0,failure=True)
+        self.cli("design","plan","$$$$",failure=True)
+
     def test_atlas_completeness(self):
         db = self.db
         rows = db["references"]

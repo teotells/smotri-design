@@ -26,7 +26,7 @@ for path in README.md .gitignore install.sh mac-test.sh test-smotr.py publish-gi
   "$skill/SKILL.md" "$skill/agents/openai.yaml" \
   "$skill/scripts/atlas.py" "$skill/scripts/studio.py" \
   "$skill/references/atlas.json" "$skill/references/art-direction.md" "$skill/references/product-design.md" \
-  "$skill/references/calibration.md" "$skill/references/index.md" "$skill/references/review.md"; do
+  "$skill/references/calibration.md" "$skill/references/index.md" "$skill/references/review.md" "$skill/scripts/design.py" "$skill/scripts/probe.js" "$skill/references/collection.json" "$skill/references/anchors.json" "$skill/references/styles.json" "$skill/references/kits.json" "$skill/references/studies.json" "$skill/references/screens.json" "$skill/references/catalog-notes.json" "$skill/references/gallery.html" "$skill/scripts/gallery.py" "$skill/references/web.md" "$skill/references/production.md" "$skill/references/evidence.md" "$skill/references/perception.md" "$skill/references/humanizer.md" "$skill/references/humanizer-LICENSE.txt" "$skill/scripts/copycheck.py" "$skill/references/books.json" "$skill/references/reading.md" "$skill/references/figma.md" "$skill/scripts/handoff.py"; do
   [ -s "$path" ] && [ ! -L "$path" ] || fail "Не найден файл $path или обнаружена ссылка"
   cp "$path" "$stage/$path"
 done
@@ -55,8 +55,8 @@ IFS= read -r confirmed
 git init -q
 git symbolic-ref HEAD refs/heads/main
 git add -f -- .
-git -c user.name='Smotr Design' -c user.email="$owner@users.noreply.github.com" -c commit.gpgSign=false commit -qm 'Smotr Design 1.0.0 for Codex'
-gh repo create "$repo" --private --source=. --remote=origin --push --description 'Смотр · Дизайн — арт-дирекция и проектирование интерфейсов в Codex'
+git -c user.name='Smotr Design' -c user.email="$owner@users.noreply.github.com" -c commit.gpgSign=false commit -qm 'Smotr Design for Codex'
+gh repo create "$repo" --private --source=. --remote=origin --push --description 'Смотр. Дизайн — арт-дирекция и проектирование интерфейсов в Codex'
 [ "$(gh repo view "$repo" --json visibility --jq .visibility)" = PRIVATE ] || fail "Проверь права доступа на https://github.com/$repo"
 [ "$(gh api "repos/$repo/commits/main" --jq .sha)" = "$(git rev-parse HEAD)" ] || fail "Проверь содержимое https://github.com/$repo"
 printf 'Готово. Приватный репозиторий https://github.com/%s\n' "$repo"

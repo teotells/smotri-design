@@ -9,6 +9,7 @@ installer="$here/mac-install.sh"
 if [ ! -f "$installer" ]; then installer="$here/install.sh"; fi
 if [ -z "$input" ] && [ -d "$here/skills/smotr-design" ]; then input="$here/skills/smotr-design"; fi
 tmp_root=${TMPDIR:-$PWD}
+tmp_root=${tmp_root%/}
 [ -d "$tmp_root" ] || tmp_root=$PWD
 scratch=$(mktemp -d "$tmp_root/smotr-test.XXXXXXXX")
 trap 'rm -rf "$scratch"' EXIT
@@ -25,7 +26,7 @@ else
   printf '%s\n' '---' 'name: smotr-design' '---' 'Temporary installer fixture' > "$source_dir/SKILL.md"
   printf '%s\n' 'fixture' > "$source_dir/agents/openai.yaml"
   printf '%s\n' '{}' > "$source_dir/references/atlas.json"
-  for part in references/art-direction.md references/product-design.md references/index.md references/review.md references/calibration.md scripts/atlas.py scripts/studio.py; do
+  for part in references/art-direction.md references/product-design.md references/index.md references/review.md references/calibration.md scripts/atlas.py scripts/studio.py scripts/design.py scripts/probe.js references/collection.json references/anchors.json references/styles.json references/kits.json references/studies.json references/screens.json references/catalog-notes.json references/gallery.html scripts/gallery.py references/web.md references/production.md references/evidence.md references/perception.md references/humanizer.md references/humanizer-LICENSE.txt scripts/copycheck.py references/books.json references/reading.md references/figma.md scripts/handoff.py; do
     printf '%s\n' '# fixture' > "$source_dir/$part"
   done
 fi
