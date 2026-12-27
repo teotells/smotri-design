@@ -23,7 +23,7 @@ INTENT = {
     "checkout": r"\bcheckout|оплат|оформлени\w+ заказ|платежн\w+ форм|корзин",
     "commerce": r"каталог|маркетплейс|карточк\w+ товар|\bмагазин\b|интернет магазин|e ?commerce|\bpdp\b",
     "admin": r"админ|кабинет оператора|канбан|очеред\w* (?:заяв|заказ|обращ|тикет)|\bcrm\b|back ?office",
-    "data": r"дашборд|график(?:и|а|ов)?\b|диаграмм|инфографик|визуализаци\w+ данн|dashboard|аналитическ\w+ панел",
+    "data": r"дашборд|\bграфик(?:и|а|ов)?\b|\bдиаграмм|инфографик|визуализаци\w+ данн|dashboard|аналитическ\w+ панел",
     "mobile": r"\btma\b|mini ?app|мобильн\w+ прилож|telegram|телеграм",
     "signage": r"навигаци\w+ (?:в|по|для|аэропорт|музе)|вывеск|wayfinding|указател",
     "packaging": r"упаковк|этикетк|packag|label design",
@@ -37,7 +37,7 @@ INTENT = {
     "icons": r"иконк|пиктограмм|icon set",
     "ai": r"чат ?бот|(?:ии|ai) (?:ассистент|помощник|агент|поиск)|ai assistant|ии ассистент|\bllm\b|copilot",
     "immersive": r"\bwebgl\b|\b3d\b|иммерсив|\bvr\b",
-    "motion": r"моуш|анимац|motion",
+    "motion": r"моуш|анимац|анимир\w*|motion|\banimat\w*|\b(?:gsap|scrolltrigger|lottie|rive|microinteractions?|transitions?|видеоплеер\w*|микровзаимодейств\w*)\b",
     "education": r"\bурок|обучен|тренажер|онбординг|\blms\b",
     "game": r"\bигр(?:а|ы|у)\b|игрово|\bhud\b|аркад|геймдизайн",
     "editor": r"\beditor\b|редактор(?!ск)|конструктор|артборд",
@@ -185,6 +185,7 @@ def counters(db, studies):
     types = Counter(pic["role"] for entry in extras.values() for pic in entry["pictures"])
     return {"extra_projects":len(extras),"extra_frames":sum(types.values()),"extra_types":dict(types),
             "catalog_notes":len(load("catalog-notes")),"works":len(w),"frames":sum(bool(x["image"]) for x in w),"studies":len(studies),
+            "motion":load("motion")["summary"],
             "sources":dict(Counter(x["source"] for x in w)), "kits":len(load("kits")),
             "routes":sum(len(x["routes"]) for x in load("kits")), "styles":len(load("styles")), "elements":len(db["facets"]), "reading_rules":len(load("books"))}
 
@@ -217,6 +218,8 @@ def rank(db, studies, query, source="", kit=None, visual=False, authored=False, 
          extra=False, frame_type=None, pair=False, prefer_screens=False):
     q = terms(query)
     query_key = norm(query)
+    if re.search(r"\b(?:выбор\w* дат\w*|выбрать дат\w*|date ?picker|date range)\b",query_key):
+        q = {"календарь","calendar","datepicker"}
     extras = load("screens")
     src = norm(source).replace(" ","")
     rows=[]
@@ -343,7 +346,7 @@ def directions(args,kits,styles,db,studies):
     by_id={w["id"]:w for w in db["works"]}
     valid={v["id"] for v in styles} | {r["id"] for k in kits for r in k["routes"]}
     blocked={value.upper() if value.upper() in by_id else value.lower() for value in args.avoid}
-    unknown=blocked-valid-set(by_id)
+    unknown=blocked-valid-set(by_id)-set(getattr(args,"views",()))
     if unknown:
         raise ValueError("Неизвестные исключения — "+", ".join(sorted(unknown)))
     options=proposals(args,q,primary,styles,blocked)
@@ -411,6 +414,90 @@ def directions(args,kits,styles,db,studies):
 
 
 
+# A small control needs its own composition. A film title is rarely useful here.
+INTERACTION_STYLES = {
+    "scroll":"newsprint atlas cinema diagrams", "hover":"swiss clinical devices native",
+    "drag":"native devices swiss industrial", "menu":"swiss clinical newsprint native",
+    "switch":"native ledger clinical devices", "dialog":"clinical swiss native paper",
+    "page":"architecture gallery newsprint swiss", "gallery":"gallery newsprint cinema architecture",
+    "layout":"swiss ledger native console", "reveal":"stilllife grotesk cinema construct",
+    "type":"grotesk newsprint brutal construct", "vector":"monogram diagrams industrial deco",
+    "loading":"native industrial clinical diagrams", "data":"ledger diagrams console swiss",
+    "feedback":"clinical native devices swiss", "form":"clinical swiss native ledger",
+    "physics":"devices diagrams exploded playful", "scene":"stilllife exploded cinema industrial",
+    "media":"cinema console newsprint devices", "ambient":"architecture paper generative glass",
+}
+
+
+def interaction_layouts(result, move, args):
+    """Adapt three alternatives to a single named interaction, respecting explicit style choices."""
+    omit = set(result["excluded"])
+    preferred = {"route":"atlas diagrams swiss native", "quotes":"newsprint swiss gallery paper",
+                 "swatch":"stilllife gallery industrial clinical", "logo":"monogram grotesk construct deco",
+                 "copy":"native console swiss clinical", "scrub":"devices console native swiss"}
+    keys = preferred.get(move.get("action"),INTERACTION_STYLES[move["topic"]])
+    pool = [k for k in keys.split() if k not in omit]
+    styles = {s["id"]:s for s in load("styles")}
+    for key in styles:
+        if len(pool)>=3:break
+        if key not in omit and key not in pool:pool.append(key)
+    choices = rotate(pool, args.variant-1)
+    if args.style:
+        choices = [args.style]+[k for k in choices if k!=args.style]
+    layouts = move.pop("layouts")
+    if len(layouts)<3:
+        raise ValueError("Оставь минимум три компоновки выбранного взаимодействия.")
+    refs, studies = [], load("studies")
+    works = {w["id"]:w for w in load("collection")["works"]}
+    for option, key, layout in zip(result["directions"], choices, layouts):
+        route = dict(layout, adapted=True, styles=[key])
+        option.update(styles[key], route=route, composition=layout["scene"], mobile=layout["narrow"])
+        option["fits"] = sorted(set(option["fits"]) | {"motion"})
+        # Poster metrics and subject-specific instructions do not transfer to a small control.
+        if move["topic"] in {"form","dialog","drag","hover","feedback","switch","menu","loading","data","media","layout"} or move.get("action") in {"icon","scroll-progress","cursor"}:
+            option.update(option["control"])
+        if key=="kinetic" and move["mode"]=="static":
+            option.update(name="Выразительный набор", material="Возьми одну неподвижную фазу с отчётливым рисунком слова.")
+        for ref in rotate(load("anchors")[key], args.variant-1):
+            rid = ref["id"]
+            if rid not in omit:
+                refs.append(dict(card(works[rid],studies), why=layout["name"]+". "+ref["why"],
+                                 analysis=studies[rid], extra=more(rid)))
+                break
+    result["references"] = refs
+
+
+def apply_motion(result, args, motion):
+    """Keep the proposed layout, action and reduced version in the same brief."""
+    kit = result["kit"]
+    options = result["directions"]
+    move = motion.plan(args.query, kit["id"], args.view or options[0]["route"]["id"], stack=args.stack,
+                       variant=args.variant, reduced=args.reduced, pinned=bool(args.route),
+                       exclude=[k for k in result["excluded"] if k in args.views])
+    result["motion"] = move
+    if not move:
+        for option in options:
+            option["motion"] = "Статичная композиция."
+        return
+    still = move["mode"] == "static"
+    focused = kit["id"] == "motion" and not args.route and bool(move.get("layouts"))
+    if focused or (still and kit["id"] == "motion"):
+        # The motion section below already includes the question, test and constraint.
+        result["kit"] = dict(id=kit["id"], name=move["name"], structure=move["anchor"],
+                             components="Исходное состояние, управление, результат и объяснение изменения.")
+    if focused:
+        interaction_layouts(result, move, args)
+    for option in options:
+        if still and not focused:
+            route = option["route"]
+            scene = motion.data()["routes"][route["id"]]
+            route.update(scene=scene["reduced"], verify="Проверь действие и результат без анимации.")
+            for name in ("sample","look"):
+                route.pop(name, None)
+        if still or focused or motion.payment(norm(args.query)):
+            option["motion"] = move.get("sequence", move["reduced"])
+
+
 LABELS = dict(name="Название",goal="Цель",structure="Структура",components="Состав",states="Состояния",
  signature="Деталь",small="Малый формат",check="Проверка",behavior="Гипотеза",composition="Композиция",
  type="Типографика",color="Цвет",material="Материал",motion="Движение",mobile="Адаптация",avoid="Граница",
@@ -420,7 +507,7 @@ LABELS = dict(name="Название",goal="Цель",structure="Структу�
 def print_route(r):
     print("\n["+r["id"]+"]",r["name"])
     for k,title in [("when","Подходит, когда"),("scene","Композиция"),("narrow","Малый формат"),("verify","Проба")]:
-        print(title,"—",r[k])
+        if k in r:print(title,"—",r[k])
     if "sample" in r:
         print("Пример ["+r["sample"]+"]",r["look"])
 
@@ -458,6 +545,8 @@ def print_card(r):
 def main():
     p=argparse.ArgumentParser(description="Локальная коллекция, разбор по деталям и направления дизайна")
     kits,styles=load("kits"),load("styles")
+    sys.dont_write_bytecode=True
+    import motion
     sub=p.add_subparsers(dest="cmd",required=True)
     for name in ("kits","styles","stats","plan","find","show","books"):
         c=sub.add_parser(name)
@@ -470,6 +559,8 @@ def main():
             c.add_argument("--group",choices=["studio","books","kovodstvo"])
             c.add_argument("--limit",type=int,default=4)
         if name=="plan":
+            c.add_argument("--stack",choices=motion.STACKS,help="Стек для примеров анимации")
+            c.add_argument("--reduced",action="store_true",help="Режим без пространственного движения")
             c.add_argument("--style",choices=[s["id"]for s in styles])
             c.add_argument("--avoid",action="append",default=[],metavar="ID",help="Исключить стиль, композицию или работу по ID. Флаг можно повторить.")
             c.add_argument("--route",help="Первой показать конкретную композицию выбранного кита")
@@ -514,12 +605,24 @@ def main():
             result=[dict(card(x,studies),analysis=studies.get(x["id"]),extra=more(x["id"]))
                     if expanded else card(x,studies) for x in hits[:a.limit]]
         else:
-            try:result=directions(a,kits,styles,db,studies)
+            try:
+                a.views=motion.layouts()
+                a.view=a.route if a.route in a.views else None
+                if a.view:
+                    if a.kit and a.kit!="motion":p.error("Компоновка взаимодействия относится к набору motion.")
+                    a.kit,a.route="motion",None
+                if not a.route and not a.kit:
+                    a.kit=motion.kit_for(a.query,a.stack)
+                result=directions(a,kits,styles,db,studies)
+                apply_motion(result,a,motion)
             except ValueError as error:p.error(str(error))
     if a.json or a.cmd=="stats":print(json.dumps(result,ensure_ascii=False,indent=2))
     elif a.cmd in ("kits","styles"):
         if a.id:
             describe(result)
+            if result.get("control"):
+                print("\nВ компактном элементе")
+                describe(result["control"])
             for route in result.get("routes",[]):
                 print_route(route)
         else:
@@ -538,6 +641,7 @@ def main():
             print("Набор —",s["type"])
             print("Материал —",s["material"])
             print("Ограничение —",s["avoid"])
+        motion.print_plan(result["motion"])
         for r in result["references"]:print_card(r)
         for b in result["reading"]:print_book(b,True)
         print("\n"+result["check"])

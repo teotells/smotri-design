@@ -29,6 +29,25 @@ def string(obj, name):
     return value
 
 
+def validate_motion(tracks, nodes):
+    if not isinstance(tracks, list):
+        raise ValueError("Для motion нужен список переходов.")
+    for item in tracks:
+        if not isinstance(item, dict):
+            raise ValueError("Переход должен быть объектом.")
+        for name in ("from", "to"):
+            if string(item, name) not in nodes:
+                raise ValueError("Переход выходит за предъявленный набор фреймов.")
+        for name in ("trigger", "anchor", "change", "interrupt", "reduced"):
+            string(item, name)
+        if ("driver" in item) == ("durationMs" in item):
+            raise ValueError("Укажи длительность durationMs или источник движения driver.")
+        if "driver" in item:
+            string(item, "driver")
+        elif type(item["durationMs"]) is not int or item["durationMs"] < 0:
+            raise ValueError("Для durationMs нужны целые миллисекунды от нуля.")
+
+
 def review(manifest):
     key = string(manifest, "fileKey")
     if not re.fullmatch(r"[A-Za-z0-9_-]+", key):
@@ -52,10 +71,15 @@ def review(manifest):
         if href in urls:
             raise ValueError("Повтор фрейма " + node)
         urls.append(href)
+    if "motion" in manifest:
+        validate_motion(manifest["motion"], {f["nodeId"] for f in frames})
     digest = sha256(json.dumps(manifest, sort_keys=True, ensure_ascii=False, allow_nan=False,
                                separators=(",", ":")).encode("utf-8")).hexdigest()
-    return {"digest": digest, "version": manifest["version"], "scope": manifest["scope"],
-            "frames": urls, "state": "awaiting_approval", "canImplement": False}
+    result = {"digest": digest, "version": manifest["version"], "scope": manifest["scope"],
+              "frames": urls, "state": "awaiting_approval", "canImplement": False}
+    if "motion" in manifest:
+        result["motion"] = manifest["motion"]
+    return result
 
 
 def check(manifest, decision):

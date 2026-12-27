@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline CLI regression tests. Run with python3 -B test-smotri.py [path/to/smotri-design]."""
 import json
+from collections import Counter
 import importlib.util
 from types import SimpleNamespace
 from pathlib import Path
@@ -148,7 +149,7 @@ class SmotriCLI(unittest.TestCase):
         self.assertEqual([v["block"] for v in issues],[1,2,3])
         self.assertTrue(all(x["code"]=="decorative-arrow" for x in issues))
         self.cli("copycheck",self.write("bad-role.json",[dict(original[0],control="true")]),failure=True)
-        for name in ("gallery.html","compare.html"):
+        for name in ("gallery.html","compare.html","movement.html"):
             self.assertNotRegex((SKILL/"references"/name).read_text(encoding="utf-8"),r"[\u2190-\u2199\u2794\u279c\u27a1]")
         self.assertIn("decorative-arrow",(SKILL/"scripts/probe.js").read_text(encoding="utf-8"))
         self.assertIn("без декоративных стрелок",self.cli("design","plan","сайт отеля","--json")["actions"])
@@ -180,6 +181,332 @@ class SmotriCLI(unittest.TestCase):
                       dict(meta,frames=meta["frames"]*2),dict(meta,frames=[dict(meta["frames"][0],width=True)]),
                       dict(meta,frames=[dict(meta["frames"][0],nodeId="task")])]:
             self.cli("handoff","review",self.write("missing.json",wrong),failure=True)
+
+    @staticmethod
+    def motion():
+        spec = importlib.util.spec_from_file_location("smotri_motion", SKILL / "scripts/motion.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def test_motion_library(self):
+        data = self.motion().data()
+        stats = self.cli("motion", "stats")
+        self.assertEqual(stats, data["summary"])
+        items = data["items"]
+        ids = {r["id"]:r for r in items}
+        self.assertEqual(len(ids), len(items))
+        self.assertEqual(len(items), stats["records"])
+        urls = [url for r in items for url in r["urls"].values()]
+        self.assertEqual(len(set(urls)), len(urls))
+        self.assertEqual(len(urls), stats["links"])
+        self.assertTrue(all(url.startswith("https://") for url in urls))
+        self.assertEqual(Counter(r["source"] for r in items), stats["source"])
+        self.assertEqual(Counter(k for r in items for k in r["urls"]), stats["links_by_stack"])
+        families = Counter(r.get("family",r["id"]) for r in items)
+        self.assertEqual(len(families), stats["groups"])
+        self.assertEqual(sum(n>1 for n in families.values()), stats["multistack"])
+        reviewed = [r for r in items if "study" in r]
+        self.assertGreaterEqual(len(reviewed), 1317)
+        self.assertEqual(len(reviewed), stats["studies"])
+        self.assertEqual(Counter(r["sample"]["stack"] for r in reviewed), stats["reviewed_stack"])
+        self.assertEqual(Counter(r["sample"]["method"] for r in reviewed), stats["method"])
+        self.assertEqual(Counter(r["source"] for r in reviewed), stats["reviewed_source"])
+        self.assertEqual(sum(len(r["sample"]["times"]) for r in reviewed), stats["frames"])
+        for key in ("seen","mind","transfer","test"):
+            self.assertEqual(len({r["study"][key] for r in reviewed}), len(reviewed), key)
+        for r in items:
+            if "study" not in r:
+                self.assertTrue(r["boundary"])
+                self.assertNotIn("sample",r)
+                continue
+            sample=r["sample"]
+            self.assertIn(sample["stack"],r["urls"])
+            self.assertIn(r["topic"],data["topics"])
+            self.assertEqual(len(sample["times"]),7,r["id"])
+            self.assertEqual(sorted(set(sample["times"])),sample["times"],r["id"])
+            self.assertGreaterEqual(sample["times"][0],0)
+            if sample["method"]=="clip":
+                self.assertLessEqual(sample["times"][-1],sample["span"]+0.05)
+                self.assertGreaterEqual(sample["duration"]+0.05,sample["span"])
+            else:
+                self.assertIn(sample["browser"],("Chromium","WebKit"))
+                self.assertEqual(len(sample["size"]),2)
+            for stack,target in r.get("versions",{}).items():
+                self.assertIn(stack,ids[target]["urls"])
+                self.assertEqual(ids[target]["family"],r["family"])
+                self.assertEqual(ids[target]["versions"],r["versions"])
+
+    def test_motion_sources(self):
+        d = self.motion().data()
+        lessons = d["lessons"]
+        self.assertGreaterEqual(len(lessons),148)
+        self.assertEqual(d["summary"]["lessons"],len(lessons))
+        self.assertEqual(len({r["url"] for r in lessons}),len(lessons))
+        self.assertEqual(Counter(r["series"] for r in lessons),d["summary"]["lesson_series"])
+        for r in lessons:
+            self.assertIn(r["topic"],d["topics"])
+            self.assertTrue(r["url"].startswith("https://"))
+            self.assertTrue(all(r[k] for k in ("mechanism","adapt","test","stack")))
+            self.assertIsInstance(r["tools"],list)
+            if not r["tools"]:
+                self.assertEqual(r["series"],"Принципы")
+        hits = self.cli("motion","read","GSAP","--stack","react","--limit",2,"--json")
+        self.assertTrue(hits)
+        self.assertTrue(all("react" in r["stack"] for r in hits))
+        self.assertEqual([hits[0]],self.cli("motion","show",hits[0]["id"].lower(),"--json"))
+
+    def test_motion_routes(self):
+        m = self.motion()
+        d = m.data()
+        kits = json.loads((SKILL/"references/kits.json").read_text(encoding="utf-8"))
+        routes = self.cli("motion","routes","--json")
+        self.assertEqual(set(routes),{r["id"] for kit in kits for r in kit["routes"]})
+        self.assertEqual(len(routes),d["summary"]["routes"])
+        topics = self.cli("motion","topics","--json")
+        self.assertEqual(set(topics),set(d["topics"]))
+        self.assertEqual(len(topics),d["summary"]["topics"])
+        self.assertEqual(len(topics),20)
+        for v in d["topics"].values():
+            self.assertEqual(len(v["layouts"]),4)
+            self.assertEqual(len({x["scene"] for x in v["layouts"]}),4)
+            self.assertTrue(all(x["name"] and x["narrow"] for x in v["layouts"]))
+        for k,route in d["routes"].items():
+            with self.subTest(route=k):
+                self.assertEqual(route["title"],routes[k])
+                g=m.plan("Экранная демонстрация с анимацией",route=k,pinned=True)
+                self.assertEqual(g["route"],k)
+                self.assertEqual(g["topic"],route["topic"])
+                self.assertEqual(g["sequence"],route["sequence"])
+                quiet=m.plan("Экранная демонстрация с анимацией",route=k,pinned=True,reduced=True)
+                self.assertEqual(quiet["mode"],"static")
+                self.assertEqual(quiet["reduced"],route["reduced"])
+                self.assertFalse(quiet.get("sequence") or quiet.get("examples"))
+        for kit in ("print","object","packaging","signage","email"):
+            self.assertIsNone(m.plan("Печатный плакат выставки",kit))
+        self.assertEqual(m.plan("печатный плакат")["mode"],"static")
+
+    def test_motion_actions(self):
+        m=self.motion()
+        actions=self.cli("motion","actions","--json")
+        self.assertEqual(len(actions),m.data()["summary"]["actions"])
+        self.assertEqual(set(actions),set(m.ACTION_PATTERNS))
+        self.assertGreaterEqual(len(actions),64)
+        for k,guide in m.data()["actions"].items():
+            with self.subTest(action=k):
+                self.assertTrue(guide["refs"])
+                for ref in guide["refs"]:
+                    self.assertTrue(m.catalog()[ref]["study"])
+                g=m.plan("",action=k)
+                self.assertEqual(g["action"],k)
+                self.assertEqual(g["topic"],guide["topic"])
+                self.assertEqual(g["name"],actions[k])
+                self.assertTrue(all(g[f] for f in ("anchor","sequence","alternative","interrupt","reduced","test","examples")))
+                self.assertTrue(all(ex["id"] in guide["refs"] for ex in g["examples"]))
+                quiet=m.plan("",action=k,reduced=True)
+                self.assertEqual(quiet["mode"],"static")
+                self.assertNotIn("examples",quiet)
+                self.assertNotIn("sequence",quiet)
+        g=self.cli("motion","plan","--action","copy","--stack","react","--json")
+        self.assertEqual([e["id"]for e in g["examples"]],["MO003"])
+        blocked=self.cli("motion","plan","--action","copy","--stack","vue","--avoid","mo003","--json")
+        self.assertFalse(blocked["examples"])
+        self.assertIn("boundary",blocked)
+
+    def test_motion_intent(self):
+        m=self.motion()
+        lines="""tabs|switch|svelte|На Svelte переход между вкладками, без React и без прокрутки
+route|vector|vue|Веб-карта на Vue, анимировать маршрут до точки, без движения камеры
+active-nav|switch|react|React. Подсветка текущего пункта навигации без выезжающего меню
+cart|feedback|react|Добавить товар в корзину без перелёта фото. React
+save|feedback|web|Микроанимация сохранения формы без спиннера и без тряски, только HTML и CSS
+upload|loading|js|JS wait for actual file upload progress, avoid infinite spinners
+copy|feedback|react|React microinteraction, confirm copying a link to clipboard only after success
+shared|page|vue|Vue маршрут между страницами с общей фотографией, без галереи
+carousel|gallery|react|React no animation, static alternative to a carousel for users with reduced motion
+loader|loading|react|Загрузка отчёта в React, индикатор прогресса, без анимации
+reorder|drag|js|Vanilla JS only, no React. Reorder list items by drag and drop
+compare|drag|react|React drag a slider to compare before and after restoration photos
+archive|drag|react|React Native, свайп строки в списке писем для архивации
+scrub|media|react|React аудиоплеер, перетаскивание позиции воспроизведения по дорожке"""
+        for line in lines.splitlines():
+            action,topic,stack,q=line.split("|")
+            with self.subTest(q=q):
+                g=m.plan(q)
+                self.assertEqual((g.get("action"),g["topic"],g["stack"]),(action,topic,stack))
+                self.assertTrue(all(e["requested_stack"]==stack for e in g.get("examples",[])))
+                if action in ("carousel","loader"):
+                    self.assertEqual(g["mode"],"static")
+                    self.assertNotIn("examples",g)
+                if action=="archive":self.assertIn("React Native",g["scope"])
+                if action=="tabs":
+                    self.assertIn("без прокрутки",g["omit"])
+                    self.assertFalse(any("scroll" in x["title"].lower() for x in g["examples"]))
+                if action=="save":self.assertEqual(len(g["omit"]),2)
+                if action=="cart":self.assertEqual(m.kit_for(q),"commerce")
+                if action=="route":self.assertEqual(m.kit_for(q),"map")
+        self.assertEqual(m.infer("Кинетическая типографика"),"type")
+        self.assertEqual(m.infer("Переключение списка и сетки"),"switch")
+
+    def test_motion_static_layouts(self):
+        q="React no animation, static alternative to a carousel for users with reduced motion"
+        g=self.cli("design","plan",q,"--json")
+        self.assertEqual(g["motion"]["mode"],"static")
+        self.assertEqual({o["route"]["id"] for o in g["directions"]},
+                         {"view-carousel-1","view-carousel-2","view-carousel-3"})
+        for option in g["directions"]:
+            self.assertEqual(option["motion"],g["motion"]["reduced"])
+            self.assertNotIn("sample",option["route"])
+            self.assertNotEqual(option["id"],"kinetic")
+        other=self.cli("design","plan",q,"--avoid","gallery","--variant",2,"--json")
+        self.assertTrue(all(o["id"]!="gallery" for o in other["directions"]))
+        pinned=self.cli("design","plan","проект","--route","motion-title","--reduced","--json")
+        self.assertEqual(pinned["directions"][0]["route"]["scene"],pinned["motion"]["reduced"])
+
+    def test_motion_layouts(self):
+        m = self.motion()
+        groups = {**m.data()["actions"],**m.data()["topics"]}
+        index = m.layouts()
+        self.assertEqual(len(index),m.data()["summary"]["layouts"])
+        self.assertEqual(len(index),len(groups)*4)
+        self.assertGreaterEqual(len(index),336)
+        for field in ("id","scene","narrow"):
+            self.assertEqual(len({r[field]for r in index.values()}),len(index))
+        for key, guide in groups.items():
+            layouts=guide["layouts"]
+            self.assertEqual(len(layouts),4)
+            self.assertEqual(len({r["name"]for r in layouts}),4)
+            for r in layouts:
+                self.assertTrue(r["id"].startswith("view-"+key+"-"))
+                g=m.plan("React",route=r["id"],pinned=True,reduced=True)
+                self.assertEqual(g["layouts"][0],r)
+                self.assertEqual(g["topic"],index[r["id"]]["topic"])
+                self.assertEqual(g.get("action"),index[r["id"]]["action"])
+                self.assertEqual(g["mode"],"static")
+        rows=self.cli("motion","layouts","--action","copy","--json")
+        self.assertEqual([r["id"]for r in rows],["view-copy-"+str(i)for i in range(1,5)])
+        for script in ("motion","design"):
+            args=("plan","Раскрытие FAQ на React","--route","view-accordion-3","--avoid","view-accordion-1")
+            g=self.cli(script,*args,"--json")
+            layouts=[o["route"] for o in g["directions"]] if script=="design" else g["layouts"]
+            self.assertEqual(len(layouts),3)
+            self.assertEqual(layouts[0]["id"],"view-accordion-3")
+            self.assertNotIn("view-accordion-1",[r["id"] for r in layouts])
+            self.cli(script,*args,"--avoid","view-accordion-3",failure=True)
+        styles=json.loads((SKILL/"references/styles.json").read_text(encoding="utf-8"))
+        for k in ("material","type","avoid"):
+            self.assertEqual(len({s["control"][k] for s in styles}),len(styles))
+        for option in g["directions"]:
+            self.assertEqual(option["material"],option["control"]["material"])
+            self.assertEqual(option["type"],option["control"]["type"])
+
+    def test_motion_scoped_constraints(self):
+        m=self.motion()
+        cases="""accordion|dialog|React, раскрытие ответа в FAQ, можно открыть несколько вопросов, высота текста разная
+tabs|switch|React, при смене вкладок сохранить введённые в форму данные и фокус
+scroll-progress|scroll|React. На длинной статье нужен индикатор прочитанного, сам текст не анимируй
+shared|page|На Next.js анимировать переход из списка новостей в статью, общая обложка
+load-more|layout|Next.js лента новостей, плавная подгрузка следующих статей по кнопке «Показать ещё»
+promo|feedback|На Next.js микроанимация при проверке промокода, подсветить скидку только после ответа сервера
+active-nav|switch|На Next.js при скролле меняй подсветку активного раздела в оглавлении статьи
+contact-sheet|gallery|Сделай для React статичную версию карусели товаров, без анимаций, все фото рядом
+-|scroll|Next.js, статичный первый экран без анимации, а ниже плавный вход блоков при прокрутке
+quotes|gallery|На Next.js нужна карусель отзывов, переключение по точкам и свайпу без автопрокрутки
+swatch|switch|Next, плавная смена фотографий товара при выборе оттенка с сохранением ракурса
+shared|page|переход из списка в карточку товара на React
+dropzone|drag|Перенос файлов с диска в React"""
+        for line in cases.splitlines():
+            action,topic,q=line.split("|")
+            with self.subTest(q=q):
+                for response in (m.plan(q),self.cli("design","plan",q,"--json")["motion"]):
+                    self.assertEqual((response.get("action","-"),response["topic"],response["stack"]),(action,topic,"react"))
+                    self.assertEqual(response["mode"],"static" if action=="contact-sheet" else "prototype")
+                    if action=="scroll-progress":self.assertIn("текст без анимации",response["omit"])
+                    if action=="-":self.assertIn("первый экран без анимации",response["omit"])
+                    if action=="quotes":
+                        self.assertIn("без автопрокрутки",response["omit"])
+                        self.assertIn("автор",response["sequence"])
+                    if action=="contact-sheet":self.assertIn("все фотографии рядом",response["reduced"])
+                    if action=="shared":self.assertIn("обложк",response["sequence"])
+        self.assertEqual(m.plan("React. Индикатор чтения статьи, без анимации",reduced=True)["mode"],"static")
+        self.assertEqual(m.plan("Next.js. Статичный первый экран без анимации, ниже движение при прокрутке",
+                                reduced=True)["mode"],"static")
+
+    def test_motion_payment(self):
+        m=self.motion()
+        for q in ("Оплата отклонена. Покажи анимацию успеха в React",
+                  "Stripe webhook is delayed. Animate the order confirmation screen while we wait for the capture result",
+                  "Вывод средств. После таймаута анимация кнопки повторной попытки",
+                  "Возврат по карте в обработке. Праздничная анимация галочки"):
+            g=m.plan(q)
+            self.assertIn("финального статуса",g["constraint"],q)
+            self.assertFalse(g.get("examples"),q)
+            self.assertFalse(g.get("action"),q)
+        self.assertNotIn("финального статуса",m.plan("Перевод текста. React tabs")["constraint"])
+
+    def test_motion_filters_and_variants(self):
+        m=self.motion()
+        shared = self.cli("motion","find","Magnetic filings","--exact","--stack","vue","--json")
+        self.assertEqual(len(shared),1)
+        self.assertEqual(shared[0]["id"],"MO178")
+        self.assertEqual(shared[0]["observed_stack"],"react")
+        self.assertFalse(shared[0]["direct"])
+        self.assertFalse(m.find("MO178",stack="vue",direct=True,literal=True))
+        self.assertFalse(m.find("MO072",literal=True))
+        self.assertTrue(m.find("MO072",links=True,literal=True)[0]["boundary"])
+        self.assertEqual(m.find("MV003",stack="vue",direct=True,literal=True)[0]["id"],"MV003")
+        self.assertFalse(m.find("MV003",exclude=["MO003"],literal=True))
+        first,second=[m.find("",topic="gallery",stack="react",variant=i,limit=5) for i in (1,2)]
+        self.assertNotEqual(first[0]["id"],second[0]["id"])
+        self.assertTrue(all(x["direct"] and x["topic"]=="gallery" for x in first+second))
+        all_hits=m.find("",topic="scroll",limit=60)
+        self.assertEqual(len({x.get("family",x["id"]) for x in all_hits}),len(all_hits))
+        for cmd in (("plan","--route","bad"),("plan","--action","unknown"),("plan","--variant",10),
+                    ("plan","--action","copy","--topic","gallery"),("plan","--action","copy","--route","motion-title"),
+                    ("find","--exact"),("show","BAD"),("find","--avoid","BAD"),("find","--direct","--links"),
+                    ("find","--limit",0),("read","--limit",101)):
+            self.cli("motion",*cmd,failure=True)
+
+    def test_motion_album(self):
+        out=self.work/"motion gallery.html"
+        self.cli("motion","album",out,raw=True)
+        text=out.read_text(encoding="utf-8")
+        self.assertNotIn('src="library-motion.js"',text)
+        self.assertIn('script-src \'unsafe-inline\'',text)
+        self.assertIn("connect-src 'none'",text)
+        self.assertIn("window.SMOTRI_MOTION=",text)
+        content=text.split("window.SMOTRI_MOTION=",1)[1].split(";</script>",1)[0]
+        self.assertNotIn("<",content)
+        data=json.loads(content)
+        self.assertEqual(data,self.motion().data())
+        self.assertNotIn("local",data)
+        self.cli("motion","album",out,failure=True)
+        self.assertEqual(out.read_text(encoding="utf-8"),text)
+        self.cli("motion","album",self.work/"a.txt",failure=True)
+
+    def test_motion_handoff(self):
+        track=dict(trigger="Открыть",anchor="Заголовок",change="Высота",interrupt="Свернуть",
+                   reduced="Показать текст сразу",durationMs=200)
+        meta=dict(fileKey="Sample",version="34",scope="FAQ",behavior="Вопрос и ответ",
+                  frames=[dict(nodeId="1:2",width=390,state="Вопрос"),dict(nodeId="1:3",width=390,state="Ответ")])
+        track.update({"from":"1:2","to":"1:3"})
+        path=self.write("review.json",dict(meta,motion=[track]))
+        value=self.cli("handoff","review",path)
+        self.assertEqual(value["motion"],[track])
+        decision=self.write("choice.json",dict(decision="approved",digest=value["digest"],by="fixture",source="unit test"))
+        self.assertTrue(self.cli("handoff","check",path,decision)["canImplement"])
+        for change in (dict(durationMs=220),dict(interrupt="Отменить"),dict(reduced="Неподвижная панель")):
+            changed=self.write("changed.json",dict(meta,motion=[dict(track,**change)]))
+            proc=subprocess.run([sys.executable,"-B",str(SKILL/"scripts/handoff.py"),"check",changed,decision],
+                                capture_output=True,text=True,timeout=10)
+            self.assertEqual(proc.returncode,1)
+            self.assertEqual(json.loads(proc.stdout)["state"],"changed")
+        driver=dict(track,driver="Позиция пальца")
+        del driver["durationMs"]
+        self.assertFalse(self.cli("handoff","review",self.write("gesture.json",dict(meta,motion=[driver])))["canImplement"])
+        for wrong in (dict(track,durationMs=True),dict(track,durationMs=-1),dict(track,to="1:4"),
+                      dict(track,driver="time"),dict(track,reduced=""),dict(driver,driver=""),None):
+            self.cli("handoff","review",self.write("bad.json",dict(meta,motion=[wrong])),failure=True)
 
     def test_book_coverage(self):
         rows=json.loads((SKILL/"references/books.json").read_text(encoding="utf-8"))

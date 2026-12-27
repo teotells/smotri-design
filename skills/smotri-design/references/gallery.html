@@ -195,6 +195,8 @@ h2{font-size:31px}
 @media(max-width:580px){.description{-webkit-line-clamp:4;font-size:14px;line-height:1.15}}
 @media(min-width:641px) and (max-width:1020px){header{gap:20px}.brand{font-size:26px;gap:7px}.brand svg{width:34px}nav{gap:16px}nav small,#about span{display:none}}
 @media(max-width:460px){.brand{font-size:clamp(22px,6.35vw,29px);gap:7px}.brand svg{width:34px}#about span{display:none}}
+#movement{display:flex;gap:.65rem 1.6rem;flex-wrap:wrap;margin:-.25rem 0 1.4rem;font-size:.95rem}
+#movement a{color:var(--red)}
 </style>
 </head>
 <body>
@@ -208,6 +210,7 @@ h2{font-size:31px}
 <div class="heading"><h1 id="heading"></h1>
 <label class="search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8.5" cy="8.5" r="6.7"/><path d="M13.5 13.5L19 19"/></svg><input type="search" id="query" autocomplete="off" aria-label="Поиск" aria-keyshortcuts="/"><kbd>/</kbd></label>
 </div>
+<aside id="movement" hidden><a href="motion.html">Альбом движения</a><a href="motion-lab/index.html">Демо на React</a></aside>
 <section class="tools" aria-label="Фильтры">
 <div class="finder">
 <select id="source" aria-label="Источник"></select>
@@ -342,6 +345,7 @@ function start({works,kits,styles,facets,studies,books,screens={},catalogNotes={
   }
   const size=48;
   let mode='works',result=[],page=0,viewing=null;
+  by('movement').hidden=Boolean(window.SMOTR.mode);
   for(const key of ['source','kind']){
     const values=[...new Set(works.map(w=>w[key]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ru'));
     options(key,key==='source'?'Все источники':'Все типы',values.map(v=>[v,v]));
@@ -569,7 +573,10 @@ function start({works,kits,styles,facets,studies,books,screens={},catalogNotes={
   function guideDetail(x,article){
     if(x.fits){
       article.append(palette(x.palette),el('p','Фон / Текст / Акцент','hint'),
-        list(x,{composition:'Композиция',type:'Типографика',color:'Цвет',material:'Материал',motion:'Движение и статика',mobile:'Малый формат',perception:'Гипотеза о восприятии',avoid:'Ограничение'}),el('h3','Подходящие киты'));
+        list(x,{composition:'Композиция',type:'Типографика',color:'Цвет',material:'Материал',motion:'Движение и статика',mobile:'Малый формат',perception:'Гипотеза о восприятии',avoid:'Ограничение'}));
+      if(x.control)article.append(el('h3','В компактном элементе'),
+        list(x.control,{type:'Текст',material:'Форма и состояние',avoid:'Что проверить'}));
+      article.append(el('h3','Подходящие киты'));
       for(const id of x.fits)if(kitIndex.has(id))article.append(jumpTo('kits-'+id,kitIndex.get(id).name));
       const examples=window.SMOTR.anchors?.[x.id]||[];
       if(examples.length)article.append(el('h3','На что посмотреть'));

@@ -1,0 +1,94 @@
+.optics {
+  --paper:#f6f4ee;
+  --ink:#1a1b19;
+  --muted:#565755;
+  --signal:#bb321b;
+  --mono:ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color:var(--ink);
+  font:normal 1rem/1.4 "Helvetica Neue", Arial, sans-serif;
+  background:var(--paper);
+  container-type:inline-size;
+}
+.optics, .optics * {box-sizing:border-box}
+.optics :is(h2,h3,p,fieldset) {margin:0}
+.optics :is(a,button):focus-visible, .optics input:focus-visible + span {
+  outline:3px solid #184eaa;
+  outline-offset:3px;
+}
+.optics.aperture {
+  display:grid;
+  grid-template-columns: minmax(0,.94fr) minmax(0,1fr);
+  align-items:center;
+  gap:1.25rem 4%;
+  padding:clamp(1.25rem,4vw,4.5rem) 0;
+}
+.optics .optic-index, .optics .optic-reading {font:500 .8125rem/1.4 var(--mono)}
+.optics .optic-index {color:var(--signal)}
+.optics h2 {
+  font:normal clamp(2.2rem,7.5cqi,6.8rem)/1.07 Georgia, "Times New Roman", serif;
+  letter-spacing:-.064em;
+  margin:.22em 0 .35em;
+}
+.optics .optic-lead {max-width:31ch;font-size:clamp(1rem,1.65cqi,1.4rem);letter-spacing:-.015em}
+.optics .optic-reading {color:var(--muted);margin-top:clamp(1.5rem,6cqi,5rem)}
+.optics .optic-reading strong {
+  display:block;
+  color:var(--signal);
+  font:500 clamp(2.5rem,5cqi,4.85rem)/1.12 "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.055em;
+}
+.optics .optic-stage {display:grid;justify-items:center;gap:clamp(.8rem,1.4cqi,1.5rem)}
+.optics .optic-lens {display:block;width:min(100%,34rem);height:auto;filter:drop-shadow(0 1.2cqi 1cqi #23130438)}
+.optics fieldset {padding:0;border:0;min-width:0;width:min(100%,29rem)}
+.optics legend {
+  width:100%;padding:0;margin:0 0 .65rem;color:var(--muted);
+  text-align:center;font:normal .8125rem/1.4 var(--mono);
+}
+.optics .optic-stops {display:grid;grid-template-columns:repeat(5,1fr);border-block:1px solid}
+.optics label {position:relative;cursor:pointer}
+.optics label span {
+  display:grid;align-items:center;justify-content:center;min-height:3rem;
+  white-space:nowrap;
+  font:500 clamp(.875rem,1.45cqi,1.2rem)/1 var(--mono);
+}
+.optics label input {position:absolute;inset:0;margin:0;width:100%;height:100%;cursor:pointer;opacity:0}
+.optics input:checked + span {color:var(--paper);background:var(--ink);text-decoration:underline;text-underline-offset:.26em}
+@media (hover:hover) {
+  .optics label:hover input:not(:checked) + span {color:var(--signal);text-decoration:underline;text-underline-offset:.26em}
+}
+.optics.optic-fold {border-top:1px solid var(--ink)}
+.optics .optic-panel {height:0;overflow:hidden}
+.optics .optic-copy {display:flow-root;max-width:62ch;font-size:1.125rem;padding:.4rem .4rem 1.8rem}
+.optics .optic-copy p + p {margin-top:.85rem}
+.optics h3 button {
+  display:flex;align-items:center;justify-content:space-between;gap:1.25rem;width:100%;min-height:3rem;
+  padding:1.25rem 0;text-align:left;cursor:pointer;background:none;border:0;border-radius:0;
+  color:var(--ink);font:500 clamp(1.125rem,2.4cqi,1.875rem)/1.2 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing:-.035em;
+}
+.optics h3 button span {color:var(--signal);font:400 .8125rem/1.5 var(--mono);letter-spacing:0}
+.optics h3 button:hover span, .optics a {text-decoration:underline;text-underline-offset:.24em}
+.optics a {color:var(--signal)}
+@container (max-width:44rem) {
+  .optics .optic-body,.optics .optic-stage {grid-column:1 / -1}
+  .optics .optic-body {display:grid;grid-template-columns:1fr auto;gap:.5rem 1rem}
+  .optics .optic-body h2,.optics .optic-index {grid-column:1 / -1}
+  .optics .optic-body h2 {font-size:clamp(2.15rem,13cqi,4.75rem);margin:0 0 .1em}
+  .optics .optic-reading {margin:0;max-width:14ch}
+  .optics .optic-lens {width:min(100%,22rem)}
+}
+@container (max-width:23rem) {
+  .optics .optic-body {display:block}
+  .optics .optic-index,.optics .optic-lead {margin-bottom:.75rem}
+  .optics .optic-reading {display:flex;align-items:center;gap:1rem;max-width:none}
+  .optics .optic-reading strong {font-size:2rem}
+  .optics h3 button {align-items:flex-start;flex-direction:column;gap:.5rem}
+}
+@media (forced-colors:active) {
+  .optics .optic-lens {forced-color-adjust:none}
+  .optics input:checked + span::after {
+    content:"";position:absolute;inset:4px;border:2px solid Highlight;pointer-events:none;
+  }
+  .optics input:focus-visible + span {outline:3px solid CanvasText;outline-offset:2px}
+}
