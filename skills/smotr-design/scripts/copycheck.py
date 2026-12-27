@@ -14,6 +14,9 @@ PART = re.compile(
     r'[₽$€£¥₸₴₾₹%]|\b(?:USD|EUR|RUB|CNY|GBP|KZT|МБ|ГБ|КБ|мл|кг|км|мм|см|мс)\b'
 )
 
+ARROW = r"[\u2190-\u2199\u21aa\u2794\u279c\u279e\u27a1\u27f6\u2b08\u2b67\u203a\u2039\u276f\u276e]"
+EDGE = re.compile(r"^(?:"+ARROW+r"|<-)|(?:"+ARROW+r"|->)[\ufe0e\ufe0f]?$")
+
 def tokens(s):
     parts = Counter()
     for token in PART.findall(s):
@@ -28,7 +31,7 @@ def check(blocks):
     if not isinstance(blocks, list) or not blocks:
         raise ValueError("Ожидается непустой массив правок.")
     for i, obj in enumerate(blocks, 1):
-        if not isinstance(obj, dict) or set(obj) - {"before","after","keep"}:
+        if not isinstance(obj, dict) or set(obj) - {"before","after","keep","control"} or not isinstance(obj.get("control",False),bool):
             raise ValueError(f"Блок {i}. Проверь поля.")
         a, b, keep = obj.get("before"), obj.get("after"), obj.get("keep", [])
         if (not all(isinstance(s,str) and s.strip() for s in (a,b))
@@ -36,8 +39,12 @@ def check(blocks):
             raise ValueError(f"Блок {i}. Нужны строки before, after и, при необходимости, список фрагментов исходника keep.")
         old, new = tokens(a), tokens(b)
         changed = [x for x in keep if a.count(x)!=b.count(x)]
-        if old != new or changed:
-            yield dict(block=i, removed=list((old-new).elements()), added=list((new-old).elements()), changed=changed)
+        arrow = obj.get("control") and EDGE.search(b.strip())
+        if old != new or changed or arrow:
+            issue = dict(block=i, removed=list((old-new).elements()), added=list((new-old).elements()), changed=changed)
+            if arrow:
+                issue["code"]="decorative-arrow"
+            yield issue
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

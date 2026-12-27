@@ -124,6 +124,24 @@ class SmotrCLI(unittest.TestCase):
         for data in [[],{},[{"before":"A","after":"B","keep":["X"]}]]:
             self.cli("copycheck",self.write("error.json",data),failure=True)
 
+    def test_plain_action_labels(self):
+        controls=["Инструкция Apple","Все проекты","Скачать чек"]
+        original=[dict(before=a,after=a,control=True) for a in controls]
+        self.assertFalse(self.cli("copycheck",self.write("labels.json",original))["issues"])
+        bad=[dict(x,after=x["after"]+suffix) for x,suffix in zip(original,(" \u2197"," \u27a1\ufe0f"," ->"))]
+        bad.append(dict(before="Маршрут",after="А \u2192 Б",control=True))
+        proc=subprocess.run([sys.executable,"-B",str(SKILL/"scripts/copycheck.py")],
+                            input=json.dumps(bad),capture_output=True,text=True,timeout=15)
+        self.assertEqual(proc.returncode,1)
+        issues=json.loads(proc.stdout)["issues"]
+        self.assertEqual([v["block"] for v in issues],[1,2,3])
+        self.assertTrue(all(x["code"]=="decorative-arrow" for x in issues))
+        self.cli("copycheck",self.write("bad-role.json",[dict(original[0],control="true")]),failure=True)
+        for name in ("gallery.html","compare.html"):
+            self.assertNotRegex((SKILL/"references"/name).read_text(encoding="utf-8"),r"[\u2190-\u2199\u2794\u279c\u27a1]")
+        self.assertIn("decorative-arrow",(SKILL/"scripts/probe.js").read_text(encoding="utf-8"))
+        self.assertIn("без декоративных стрелок",self.cli("design","plan","сайт отеля","--json")["actions"])
+
     def test_figma_handoff(self):
         self.assertIn("references/figma.md",(SKILL / "SKILL.md").read_text(encoding="utf-8"))
         meta={"fileKey":"ExampleOnly", "version":"112", "scope":"Каталог", "behavior":"Из списка к товару",

@@ -403,7 +403,7 @@ def directions(args,kits,styles,db,studies):
         if opts:
             chosen=min(rotate(opts,args.variant-1),key=lambda v:by_id[v["id"]]["source"] in [x["source"] for x in refs])
             include(by_id[chosen["id"]],"Приём для «"+s["route"]["name"]+"». "+chosen["why"])
-    return dict(workflow=figma_plan(primary),reading=books(q,kit,brief=True),
+    return dict(workflow=figma_plan(primary),actions="Кнопки и ссылки с текстом делай без декоративных стрелок. Внешнюю ссылку назови по цели и подчеркни. Проверь также наведение и фокус.",reading=books(q,kit,brief=True),
                 kit={k:v for k,v in primary.items() if k!="routes"},related=related,directions=options,references=refs,
                 excluded=sorted(blocked),
                 check="Сравни три варианта на одном материале без цвета. Проверь различие первого действия, композиции, доказательства и малого формата. Замени неподходящую идею собственной.")
@@ -527,6 +527,7 @@ def main():
         for b in result:print_book(b)
     elif a.cmd=="plan":
         print(result["workflow"],"\n")
+        print(result["actions"],"\n")
         describe(result["kit"])
         if result["related"]:print("Смежные наборы —",", ".join(result["related"]))
         for s in result["directions"]:

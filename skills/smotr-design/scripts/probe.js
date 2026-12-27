@@ -39,6 +39,29 @@
     return !!e.innerText?.trim() || [...e.querySelectorAll('img[alt],svg title,[aria-label]')].some(n =>
       !n.closest('[aria-hidden=true]') && (n.getAttribute('alt')?.trim() || n.getAttribute('aria-label')?.trim() || n.textContent.trim()));
   }
+  const arrow = /[\u2190-\u2199\u21aa\u2794\u279c\u279e\u27a1\u27f6\u2b08\u2b67\u203a\u2039\u276f\u276e]/u;
+  const arrowName = /(?:^|[^a-z])(?:arrow(?:[-_ ]?(?:up|down|left|right|out|forward)){0,2}|external[-_ ]?link|link[-_ ]?external|open[-_ ]?in[-_ ]?new|north[-_ ]?east|chevron[-_ ]?(?:left|right|forward))(?:[^a-z]|$)/i;
+  function decorated(e) {
+    const text=(e.matches('input') ? e.value : e.innerText || '').trim().replace(/[\ufe0e\ufe0f]/g,'');
+    // Skip icon-only controls and directions between two place names.
+    if (!/[\p{L}\p{N}]/u.test(text)) return false;
+    if (arrow.test(text[0]) || arrow.test(text.slice(-1)) || /^(?:<-|<\s)|(?:->|\s>)$/.test(text)) return true;
+    for (const n of [e,...e.querySelectorAll('span,i,svg,use,img,[data-icon],[data-lucide],[aria-hidden]')]) {
+      const s=css(n);
+      if (s.visibility!=='visible'||s.display==='none'||s.opacity==='0'||!n.getClientRects().length) continue;
+      const icons=['class','data-icon','data-lucide','data-testid'].map(k=>n.getAttribute(k));
+      if (n.matches('img,use')) icons.push(n.getAttribute('src'),n.getAttribute('href'),n.getAttribute('xlink:href'));
+      if (n.matches('svg')) icons.push(n.querySelector('title')?.textContent);
+      if (n.matches('i,span') && /material-(?:icons|symbols)/.test(n.className)) icons.push(n.textContent);
+      if (arrowName.test(icons.join(' ')) || arrowName.test(s.backgroundImage+' '+s.maskImage)) return true;
+      for (const part of ['::before','::after']) {
+        const p=getComputedStyle(n,part);
+        if (p.display==='none'||p.visibility!=='visible'||p.opacity==='0'||['none','normal'].includes(p.content)) continue;
+        if (arrow.test(p.content) || arrowName.test([p.content,p.backgroundImage,p.maskImage].join(' '))) return true;
+      }
+    }
+    return false;
+  }
   function hasLargerLabel(e) {
     if (!e.matches('input,select,button,textarea')) return false;
     return [...(e.labels || [])].some(label => {
@@ -88,6 +111,8 @@
     const s = css(e);
     if (s.visibility !== 'visible' || (e.checkVisibility && !e.checkVisibility({opacityProperty:true}))) continue;
     const r = e.getBoundingClientRect();
+    if (e.matches('a[href],button,input[type=submit],input[type=reset],input[type=button],[role=button],[role=link]') && decorated(e))
+      report('decorative-arrow',e);
     if (!e.closest('[inert],[aria-hidden=true]')) {
       if (e.matches('img:not([alt]):not([role=none]):not([role=presentation])') && !named(e)) report('missing-alt',e);
       if (e.matches(controls+',svg[role=img]') && !named(e)) report('missing-name',e);
@@ -127,6 +152,7 @@
   return {viewport:{width,height,contentWidth},ready:doc.readyState,checked,truncated:!!e,counts,findings,
     limits:['До 12 000 элементов основного DOM и 6 примеров на код. Без iframe и теневого DOM.',
       'Проверка имени приблизительная. Цели меньше 24 CSS px требуют проверки расстояний и доступных альтернатив.',
+      'Стрелки у текста проверены по символам, CSS и названиям иконок. Векторные контуры и изображения проверь глазами.',
       'Обрезка проверена по первому прямому фрагменту текста. Ellipsis и ограничение строк пропущены.',
       'Контраст оценён для первых 200 подходящих видимых текстов на явном сплошном фоне. Перекрытия проверь на кадре.',
       'Снимок одного состояния не проверяет клавиатуру, переходы, адаптивность и смысл визуала.']};

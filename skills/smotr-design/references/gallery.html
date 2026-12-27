@@ -72,7 +72,6 @@ select.on,.toggle[aria-pressed=true]{color:var(--paper);background-color:var(--i
 .guides .cardTitle{font:normal clamp(24px,2.1vw,34px)/1.05 var(--book);letter-spacing:-.032em;display:block}
 .guides p{font-size:15px;line-height:1.43;color:var(--mute)}
 .rail{justify-content:space-between;font:12px var(--mono);color:var(--mute)}
-.rail i{font:24px/1 Arial}
 .swatch{display:flex;height:106px}
 .swatch span:first-child{flex:5}
 .swatch span:nth-child(2){flex:3}
@@ -90,8 +89,9 @@ dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(108
 dialog::backdrop{background:rgb(20 20 16/.55)}
 .readbar{position:sticky;top:0;background:var(--paper);z-index:2;border-bottom:1px solid var(--line);padding:10px 24px;gap:8px}
 #position{margin-right:auto;font:12px var(--mono);color:var(--mute)}
-.readbar button{font-size:23px;font-weight:400;line-height:1}
-#close{margin-left:12px;border-color:transparent}
+.readbar button{font-size:14px;font-weight:500;line-height:1;padding:0 10px}
+.pager button:first-child,.pager button:last-child{padding-inline:10px}
+#close{font-size:23px;margin-left:12px;border-color:transparent}
 #content{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);align-items:start;gap:clamp(24px,3vw,50px);padding:32px}
 #content.solo{display:block;max-width:740px;margin:auto}
 dialog:has(.solo){width:min(760px,94vw)}
@@ -121,7 +121,7 @@ details{border-top:1px solid var(--line)}
 details:last-child{border-bottom:1px solid var(--line)}
 details>dl>dt:first-child{margin-top:0}
 #content .jump{display:block;text-align:left;border-bottom:1px solid var(--line);padding:10px 0;width:100%}
-.jump:after{content:' ↗';color:var(--red)}
+#content .jump:hover,#content .jump:focus-visible{text-decoration:underline;text-underline-offset:4px}
 article .original{display:inline-block;margin-top:12px;font-size:15px}
 .noimg{color:var(--mute);font:italic 20px var(--book)}
 @media(min-width:1580px){#grid:not(.guides){grid-template-columns:repeat(5,minmax(0,1fr))}}
@@ -155,6 +155,8 @@ kbd{display:none}
 dialog,dialog:has(.solo){width:100%;max-height:100dvh;min-height:100dvh;margin:0}
 .readbar{padding:8px 15px}
 #position{font-size:11px}
+.readbar button{font-size:13px;padding-inline:6px}
+.pager button:first-child,.pager button:last-child{padding-inline:6px}
 #close{margin-left:2px}
 #content{padding:16px 18px 46px}
 #content .palette{margin:13px 0}
@@ -224,7 +226,7 @@ h2{font-size:31px}
 <footer id="foot"></footer>
 </div>
 <dialog aria-labelledby="detailtitle" id="panel">
-<div class="readbar"><span id="position"></span><button id="prev" aria-label="Предыдущая запись">←</button><button id="next" aria-label="Следующая запись">→</button><button id="close" aria-label="Закрыть" autofocus>×</button></div>
+<div class="readbar"><span id="position"></span><button id="prev" aria-label="Назад, предыдущая запись">Назад</button><button id="next" aria-label="Дальше, следующая запись">Дальше</button><button id="close" aria-label="Закрыть" autofocus>×</button></div>
 <div id="content"></div>
 </dialog>
 <script src="library.js"></script>
@@ -408,7 +410,7 @@ function start({works,kits,styles,facets,studies,books,screens={},catalogNotes={
       if(x.year)meta.append(el('span',x.year,'date'));
       b.append(frame(x),meta,el('span',x.title,'cardTitle'));
     }else{
-      const rail=el('span',String(entries.get(key).num).padStart(2,'0'),'rail');rail.append(el('i','↗'));
+      const rail=el('span',String(entries.get(key).num).padStart(2,'0'),'rail');
       b.append(rail);
       if(mode==='books'){
         b.classList.add('book');rail.firstChild.textContent=groups[x.group];
@@ -440,14 +442,14 @@ function start({works,kits,styles,facets,studies,books,screens={},catalogNotes={
         if(idx===page)b.setAttribute('aria-current','page');
         pager.append(b);
       };
-      add('←',n-1,'Предыдущая страница');
+      add('Назад',n-1,'Назад, предыдущая страница');
       const middle=Math.min(pages-3,Math.max(2,n));
       let prev=-1;
       for(const i of [...new Set([0,middle-1,middle,middle+1,pages-1])].filter(i=>i>=0&&i<pages)){
         if(i>prev+1)pager.append(el('span','…'));
         add(String(i+1),i,'Страница '+(i+1));prev=i;
       }
-      add('→',n+1,'Следующая страница');
+      add('Дальше',n+1,'Дальше, следующая страница');
     }
     if(jump){grid.firstChild?.focus({preventScroll:true});window.scrollTo(0,0)}
   }
@@ -468,7 +470,7 @@ function start({works,kits,styles,facets,studies,books,screens={},catalogNotes={
   function showExtra(w,article){
     const group=extras.get(w.id),note=notes.get(w.id);
     if(note){
-      article.append(el('h3','Текстовая заметка'),list(note,{basis:'По источнику',boundary:'Граница вывода',mind:'Гипотеза для новой задачи',transfer:'Как применить',test:'Как проверить'}),linkTo(note.source,'Источник сведений ↗'));
+      article.append(el('h3','Текстовая заметка'),list(note,{basis:'По источнику',boundary:'Граница вывода',mind:'Гипотеза для новой задачи',transfer:'Как применить',test:'Как проверить'}),linkTo(note.source,'Источник сведений'));
     }
     if(!group)return;
     const timed=group.pictures.some(p=>Number.isFinite(p.at));
@@ -488,8 +490,8 @@ function start({works,kits,styles,facets,studies,books,screens={},catalogNotes={
       }
       f.append(el('figcaption',pic.seen));
       const links=el('div','','assetlinks');
-      links.append(linkTo(pic.source,'К публикации ↗'));
-      if(pic.url!==pic.source)links.append(linkTo(pic.url,Number.isFinite(pic.at)?'Ролик ↗':'Исходное изображение ↗'));
+      links.append(linkTo(pic.source,'К публикации'));
+      if(pic.url!==pic.source)links.append(linkTo(pic.url,Number.isFinite(pic.at)?'Ролик':'Исходное изображение'));
       f.append(links);
       article.append(f);
     });
@@ -512,11 +514,11 @@ function start({works,kits,styles,facets,studies,books,screens={},catalogNotes={
     try{
       const url=new URL(w.url);
       if(['https:','http:'].includes(url.protocol)){
-        const a=el('a',w.url.endsWith('/timeline/')?'Открыть хронологию ↗':'Открыть оригинал ↗','original');
+        const a=el('a',w.url.endsWith('/timeline/')?'Открыть хронологию':'Открыть оригинал','original');
         a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';article.append(a);
       }
     }catch{}
-    if(window.SMOTR.mode&&w.image)article.append(el('br'),linkTo(w.image,'Кадр у автора ↗'));
+    if(window.SMOTR.mode&&w.image)article.append(el('br'),linkTo(w.image,'Кадр у автора'));
     const study=studyIndex.get(w.id);
     if(study){
       article.append(el('h3','Разбор кадра'),list(study,{
@@ -553,7 +555,7 @@ function start({works,kits,styles,facets,studies,books,screens={},catalogNotes={
       for(const [i,link] of [s.url,...(s.more||[])].entries()){
         if(!/^https:\/\//.test(link))continue;
         const label=i===0?s.title:link.includes('w3.org')?'Как проверить размер по WCAG 2.2':link.endsWith('.pdf')?'Открытый фрагмент PDF '+(s.more.length>1?i:''):'Дополнительный материал';
-        const a=el('a',label+' ↗');a.href=link;a.target='_blank';a.rel='noopener noreferrer';box.append(a);
+        const a=el('a',label);a.href=link;a.target='_blank';a.rel='noopener noreferrer';box.append(a);
       }
       if(work)box.append(jumpTo(work.id,'Посмотреть разбор обложки'));
       article.append(box);
