@@ -314,7 +314,7 @@ function start({works,kits,styles,facets,studies,books,screens={},catalogNotes={
     const lines=extra?[...extra.pictures.flatMap(p=>[p.role,p.seen]),extra.mind,extra.transfer,extra.test]:[];
     strings.set(w,norm([...lines,...Object.values(notes.get(w.id)||{}),w.id,w.title,w.year,w.source,w.source.replace(/[_ ]/g,''),w.kind,w.award,w.medium,w.layout,...Object.values(studyIndex.get(w.id)||{}),...w.details.map(field),...w.kits.map(k=>kitIndex.get(k)?.name)].join(' ')));
   }
-  for(const x of [...kits,...styles])strings.set(x,norm([x.name,x.tags,x.id].join(' ')));
+  for(const x of [...kits,...styles])strings.set(x,norm([x.name,x.tags,x.id,...(x.routes||[]).flatMap(r=>[r.id,r.name,r.when,r.scene,r.narrow,r.verify,r.cues,r.sample,r.look])].join(' ')));
   for(const b of books)strings.set(b,norm([b.id,b.topic,b.basis,b.apply,b.test,groups[b.group],...b.sources.flatMap(s=>[s.id,s.title,s.level]),...b.kits.map(k=>kitIndex.get(k)?.name)].join(' ')));
   // Обложки первого разворота чередуют масштаб, материал и тип носителя.
   const lead=['AW8C3D73E74','LE5913','AW124A5FCB4','AG009BBAB0C','AW9F2EE570B','AWCE3ECE288','LE5918','CP82EB075D1','AW9C2B04DCC','LE5911','AWCE3F07966','WGBFEF04A42'];
@@ -574,6 +574,17 @@ function start({works,kits,styles,facets,studies,books,screens={},catalogNotes={
       }
     }else{
       article.append(el('p',x.goal),list(x,{structure:'Композиция',components:'Состав',states:'Состояния',signature:'Характерная деталь',small:'Малый формат',behavior:'Гипотеза о поведении',check:'Как проверить'}));
+      if(x.routes?.length){
+        article.append(el('h3','Композиции для разных условий'));
+        for(const route of x.routes){
+          const detail=el('details');
+          detail.append(el('summary',route.name),el('p',route.id,'cap'),list(route,{when:'Когда подходит',scene:'Основная композиция',narrow:'Малый формат',verify:'Проверка'}));
+          const sample=works.find(w=>w.id===route.sample);
+          if(sample)detail.append(jumpTo(sample.id,sample.title),el('p',route.look));
+          for(const id of route.styles)detail.append(jumpTo('styles-'+id,styles.find(s=>s.id===id).name));
+          article.append(detail);
+        }
+      }
       for(const key of ['works','books','styles']){
         const count=rows[key].filter(w=>(w.kits||w.fits).includes(x.id)).length;
         if(count)article.append(button(section[key][0]+' ('+fmt(count)+')',()=>{dismiss();change(key,x.id);window.scrollTo(0,0)},'jump'));

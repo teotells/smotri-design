@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Смотр. Сверка макета</title>
+<style>
+:root{color-scheme:light;--ink:#172028;--soft:#51606b;--line:#c4cbd0;--blue:#163db7;--paper:#f6f6f2;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{max-width:1510px;margin:auto;padding:24px clamp(16px,4vw,66px)}
+header,.top,.row,.foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+header{border-bottom:2px solid;padding-bottom:16px}
+b{font-size:20px;letter-spacing:-.6px}
+header span,.num,.cap,output{font:13px/1.35 var(--mono);letter-spacing:.02em}
+header span{margin-left:14px;color:var(--soft)}
+h1{font-weight:540;font-size:clamp(36px,5vw,74px);letter-spacing:-.055em;line-height:1.03;margin:0}
+p{margin:0}
+.top{margin:clamp(26px,3.6vw,60px) 0 28px;align-items:end}
+.top p{max-width:36em;color:var(--soft)}
+button,.pick{font:inherit;color:inherit;border:1px solid var(--line);border-radius:4px;background:transparent;padding:9px 15px;cursor:pointer;min-height:44px}
+button:hover,.pick:hover,.input.drag{border-color:var(--blue);color:var(--blue)}
+button:focus-visible,input:focus-visible,.input:focus-within,.stage:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+button[aria-pressed=true]{color:white;border-color:var(--ink);background:var(--ink)}
+button:disabled{cursor:default;color:var(--soft);opacity:.62;border-color:var(--line)}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.input{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 15px;min-width:0;position:relative;cursor:pointer;background:white;padding:18px 20px;border:1px solid var(--line);border-radius:5px}
+.input:hover,.input.drag{border-color:var(--blue)}
+.input input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.input strong{font-size:20px;font-weight:560;letter-spacing:-.025em}
+.num{color:var(--blue);align-self:center;font-weight:600}
+.note{grid-column:2;min-width:0;overflow-wrap:anywhere;color:var(--soft);font-size:14px}
+.pick{grid-area:1/3/3/4;align-self:center}
+#notice{font-size:15px;margin:18px 0;color:var(--soft)}
+#notice.bad{color:#a22318;font-weight:550}
+.empty{min-height:235px;background:repeating-linear-gradient(135deg,#ebedea 0 1px,transparent 1px 12px);border-block:1px solid var(--line);display:grid;place-content:center;text-align:center}
+.empty svg{margin:0 auto 12px;width:106px;height:76px}
+.empty p{background:var(--paper);padding:4px 10px;color:var(--soft)}
+.controls{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.group{display:flex;flex-wrap:wrap;gap:5px}
+.control{display:flex;align-items:center;gap:10px;font-size:14px;flex-wrap:wrap}
+input[type=range]{accent-color:var(--blue);width:clamp(108px,11vw,187px);margin:0;min-height:36px;cursor:pointer}
+output{min-width:3.3em;font-weight:600;color:var(--blue)}
+.metrics{display:grid;grid-template-columns:1fr 1fr 2fr;gap:18px;border-block:1px solid var(--line);padding:14px 0;margin:0 0 18px}
+.metrics div{display:grid;align-content:start;gap:4px}
+dt{font-size:14px;color:var(--soft)}
+dd{margin:0;font:clamp(16px,1.6vw,24px)/1.3 var(--mono);letter-spacing:-.03em;overflow-wrap:anywhere}
+.stage{max-height:78vh;overflow:auto;overscroll-behavior:contain;background:#dce0df;padding:14px;position:relative}
+#plane{position:relative;max-width:100%;margin:auto;isolation:isolate}
+#plane.native{max-width:none}
+canvas{width:100%;height:auto;display:block}
+#overlay,#map{position:absolute;inset:0}
+#bar{position:absolute;top:0;bottom:0;width:2px;transform:translateX(-1px);background:var(--blue);box-shadow:0 0 0 1px white;pointer-events:none}
+.split{cursor:ew-resize;touch-action:pan-y}
+.foot{margin:10px 0;color:var(--soft);font-size:14px}
+summary{cursor:pointer;color:var(--blue);width:fit-content;padding:9px 0}
+details{margin-top:18px;max-width:74ch}
+details p{margin-bottom:10px;color:var(--soft)}
+footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+@media(max-width:860px){.inputs{grid-template-columns:1fr}.top{align-items:start;flex-direction:column}.metrics{grid-template-columns:1fr 1fr}.metrics div:last-child{grid-column:1/-1}}
+@media(max-width:540px){main{padding-top:14px}header span{display:block;margin:0;font-size:11px}.input{padding:12px;gap:4px 8px}.num{display:none}.note{grid-column:1}.input strong{font-size:18px}.input{grid-template-columns:1fr auto}.pick{grid-area:1/2/3/3;font-size:14px;padding-inline:9px}.inputs{gap:10px}.stage{padding:6px}button{font-size:14px;padding-inline:10px}.top p{font-size:15px}.control{gap:9px}.metrics{gap:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><b>Смотр</b><span>Проверка реализации</span></div><button id="clear" disabled>Очистить</button></header>
+<section class="top"><h1>Сверка макета</h1><p>Сравните два PNG одинакового размера. Возьмите одну версию, ширину и состояние. Дождитесь загрузки шрифтов в браузере.</p></section>
+<section class="inputs" aria-label="Исходные изображения">
+<label class="input"><span class="num">01</span><strong>Макет Figma</strong><span class="note">Перетащите экспорт фрейма</span><span class="pick">Выбрать PNG</span><input type="file" accept="image/png" id="figma" aria-label="Выбрать экспорт Figma"></label>
+<label class="input"><span class="num">02</span><strong>Реализация</strong><span class="note">Перетащите снимок браузера</span><span class="pick">Выбрать PNG</span><input type="file" accept="image/png" id="web" aria-label="Выбрать снимок браузера"></label>
+</section>
+<p id="notice" role="status">Оба изображения останутся в этой вкладке. Файлы никуда не отправляются.</p>
+<div class="empty" id="empty">
+<svg viewBox="0 0 106 76" aria-hidden="true" fill="none" stroke="#172028" stroke-width="2"><path fill="#fff" d="M7 10h90v56H7z"/><path fill="#163db7" stroke="none" d="M17 21h26v34H17z"/><path d="M64 24h23M64 33h23M64 42h15"/><path d="M53 2v72" stroke="#163db7" stroke-width="3"/><path d="M49 2h8M49 74h8" stroke="#163db7" stroke-width="3"/></svg>
+<p>Здесь появится сравнение</p>
+</div>
+<section id="result" hidden aria-label="Результаты сверки">
+<dl class="metrics" aria-live="polite">
+<div><dt>Доля отличий</dt><dd id="percent"></dd></div>
+<div><dt>Отличающихся пикселей</dt><dd id="count"></dd></div>
+<div><dt>Границы отличий в пикселях</dt><dd id="region"></dd></div>
+</dl>
+<div class="controls">
+<div role="group" class="group" aria-label="Способ просмотра">
+<button data-mode="split" aria-pressed="true">Шторка</button><button data-mode="fade" aria-pressed="false">Наложение</button><button data-mode="diff" aria-pressed="false">Разница</button>
+</div>
+<label id="mixGroup" class="control"><span id="mixLabel">Граница</span><input type="range" min="0" max="100" value="50" id="mix"><output for="mix" id="amount">50%</output></label>
+<label class="control">Порог RGB<input type="range" min="0" max="255" value="16" id="threshold"><output for="threshold" id="level">16</output></label>
+<button id="zoom" aria-pressed="false">Масштаб 1:1</button>
+</div>
+<div class="stage" id="stage" tabindex="0" aria-label="Сравнение изображений. Границу можно менять ползунком">
+<div id="plane" class="split">
+<canvas id="base" aria-label="Макет Figma"></canvas><canvas id="overlay" aria-label="Снимок браузера"></canvas><canvas id="map" aria-label="Карта отличий" hidden></canvas><div id="bar"></div>
+</div>
+</div>
+<div class="foot"><span id="guide"></span><span id="size" class="cap"></span></div>
+</section>
+<details><summary>Как читать результат</summary>
+<p>Экспортируйте фрейм в PNG 1×. Снимите ту же область браузера при масштабе 100% и одном пикселе файла на CSS-пиксель. Синхронизируйте данные, тему, состояние, позиции прокрутки и кадры анимации. Для очень длинной страницы используйте одинаковые участки обоих изображений.</p>
+<p>Сравнение идёт на белой подложке в исходном разрешении. Пиксель отмечается, когда разница хотя бы одного канала RGB превышает порог. Ноль учитывает даже минимальные различия. Границы охватывают все отмеченные пиксели от верхнего левого угла, начало отсчёта равно нулю.</p>
+<p>Проверьте положение текста, высоту строки, поля, изображения и состояния. Учитывайте сглаживание шрифтов. Небольшой процент отличий может скрывать пропавшую кнопку. Порог меняет только подсветку и подсчёт. Решение о приёмке остаётся за человеком.</p>
+</details>
+<footer>Локальная обработка PNG до 16 миллионов пикселей, 8 192 пикселей по стороне и 32 МиБ на файл. Кнопка «Очистить» убирает снимки из просмотра.</footer>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const inputs=[byId('figma'),byId('web')], notes=[...document.querySelectorAll('.note')], prompts=notes.map(n=>n.textContent);
+const sources=[null,null], tickets=[0,0], issues=['',''];
+const canvases=[byId('base'),byId('overlay'),byId('map')], contexts=canvases.map(c=>c.getContext('2d',{willReadFrequently:true}));
+const plane=byId('plane'), mix=byId('mix'), threshold=byId('threshold'), modes=[...document.querySelectorAll('[data-mode]')];
+let mode='split', delta=null, gray=null, drew=null, pending=0;
+const fmt=v=>v.toLocaleString('ru-RU');
+function status(text,bad=false){
+  byId('notice').textContent=text;
+  byId('notice').classList.toggle('bad',bad);
+}
+function resetResult(){
+  cancelAnimationFrame(pending);
+  delta=null;gray=null;
+  drew=null;
+  byId('result').hidden=true;
+  byId('empty').hidden=false;
+  for(const c of canvases){c.width=1;c.height=1}
+  for(const id of ['count','percent','region','size'])byId(id).textContent='';
+}
+function view(){
+  for(const button of modes)button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
+  plane.classList.toggle('split',mode==='split');
+  const native=byId('zoom').getAttribute('aria-pressed')==='true';
+  plane.classList.toggle('native',native);
+  byId('bar').hidden=mode!=='split';
+  byId('mixGroup').hidden=mode==='diff';
+  byId('mixLabel').textContent=mode==='split'?'Граница':'Реализация';
+  byId('amount').value=mix.value+'%';
+  byId('bar').style.left=mix.value+'%';
+  canvases[1].style.clipPath=mode==='split'?'inset(0 0 0 '+mix.value+'%)':'none';
+  canvases[1].style.opacity=mode==='fade'?mix.value/100:1;
+  canvases[2].hidden=mode!=='diff';
+  byId('guide').textContent={
+    split:'Слева макет, справа реализация. Перемещайте границу на изображении или ползунком.',
+    fade:'При 0% виден только макет, при 100% только реализация.',
+    diff:'Оранжевый цвет показывает отличия, серая подложка повторяет макет.'
+  }[mode];
+}
+function measure(){
+  if(!delta)return;
+  const w=canvases[0].width,h=canvases[0].height, limit=Number(threshold.value);
+  let x0=w,y0=h,x1=-1,y1=-1,n=0;
+  const pixels=drew.data;
+  for(let i=0;i<delta.length;i++){
+    const j=i*4, different=delta[i]>limit;
+    if(different){
+      const x=i%w, y=Math.floor(i/w);
+      if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;n++;
+    }
+    pixels[j]=different?255:gray[i];
+    pixels[j+1]=different?91:gray[i];
+    pixels[j+2]=different?28:gray[i];
+  }
+  contexts[2].putImageData(drew,0,0);
+  byId('count').textContent=fmt(n)+' из '+fmt(w*h);
+  const percent=100*n/(w*h);
+  byId('percent').textContent=(n&&percent<.01?'< 0,01':percent.toLocaleString('ru-RU',{maximumFractionDigits:2}))+'%';
+  byId('region').textContent=n?'x '+x0+', y '+y0+' / '+(x1-x0+1)+' × '+(y1-y0+1):'Нет при этом пороге';
+}
+function compare(){
+  resetResult();
+  if(issues.some(Boolean))return status(issues.filter(Boolean).join(' '),true);
+  if(!sources[0]||!sources[1])return status('Выберите второй PNG для сравнения.');
+  const [a,b]=sources, w=a.naturalWidth, h=a.naturalHeight;
+  if(w!==b.naturalWidth||h!==b.naturalHeight)
+    return status('Размеры не совпадают. Проверьте ширину фрейма, плотность пикселей и границы снимка. Масштабирование не выполнялось.',true);
+  try{
+    for(const [i,c] of canvases.entries()){
+      c.width=w;c.height=h;
+      if(i<2){
+        contexts[i].fillStyle='#fff';
+        contexts[i].fillRect(0,0,w,h);
+        contexts[i].drawImage(sources[i],0,0);
+      }
+    }
+    drew=contexts[0].getImageData(0,0,w,h);
+    const left=drew.data,right=contexts[1].getImageData(0,0,w,h).data;
+    delta=new Uint8Array(w*h);gray=new Uint8Array(w*h);
+    for(let j=0;j<left.length;j+=4){
+      delta[j/4]=Math.max(Math.abs(left[j]-right[j]),Math.abs(left[j+1]-right[j+1]),Math.abs(left[j+2]-right[j+2]));
+      gray[j/4]=28+Math.round((left[j]*.3+left[j+1]*.6+left[j+2]*.1)*.28);
+    }
+    plane.style.width=w+'px';
+    byId('size').textContent=w+' × '+h+' px';
+    view();measure();
+    byId('empty').hidden=true;byId('result').hidden=false;
+    status('Размеры совпадают. Проверьте различия в тексте, отступах и состоянии элементов.');
+  }catch{
+    resetResult();
+    status('Не удалось сравнить эти снимки. Попробуйте экспортировать одинаковые участки поменьше.',true);
+  }
+}
+async function choose(i,file){
+  if(!file)return;
+  const t=++tickets[i];
+  sources[i]=null;issues[i]='';resetResult();
+  byId('clear').disabled=false;
+  notes[i].textContent='Читаем PNG…';
+  status('Проверяем формат и размер.');
+  let url;
+  try{
+    if(file.size>32*1024*1024)throw Error('Файл больше 32 МиБ.');
+    const header=new DataView(await file.slice(0,24).arrayBuffer());
+    if(header.byteLength<24||header.getUint32(0)!==0x89504e47||header.getUint32(4)!==0x0d0a1a0a||header.getUint32(12)!==0x49484452)
+      throw Error('Нужен файл PNG.');
+    const w=header.getUint32(16),h=header.getUint32(20);
+    if(!w||!h||w>8192||h>8192||w*h>16000000)throw Error('Размер за пределами допустимого. Возьмите меньший участок.');
+    const image=new Image();
+    url=URL.createObjectURL(new Blob([file],{type:'image/png'}));
+    image.src=url;
+    await image.decode();
+    if(t!==tickets[i])return;
+    if(image.naturalWidth!==w||image.naturalHeight!==h)throw Error('Размер PNG не совпадает с заголовком.');
+    sources[i]=image;
+    const name=file.name.length>40?file.name.slice(0,19)+'…'+file.name.slice(-16):file.name;
+    notes[i].textContent=name+' / '+w+' × '+h;
+  }catch(e){
+    if(t!==tickets[i])return;
+    issues[i]=(i?'Реализация. ':'Макет. ')+(e instanceof DOMException?'Не удалось прочитать PNG.':e.message);
+    notes[i].textContent=prompts[i];
+  }finally{
+    if(url)URL.revokeObjectURL(url);
+  }
+  compare();
+}
+inputs.forEach((input,i)=>{
+  input.addEventListener('change',()=>{choose(i,input.files[0]);input.value=''});
+  const box=input.parentElement;
+  box.addEventListener('dragover',e=>{e.preventDefault();box.classList.add('drag')});
+  box.addEventListener('dragleave',()=>box.classList.remove('drag'));
+  box.addEventListener('drop',e=>{e.preventDefault();box.classList.remove('drag');choose(i,e.dataTransfer.files[0])});
+});
+for(const ev of ['dragover','drop'])window.addEventListener(ev,e=>e.preventDefault());
+for(const b of modes)b.addEventListener('click',()=>{mode=b.dataset.mode;view()});
+byId('zoom').addEventListener('click',e=>{
+  e.currentTarget.setAttribute('aria-pressed',String(!plane.classList.contains('native')));view();
+});
+mix.addEventListener('input',view);
+threshold.addEventListener('input',()=>{
+  byId('level').value=threshold.value;
+  cancelAnimationFrame(pending);pending=requestAnimationFrame(measure);
+});
+function slide(e){
+  if(mode!=='split'||!e.isPrimary)return;
+  const rect=plane.getBoundingClientRect();
+  mix.value=Math.round(100*(e.clientX-rect.left)/rect.width);
+  view();
+}
+plane.addEventListener('pointerdown',e=>{if(e.button===0&&mode==='split'){plane.setPointerCapture(e.pointerId);slide(e)}});
+plane.addEventListener('pointermove',e=>{if(plane.hasPointerCapture(e.pointerId))slide(e)});
+byId('clear').addEventListener('click',()=>{
+  inputs.forEach((input,i)=>{tickets[i]++;input.value='';sources[i]=null;issues[i]='';notes[i].textContent=prompts[i]});
+  resetResult();mode='split';mix.value=50;threshold.value=16;byId('level').value='16';
+  byId('zoom').setAttribute('aria-pressed','false');view();
+  byId('clear').disabled=true;status('Снимки убраны. Можно выбрать новую пару.');inputs[0].focus();
+});
+</script>
+</body>
+</html>

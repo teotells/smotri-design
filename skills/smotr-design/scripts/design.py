@@ -12,38 +12,38 @@ import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1] / "references"
 ALBUM = Path.home() / ".codex" / "skill-sources" / "research-smotr"
-STOP = set("сделай нужно нужен проект сайт дизайн красивый интерфейс экран продукт для как про или при это the for and with design web website app ui ux".split())
+STOP = set("сделай сделайте создать нужна нужно нужен проект сайт сайта сайты дизайн красивый интерфейс экран продукт страницу страница для как про или при это the for and with design web website app ui ux from page make".split())
 SOURCE = {"лебедев":"LE", "студия":"LE", "artlebedev":"LE", "lebedev":"LE", "далее":"DA",
           "dalee":"DA", "awwards":"AW", "cpeople":"CP", "robot":"RR", "редмэдробот":"RR"}
 # Phrases distinguish the task from the client's industry.
 INTENT = {
-    "brand": r"логотип|айдентик|фирменн\w* стил|\blogo\b|брендинг|wordmark",
-    "map": r"карт[ауы] (?:города|местности|мира|пунктов)|маршрут|географ|\bmap\b",
-    "finance": r"финтех|перевод\w* (?:средств|денег)|кошел|\bfintech\b|банковск\w+ карт",
+    "brand": r"\bлого\b|логотип|айдентик|фирменн\w* стил|\blogo\b|брендинг|wordmark",
+    "map": r"карт[ауы] (?:города|местности|мира|пунктов|выдачи|доставки|филиалов)|пункт\w* выдачи|\bпвз\b|маршрут|географ|\bmaps?\b",
+    "finance": r"финтех|перевод\w* (?:средств|денег)|кошел|\bfintech\b|банковск\w+ карт|истори\w* (?:операций|платежей|переводов)|выписк\w* по счет|обмен валют",
     "checkout": r"\bcheckout|оплат|оформлени\w+ заказ|платежн\w+ форм|корзин",
-    "commerce": r"каталог|маркетплейс|карточк\w+ товар|интернет магазин|e ?commerce|\bpdp\b",
-    "admin": r"админ|очеред\w* (?:заяв|заказ|обращ|тикет)|\bcrm\b|back ?office",
-    "data": r"дашборд|инфографик|визуализаци\w+ данн|dashboard|аналитическ\w+ панел",
+    "commerce": r"каталог|маркетплейс|карточк\w+ товар|\bмагазин\b|интернет магазин|e ?commerce|\bpdp\b",
+    "admin": r"админ|кабинет оператора|канбан|очеред\w* (?:заяв|заказ|обращ|тикет)|\bcrm\b|back ?office",
+    "data": r"дашборд|график(?:и|а|ов)?\b|диаграмм|инфографик|визуализаци\w+ данн|dashboard|аналитическ\w+ панел",
     "mobile": r"\btma\b|mini ?app|мобильн\w+ прилож|telegram|телеграм",
     "signage": r"навигаци\w+ (?:в|по|для|аэропорт|музе)|вывеск|wayfinding|указател",
     "packaging": r"упаковк|этикетк|packag|label design",
     "print": r"полиграф|плакат|обложк\w+ книг|печатн|постер|poster",
     "system": r"дизайн систем|design system|ui ?kit|библиотек\w+ компонент",
-    "service": r"личн\w+ кабинет|бронирован|самообслуживан",
+    "service": r"личн\w+ кабинет|бронирован|самообслуживан|сайт (?:отеля|гостиницы)|hotel (?:website|booking)",
     "landing": r"лендинг|посадочн\w+ страниц|\blanding\b|промосайт",
     "slides": r"презентац|питчдек|pitch deck|slides",
     "corporate": r"корпоративн\w+ сайт|corporate (?:website|site)",
-    "email": r"рассылк|письм[аоу]|newsletter|\bemail\b",
+    "email": r"рассылк|письм[аоу]\b|дайджест|newsletter|\bemail\b",
     "icons": r"иконк|пиктограмм|icon set",
-    "ai": r"чат бот|ии ассистент|\bllm\b|copilot",
+    "ai": r"чат ?бот|(?:ии|ai) (?:ассистент|помощник|агент|поиск)|ai assistant|ии ассистент|\bllm\b|copilot",
     "immersive": r"\bwebgl\b|\b3d\b|иммерсив|\bvr\b",
     "motion": r"моуш|анимац|motion",
-    "education": r"обучен|тренажер|онбординг|\blms\b",
-    "game": r"игрово|\bhud\b|аркад|геймдизайн",
-    "editor": r"редактор|конструктор|артборд",
+    "education": r"\bурок|обучен|тренажер|онбординг|\blms\b",
+    "game": r"\bигр(?:а|ы|у)\b|игрово|\bhud\b|аркад|геймдизайн",
+    "editor": r"\beditor\b|редактор(?!ск)|конструктор|артборд",
     "portfolio": r"портфолио|portfolio",
-    "health": r"клиник|прием к врачу|медицин|пациент",
-    "culture": r"афиш|музе|фестивал|событи",
+    "health": r"клиник|результат\w* анализ|\bврач\w*|прием к врачу|медицин|пациент",
+    "culture": r"афиш|музе|фестивал|выставк|событи",
     "media": r"лонгрид|журнал|longread|издани",
     "social": r"соцсет|социальн\w+ сет|сторис|пост для|баннер",
     "object": r"промышленн\w+ дизайн|корпус|предметн\w+ дизайн"
@@ -78,8 +78,15 @@ def shortlist(q, options, intent=False):
     ranked = []
     for x in options:
         score = overlap(words,terms(x["tags"]+" "+x["name"]+" "+x["id"]))
-        if intent and re.search(INTENT[x["id"]],q):
-            score += 9
+        if intent:
+            match = re.search(INTENT[x["id"]], q)
+            if match:
+                # The requested deliverable often precedes a domain or channel.
+                score += 9
+                if len(q[:match.start()].split()) <= 2 and not re.search(r"\b(?:для|после|в|for|on) $",q[:match.start()]):
+                    score += 5 if match.start() else 8
+                if x["id"] == "mobile" and re.search(r"\b(?:корзин|оплат|каталог|перевод|запис|банков|кошел|анализов|пациент|транзакц|бронирован)",q):
+                    score -= 13
         if x["id"] in words:
             score += 4
         if score:
@@ -148,6 +155,11 @@ FRAME_TYPES = {
 }
 WEB_KITS = set("landing corporate portfolio immersive media commerce checkout service mobile finance admin data ai editor health education map system".split())
 
+UI_ROLES = {FRAME_TYPES["screen"],FRAME_TYPES["fragment"]}
+DIGITAL = {"Веб-дизайн","Промосайт","Магазин и каталог","Интерфейс","Рабочий интерфейс","Оплата",
+           "Мобильный продукт","Портфолио. Отдельный кадр","Презентация веб-проекта","Веб-проект",
+           "Цифровой проект","Цифровой продукт","Игра","Дизайн-концепт","Исследование и разработка"}
+
 def more(key):
     group = load("screens").get(key)
     if not group:
@@ -174,7 +186,7 @@ def counters(db, studies):
     return {"extra_projects":len(extras),"extra_frames":sum(types.values()),"extra_types":dict(types),
             "catalog_notes":len(load("catalog-notes")),"works":len(w),"frames":sum(bool(x["image"]) for x in w),"studies":len(studies),
             "sources":dict(Counter(x["source"] for x in w)), "kits":len(load("kits")),
-            "styles":len(load("styles")), "elements":len(db["facets"]), "reading_rules":len(load("books"))}
+            "routes":sum(len(x["routes"]) for x in load("kits")), "styles":len(load("styles")), "elements":len(db["facets"]), "reading_rules":len(load("books"))}
 
 def path_to_frame(row):
     path = ALBUM / "frames" / (row["id"]+".jpg")
@@ -235,6 +247,8 @@ def rank(db, studies, query, source="", kit=None, visual=False, authored=False, 
             attrs.extend(db["facets"][k]["name"] for k in w["details"])
             matched += 2*overlap(q,terms(" ".join(attrs)))
             primary = studies.get(w["id"],{})
+            visible = [primary.get("seen","")] + [pic["seen"] for pic in (group or {}).get("pictures",[])]
+            matched += 2*overlap(q,terms(" ".join(visible)))
             matched += max(overlap(q,terms(" ".join(primary.values()))),
                            overlap(q,terms(observations(group))))
             if query_key and len(query_key) >= 4 and query_key in title:
@@ -256,53 +270,158 @@ def figma_plan(kit):
             "Покажи версию и ссылки на фреймы. Переноси во фронтенд только принятые пользователем части. "
             "Затем сравни Figma с браузером на тех же данных и ширинах.")
 
+def rotate(pool, step):
+    if not pool:
+        return []
+    split = step % len(pool)
+    return pool[split:] + pool[:split]
+
+
+def proposals(args, q, kit, styles, blocked):
+    """Choose structures before styling. Distinct routes survive even if one style is required."""
+    def tie(x):
+        return blake2s((q+"/"+x["id"]).encode(),digest_size=8).digest()
+    words = terms(q)
+    def fit(x):
+        return (8*overlap(words,terms(x["cues"])) + 2*overlap(words,terms(x["name"]+" "+x["when"])) +
+                overlap(words,terms(x["scene"])))
+    routes = []
+    for row in kit["routes"]:
+        if row["id"] in blocked:
+            continue
+        r = dict(row,styles=[s for s in row["styles"] if s not in blocked])
+        if r["sample"] in blocked:
+            del r["sample"], r["look"]
+        routes.append(r)
+    if len(routes) < 3:
+        raise ValueError("Оставь хотя бы три композиции этого кита или придумай новую по брифу.")
+    by_fit = sorted(routes,key=lambda r:(-fit(r),tie(r)))
+    routes = rotate(by_fit,args.variant-1)
+    if args.route:
+        if args.route not in {r["id"] for r in routes}:
+            raise ValueError("Проверь ID композиции, выбранный кит и исключения.")
+        routes.sort(key=lambda r:r["id"]!=args.route)
+    pool = [s for s in styles if (kit["id"] in s["fits"] or s["id"]==args.style) and s["id"] not in blocked]
+    if not pool or args.style in blocked:
+        raise ValueError("Выбранный стиль исключён или не осталось подходящих стилей.")
+    ranks = {s["id"]:value for value,s in shortlist(q,pool)}
+    family = {name:i for i,f in enumerate(FAMILIES) for name in f.split()}
+    def affinity(r,s):
+        return ranks.get(s["id"],0) + 4*(s["id"] in r["styles"])
+    options = []
+    used, families = set(),set()
+    for i,r in enumerate(routes[:3]):
+        def priority(s):
+            sid=s["id"]
+            return (sid in used, -(affinity(r,s) + 2*(family[sid] not in families)),tie(s))
+        choices = sorted(pool,key=priority)
+        if not i:
+            if args.style:
+                choices.sort(key=lambda x:x["id"]!=args.style)
+            elif args.variant > 1:
+                first = min(pool,key=lambda s:(-affinity(by_fit[0],s),tie(s)))
+                choices.sort(key=lambda s:s is first)
+        chosen=choices[0]
+        options.append(dict(chosen,route=r))
+        used.add(chosen["id"])
+        families.add(family[chosen["id"]])
+    return options
+
+
 def directions(args,kits,styles,db,studies):
-    q = norm(args.query)
-    tasks = shortlist(q,kits,True)
-    if not tasks and not args.kit:
+    q=norm(args.query)
+    tasks=shortlist(q,kits,True)
+    req = next((k["id"] for k in kits if any(x["id"]==args.route for x in k["routes"])),None)
+    if args.route and not req:
+        raise ValueError("Неизвестный ID композиции — "+args.route)
+    if not tasks and not args.kit and not req:
         raise ValueError("Тип задачи не определён. Выбери --kit из списка kits.")
-    kit = args.kit or tasks[0][1]["id"]
-    primary = next(x for x in kits if x["id"]==kit)
-    related = [v["id"] for score,v in tasks if v["id"]!=kit and score>=8][:2]
-    compatible = [s for s in styles if kit in s["fits"]]
-    # Vary comparable candidates by the concrete brief, not by the current date.
-    def tie(s):
-        return blake2s((q+"/"+s["id"]).encode(),digest_size=8).digest()
-    compatible.sort(key=tie)
-    ranking = dict((s["id"],value) for value,s in shortlist(q,compatible))
-    pool = sorted(compatible,key=lambda s:-ranking.get(s["id"],0))
-    offset = (args.variant-1) % len(pool)
-    pool = pool[offset:]+pool[:offset]
-    first = next(s for s in styles if s["id"]==args.style) if args.style else pool[0]
-    family = next((g.split() for g in FAMILIES if first["id"] in g.split()),[first["id"]])
-    second = next((s for s in pool if s["id"] not in family),next(s for s in pool if s["id"]!=first["id"]))
-    anchors = load("anchors")
-    by_id = {w["id"]:w for w in db["works"]}
-    candidates = rank(db,studies,q,kit=kit,visual=True,prefer_screens=kit in WEB_KITS)
-    if not candidates:
-        candidates=rank(db,studies,"",kit=kit,visual=True,prefer_screens=kit in WEB_KITS)
+    kit = args.kit or req or tasks[0][1]["id"]
+    primary=next(x for x in kits if x["id"]==kit)
+    related=[v["id"] for score,v in tasks if v["id"]!=kit and score>=8][:2]
+    by_id={w["id"]:w for w in db["works"]}
+    valid={v["id"] for v in styles} | {r["id"] for k in kits for r in k["routes"]}
+    blocked={value.upper() if value.upper() in by_id else value.lower() for value in args.avoid}
+    unknown=blocked-valid-set(by_id)
+    if unknown:
+        raise ValueError("Неизвестные исключения — "+", ".join(sorted(unknown)))
+    options=proposals(args,q,primary,styles,blocked)
+    web=kit in WEB_KITS
+    frames=load("screens")
+    selected=set()
     refs=[]
-    if candidates:
-        if args.variant > 1:
-            ix = (args.variant-1) % min(8,len(candidates))
-            candidates = candidates[ix:]+candidates[:ix]
-        refs.append(dict(card(candidates[0],studies),why="Проверь сходство задачи и обязательных данных."))
-    for s in (first,second):
-        opts=[v for v in anchors[s["id"]] if v["id"] not in [x["id"] for x in refs]]
+    def include(w,why):
+        if len(refs)>=3 or w["id"] in blocked or w["id"] in selected:
+            return
+        selected.add(w["id"])
+        refs.append(dict(card(w,studies),why=why,analysis=studies.get(w["id"]),extra=more(w["id"])))
+
+    # Read a related piece of work as a design question, not a claim that a flow was implemented.
+    route=options[0]["route"]
+    if "sample" in route:
+        include(by_id[route["sample"]],"Композиция «"+route["name"]+"». "+route["look"])
+
+    # A transfer suggestion mentioning a checkout does not make a picture of a box a checkout.
+    words_q=terms(q)
+    samples={r["sample"] for r in primary["routes"]}
+    subject=words_q-terms(primary["name"]+" "+primary["tags"])
+    matches=[]
+    for w in db["works"]:
+        key=w["id"]
+        if key not in studies or kit not in w["kits"] or key in blocked or key in selected:
+            continue
+        group=frames.get(key)
+        screen=includes(group,"screen")
+        if web and not screen and w["kind"] not in DIGITAL and key not in samples:
+            continue
+        seen=studies.get(key,{}).get("seen","")
+        if group:
+            seen+=" "+" ".join(p["seen"] for p in group["pictures"] if not web or p["role"] in UI_ROLES)
+        words=terms(w["title"])
+        close=overlap(subject,words)
+        score=4*close+overlap(words_q,words)+overlap(subject,terms(seen))
+        if not score and not (web and screen):
+            continue
+        score+=int(w["kits"][0]==kit)+6*(web and screen)
+        matches.append((score,w,screen,close))
+    if matches:
+        matches.sort(key=lambda x:-x[0])
+        best=matches[0][0]
+        _,w,screen,close=rotate([x for x in matches if x[0]==best],args.variant-1)[0]
+        common=sorted(subject & terms(w["title"]),key=lambda t:(-len(t),t))[:3]
+        why=("В названии есть «"+"», «".join(common)+"». " if common else
+             "Родственная тема в названии. " if close else "Ещё один пример из того же набора. ")
+        why+=("Сверь расположение действия и содержания на дополнительном экране." if screen else
+              "Сопоставь видимую деталь и границу её применения с задачей.")
+        include(w,why)
+    if web and not any(includes(r["extra"],"screen") for r in refs):
+        screens=[w for _,w,screen,_ in matches if screen]
+        if screens:
+            include(rotate(screens[:4],args.variant-1)[0],"Пример интерфейса. Сравни иерархию первого экрана, отрасль может отличаться.")
+    for s in options:
+        opts=[v for v in load("anchors")[s["id"]] if v["id"] in studies and v["id"] not in blocked and v["id"] not in selected]
         if opts:
-            chosen=next((v for v in opts if by_id[v["id"]]["source"] not in [x["source"] for x in refs]),opts[0])
-            refs.append(dict(card(by_id[chosen["id"]],studies),why=chosen["why"]))
-    for v in refs:
-        v["analysis"]=studies.get(v["id"])
-        v["extra"]=more(v["id"])
-    return dict(workflow=figma_plan(primary),reading=books(q,kit,brief=True),kit=primary,related=related,directions=[first,second],references=refs,
-                check="Сравни два разных способа показать доказательство и выполнить задачу. Меняй структуру, масштаб, материал и поведение, сохраняя данные. Проверь срыв сценария и малый формат.")
+            chosen=min(rotate(opts,args.variant-1),key=lambda v:by_id[v["id"]]["source"] in [x["source"] for x in refs])
+            include(by_id[chosen["id"]],"Приём для «"+s["route"]["name"]+"». "+chosen["why"])
+    return dict(workflow=figma_plan(primary),reading=books(q,kit,brief=True),
+                kit={k:v for k,v in primary.items() if k!="routes"},related=related,directions=options,references=refs,
+                excluded=sorted(blocked),
+                check="Сравни три варианта на одном материале без цвета. Проверь различие первого действия, композиции, доказательства и малого формата. Замени неподходящую идею собственной.")
+
+
 
 LABELS = dict(name="Название",goal="Цель",structure="Структура",components="Состав",states="Состояния",
  signature="Деталь",small="Малый формат",check="Проверка",behavior="Гипотеза",composition="Композиция",
  type="Типографика",color="Цвет",material="Материал",motion="Движение",mobile="Адаптация",avoid="Граница",
  perception="Гипотеза",palette="Палитра",seen="Видно",mind="Гипотеза",test="Проверка",limit="Граница",
  transfer="Перенос",risk="Риск",status="Основание",reading="Плотность",layout="Расположение",medium="Материал")
+
+def print_route(r):
+    print("\n["+r["id"]+"]",r["name"])
+    for k,title in [("when","Подходит, когда"),("scene","Композиция"),("narrow","Малый формат"),("verify","Проба")]:
+        print(title,"—",r[k])
+    if "sample" in r:
+        print("Пример ["+r["sample"]+"]",r["look"])
 
 def describe(x):
     for k,v in x.items():
@@ -350,6 +469,8 @@ def main():
             c.add_argument("--limit",type=int,default=4)
         if name=="plan":
             c.add_argument("--style",choices=[s["id"]for s in styles])
+            c.add_argument("--avoid",action="append",default=[],metavar="ID",help="Исключить стиль, композицию или работу по ID. Флаг можно повторить.")
+            c.add_argument("--route",help="Первой показать конкретную композицию выбранного кита")
             c.add_argument("--variant",type=int,choices=range(1,10),default=1)
         if name=="find":
             c.add_argument("--source",default="")
@@ -395,7 +516,10 @@ def main():
             except ValueError as error:p.error(str(error))
     if a.json or a.cmd=="stats":print(json.dumps(result,ensure_ascii=False,indent=2))
     elif a.cmd in ("kits","styles"):
-        if a.id:describe(result)
+        if a.id:
+            describe(result)
+            for route in result.get("routes",[]):
+                print_route(route)
         else:
             for k,v in result.items():print(k,"—",v)
     elif a.cmd=="books":
@@ -406,8 +530,11 @@ def main():
         describe(result["kit"])
         if result["related"]:print("Смежные наборы —",", ".join(result["related"]))
         for s in result["directions"]:
-            print("\n["+s["id"]+"]")
-            describe(s)
+            print_route(s["route"])
+            print("Визуальный язык —",s["name"],"["+s["id"]+"]")
+            print("Набор —",s["type"])
+            print("Материал —",s["material"])
+            print("Ограничение —",s["avoid"])
         for r in result["references"]:print_card(r)
         for b in result["reading"]:print_book(b,True)
         print("\n"+result["check"])

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Offline CLI regression tests. Run with python3 -B test-smotr.py [path/to/smotr-design]."""
 import json
+import importlib.util
+from types import SimpleNamespace
 from pathlib import Path
 import subprocess
 import sys
@@ -9,6 +11,64 @@ import unittest
 
 DEFAULT = Path(__file__).resolve().parent / "skills" / "smotr-design"
 SKILL = Path(sys.argv[1]).expanduser().resolve() if len(sys.argv) > 1 else DEFAULT
+
+
+BRIEFS = """landing-cut|лендинг часов с макро механизма
+corporate-chain|корпоративный сайт завода оборудования
+commerce-source|интернет-магазин кофе премиум
+checkout-return|оплата и СБП в мобильном приложении
+finance-trace|история платежей
+admin-desk|B2B очередь заявок для оператора
+data-multiples|дашборд сравнения продаж за два периода
+mobile|TMA мобильное приложение
+map-points|карта пунктов выдачи и доставки
+editor-time|редактор видео и монтаж звука
+media-field|лонгрид об архитектуре города
+portfolio-room|портфолио фотографа
+culture-poster|афиша выставки стекла
+brand-word|логотип школы
+packaging-shelf|упаковка кофе
+print-turn|обложка и развороты книги
+signage-fork|навигация в аэропорту и указатели
+object-grip|предметный дизайн ручки чайника
+slides-decision|презентация для инвесторов
+motion-state|микроанимация кнопки в корзине
+immersive-inspect|3D конфигуратор изделия WebGL
+game-field|игра аркада с HUD
+social-steps|карусель для соцсетей
+service-match|сайт отеля с выбором номера
+education-lab|интерактивный тренажёр по физике
+health-visit|запись к врачу в клинике
+email-receipt|письмо после оплаты
+ai-sources|ИИ ассистент с источниками
+icons-family|набор контурных иконок
+system-modes|дизайн-система с темами и токенами
+service-status|личный кабинет
+admin-desk|админка очереди заявок
+checkout-return|checkout СБП оплата
+email-digest|news email newsletter
+data|dashboard for bank finance
+checkout|форма оплаты
+finance-water|банковская карта
+email-return|письмо для подтверждения адреса
+service-date|бронирование на дату
+commerce-spec|интернет-магазин походного снаряжения, сравнение моделей
+landing|сайт мастерской
+admin-bays|канбан доска задач
+brand|логотип медицинской клиники
+landing|лендинг банковской карты
+finance-send|перевод денег в Telegram Mini App
+email|email подтверждения заказа
+mobile|mobile app onboarding
+editor|visual editor for data
+map-points|pickup points map
+signage-face|вывеска для кофейни
+data|аналитическая панель банка
+checkout|платежная форма СБП
+corporate|корпоративный сайт для IT компании
+commerce-repeat|оптовый магазин кофе B2B
+education-path|платформа обучения с прогрессом курса
+health-record|мобильное приложение с результатами анализов пациента"""
 
 
 class SmotrCLI(unittest.TestCase):
@@ -211,7 +271,7 @@ class SmotrCLI(unittest.TestCase):
             w=self.cli("design","plan",q,"--json")
             self.assertEqual(w["kit"]["id"],k,q)
             self.assertIn("Figma",w["workflow"])
-            self.assertEqual(len({s["id"]for s in w["directions"]}),2)
+            self.assertEqual(len({s["id"]for s in w["directions"]}),3)
             self.assertGreaterEqual(len(w["references"]),2)
             self.assertEqual(len({b["group"] for b in w["reading"]}),2)
             self.assertTrue(all(k in b["kits"] and b["test"] for b in w["reading"]))
@@ -227,6 +287,90 @@ class SmotrCLI(unittest.TestCase):
         self.cli("design","show","bogus",failure=True)
         self.cli("design","find","--limit",0,failure=True)
         self.cli("design","plan","$$$$",failure=True)
+
+    def test_routes(self):
+        spec=importlib.util.spec_from_file_location("smotr",SKILL/"scripts/design.py")
+        design=importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(design)
+        kits,styles,db,notes=map(design.load,("kits","styles","collection","studies"))
+        records={w["id"]:w for w in db["works"]}
+        self.assertTrue(all(w["kits"] for w in records.values()))
+        style_index={s["id"]:s for s in styles}
+        routes=[r for k in kits for r in k["routes"]]
+        self.assertEqual(len(routes),4*len(kits))
+        for key in ("id","sample","scene","narrow","verify","look"):
+            self.assertEqual(len({r[key] for r in routes}),len(routes),key)
+        for k in kits:
+            self.assertEqual(len(k["routes"]),4)
+            for r in k["routes"]:
+                self.assertTrue(r["id"].startswith(k["id"]+"-"))
+                self.assertIn(r["sample"],notes)
+                self.assertIn(k["id"],records[r["sample"]]["kits"])
+                self.assertTrue(r["cues"] and len(set(r["styles"]))==2)
+                self.assertTrue(all(k["id"] in style_index[s]["fits"] for s in r["styles"]))
+
+        for line in BRIEFS.splitlines():
+            expected,q=line.split("|")
+            args=SimpleNamespace(query=q,kit=None,route=None,style=None,variant=1,avoid=[])
+            result=design.directions(args,kits,styles,db,notes)
+            options=result["directions"]
+            primary=options[0]["route"]
+            self.assertIn(expected,(result["kit"]["id"],primary["id"]),q)
+            self.assertEqual(len({x["route"]["id"] for x in options}),3,q)
+            self.assertEqual(len({x["id"] for x in options}),3,q)
+            self.assertTrue(all(result["kit"]["id"] in x["fits"] for x in options),q)
+            refs=result["references"]
+            self.assertEqual(refs[0]["id"],primary["sample"])
+            self.assertTrue(all(r["why"] and r["analysis"] for r in refs),q)
+            self.assertEqual(len({x["id"] for x in refs}),3,q)
+
+    def test_alternatives(self):
+        args=["plan","карта пунктов выдачи","--json"]
+        picked=self.cli("design",*args)
+        base=picked["directions"][0]
+        omit=[base["id"],base["route"]["id"],picked["references"][0]["id"]]
+        alt=self.cli("design",*args,"--avoid",omit[0],"--avoid",omit[1],"--avoid",omit[2].lower())
+        self.assertEqual(set(omit),set(alt["excluded"]))
+        for x in alt["directions"]:
+            self.assertNotIn(x["id"],omit)
+            self.assertNotIn(x["route"]["id"],omit)
+            self.assertFalse(set(omit)&set(x["route"]["styles"]))
+        for r in alt["references"]:
+            self.assertNotIn(r["id"],omit)
+        pinned=self.cli("design","plan","проект","--route","commerce-repeat","--style","gallery","--avoid","CP4311ECD3C","--json")
+        self.assertEqual(pinned["kit"]["id"],"commerce")
+        self.assertEqual(pinned["directions"][0]["route"]["id"],"commerce-repeat")
+        self.assertNotIn("sample",pinned["directions"][0]["route"])
+        self.assertEqual(pinned["directions"][0]["id"],"gallery")
+        self.assertNotIn("CP4311ECD3C",[r["id"] for r in pinned["references"]])
+        for pair in [("--avoid","missing"),("--route","missing"),("--route","map-points","--kit","brand"),
+                     ("--style","atlas","--avoid","atlas"),("--route","map-path","--avoid","map-path")]:
+            self.cli("design",*args,*pair,failure=True)
+
+    def test_crop(self):
+        args=["--subject",56,22,83,74,"--padding",14,"--json"]
+        a,b=self.cli("crop","1600x1000","1280x600","390x540",*args)
+        self.assertTrue(a["ok"])
+        self.assertFalse(b["ok"] or b["art_direction"])
+        self.assertAlmostEqual(b["suggested_position"][0],71.96624,places=4)
+        fixed=self.cli("crop","1600x1000","390x540",*args,"--position",*b["suggested_position"])[0]
+        self.assertTrue(fixed["ok"])
+        conflict=self.cli("crop","1600x1000","390x540",*args,"--text",23,10,96,85)[0]
+        self.assertTrue(conflict["text_conflict"] and conflict["art_direction"])
+        self.assertIsNone(conflict["suggested_position"])
+        portrait=self.cli("crop","800x1600","800x800","--subject",10,15,25,32,"--json")[0]
+        self.assertEqual(portrait["suggested_position"],[50,30])
+        for bad in [("0x10","1x2",*args),("10x10","20x20","--subject",0,10,100,5),
+                    ("10x10","20x20",*args,"--text",0,0,50,"nan"),("1x1","2x2",*args,"--position",1,105)]:
+            self.cli("crop",*bad,failure=True)
+
+    def test_local_comparison(self):
+        tool=(SKILL/"references/compare.html").read_text(encoding="utf-8")
+        self.assertIn("default-src 'none'",tool)
+        self.assertNotIn("https:",tool)
+        self.assertIn("getImageData",tool)
+        self.assertIn("compare.html",(SKILL/"references/figma.md").read_text(encoding="utf-8"))
+
 
     def test_atlas_completeness(self):
         db = self.db

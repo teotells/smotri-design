@@ -11,6 +11,10 @@
 - [Работа с графикой и иконками](skills/smotr-design/references/production.md), [веб-композиции](skills/smotr-design/references/web.md), [микродетали](skills/smotr-design/references/perception.md) и [проверки с источниками](skills/smotr-design/references/evidence.md).
 - [Сценарий скилла](skills/smotr-design/SKILL.md) и [аудит страницы](skills/smotr-design/scripts/probe.js). Установщик сохраняет прежнюю версию с локальными изменениями.
 
+### [Что изменилось и как проверить](skills/smotr-design/references/changes.md)
+
+У каждого из 30 наборов теперь четыре способа собрать композицию. Для каждого из 120 решений есть свой пример, ориентир в кадре и проверка. Команда `plan` предлагает три идеи под один бриф. Можно закрепить нужную через `--route` и убрать повтор через `--avoid`. В комплекте есть [расчёт кадрирования](skills/smotr-design/references/production.md) и [сверка PNG](skills/smotr-design/references/compare.html). Скачанный HTML открывается локально в браузере.
+
 ### От макета до фронтенда
 
 Для интерфейсов «Смотр» сначала собирает редактируемые макеты в Figma Design, показывает фреймы и прототип, проверяет состояния и ждёт приёмки конкретной версии пользователем. После этого переносит принятые части и сверяет их в браузере. Для работы с файлом требуется доступ к Figma. [Порядок работы и частичная приёмка](skills/smotr-design/references/figma.md). [Локальная сверка состава](skills/smotr-design/scripts/handoff.py) сравнивает набор фреймов с записью решения, не подтверждает согласие самостоятельно и не меняет репозиторий.
@@ -32,6 +36,8 @@ python3 -B skills/smotr-design/scripts/design.py stats
 python3 -B skills/smotr-design/scripts/design.py books "сетку" --kit print
 python3 -B skills/smotr-design/scripts/design.py plan "оплата и СБП в мобильном приложении" --kit checkout
 python3 -B skills/smotr-design/scripts/design.py plan "сайт мастерской" --variant 2
+python3 -B skills/smotr-design/scripts/design.py plan "магазин кофе" --route commerce-repeat --avoid luxury
+python3 -B skills/smotr-design/scripts/crop.py 1600x1000 1280x600 390x540 --subject 56 22 83 74 --padding 14
 python3 -B skills/smotr-design/scripts/design.py find "каталог" --studied --limit 3
 python3 -B skills/smotr-design/scripts/design.py find "выбор даты" --screen --limit 3
 python3 -B skills/smotr-design/scripts/design.py find "карта" --pair --limit 2
