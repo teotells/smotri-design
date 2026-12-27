@@ -218,7 +218,8 @@ def rank(db, studies, query, source="", kit=None, visual=False, authored=False, 
          extra=False, frame_type=None, pair=False, prefer_screens=False):
     q = terms(query)
     query_key = norm(query)
-    if re.search(r"\b(?:выбор\w* дат\w*|выбрать дат\w*|date ?picker|date range)\b",query_key):
+    picker = re.search(r"\b(?:выбор\w* дат[ыау]?|выбрать дат[уаы]?|диапазон\w* дат|выбор\w* период\w*|date ?picker|date ?range(?: ?picker)?)\b", query_key)
+    if picker:
         q = {"календарь","calendar","datepicker"}
     extras = load("screens")
     src = norm(source).replace(" ","")
@@ -253,6 +254,14 @@ def rank(db, studies, query, source="", kit=None, visual=False, authored=False, 
             primary = studies.get(w["id"],{})
             visible = [primary.get("seen","")] + [pic["seen"] for pic in (group or {}).get("pictures",[])]
             matched += 2*overlap(q,terms(" ".join(visible)))
+            if picker:
+                # Calendar artwork and product names alone do not demonstrate a selection.
+                for pic in (group or {}).get("pictures", []):
+                    if pic["role"] not in UI_ROLES or not re.search(r"\bкалендар\w*", pic["seen"].lower()):continue
+                    matched += 22
+                    if re.search(r"пол[яе] дат|выбор\w* дат|поверх форм|диапазон дат|недел|ячейк|шкал\w* времени|столбц\w* дней", pic["seen"].lower()):
+                        matched += 15
+                    break
             matched += max(overlap(q,terms(" ".join(primary.values()))),
                            overlap(q,terms(observations(group))))
             if query_key and len(query_key) >= 4 and query_key in title:
@@ -345,8 +354,9 @@ def directions(args,kits,styles,db,studies):
     related=[v["id"] for score,v in tasks if v["id"]!=kit and score>=8][:2]
     by_id={w["id"]:w for w in db["works"]}
     valid={v["id"] for v in styles} | {r["id"] for k in kits for r in k["routes"]}
-    blocked={value.upper() if value.upper() in by_id else value.lower() for value in args.avoid}
-    unknown=blocked-valid-set(by_id)-set(getattr(args,"views",()))
+    images=getattr(args,"motion_ids",set())
+    blocked={value.upper() if value.upper() in by_id or value.upper() in images else value.lower() for value in args.avoid}
+    unknown=blocked-valid-set(by_id)-images-set(getattr(args,"views",()))
     if unknown:
         raise ValueError("Неизвестные исключения — "+", ".join(sorted(unknown)))
     options=proposals(args,q,primary,styles,blocked)
@@ -449,6 +459,12 @@ def interaction_layouts(result, move, args):
         raise ValueError("Оставь минимум три компоновки выбранного взаимодействия.")
     refs, studies = [], load("studies")
     works = {w["id"]:w for w in load("collection")["works"]}
+    if "still" in move:
+        s=move["still"]
+        rid=s["id"]
+        refs.append(dict(card(works[rid],studies), why="Кадр "+str(s["frame"])+". "+s["look"],
+                         analysis=studies[rid],extra=more(rid)))
+        omit.add(rid)
     for option, key, layout in zip(result["directions"], choices, layouts):
         route = dict(layout, adapted=True, styles=[key])
         option.update(styles[key], route=route, composition=layout["scene"], mobile=layout["narrow"])
@@ -460,8 +476,9 @@ def interaction_layouts(result, move, args):
             option.update(name="Выразительный набор", material="Возьми одну неподвижную фазу с отчётливым рисунком слова.")
         for ref in rotate(load("anchors")[key], args.variant-1):
             rid = ref["id"]
-            if rid not in omit:
-                refs.append(dict(card(works[rid],studies), why=layout["name"]+". "+ref["why"],
+            if rid not in omit and len(refs)<3:
+                omit.add(rid)
+                refs.append(dict(card(works[rid],studies), why="Для стиля «"+option["name"]+"». "+ref["why"],
                                  analysis=studies[rid], extra=more(rid)))
                 break
     result["references"] = refs
@@ -473,7 +490,7 @@ def apply_motion(result, args, motion):
     options = result["directions"]
     move = motion.plan(args.query, kit["id"], args.view or options[0]["route"]["id"], stack=args.stack,
                        variant=args.variant, reduced=args.reduced, pinned=bool(args.route),
-                       exclude=[k for k in result["excluded"] if k in args.views])
+                       exclude=result["excluded"])
     result["motion"] = move
     if not move:
         for option in options:
@@ -607,6 +624,7 @@ def main():
         else:
             try:
                 a.views=motion.layouts()
+                a.motion_ids=motion.catalog().keys()
                 a.view=a.route if a.route in a.views else None
                 if a.view:
                     if a.kit and a.kit!="motion":p.error("Компоновка взаимодействия относится к набору motion.")
@@ -642,7 +660,9 @@ def main():
             print("Материал —",s["material"])
             print("Ограничение —",s["avoid"])
         motion.print_plan(result["motion"])
-        for r in result["references"]:print_card(r)
+        paired=(result["motion"] or {}).get("still",{}).get("id")
+        for r in result["references"]:
+            if r["id"]!=paired:print_card(r)
         for b in result["reading"]:print_book(b,True)
         print("\n"+result["check"])
     else:

@@ -181,7 +181,7 @@ h2{font-size:31px}
 @media(max-width:640px){nav{gap:6px}}
 .meta .nshots{font:12px var(--mono);color:var(--red);flex:none}
 #content article h3{scroll-margin-top:86px}
-#content .extra{padding:18px 0 12px;border-top:1px solid var(--line)}
+#content .extra{scroll-margin-top:86px;padding:18px 0 12px;border-top:1px solid var(--line)}
 #content .assetlinks{display:flex;flex-wrap:wrap;gap:0 18px;line-height:1.7}
 #content .extra img{display:block;max-width:100%;max-height:425px;width:auto;margin:12px auto 16px}
 #content .extra a{display:inline-block;margin:6px 0 0;text-underline-offset:3px}
@@ -459,13 +459,28 @@ function start({works,kits,styles,facets,studies,books,screens={},catalogNotes={
     }
     if(jump){grid.firstChild?.focus({preventScroll:true});window.scrollTo(0,0)}
   }
+  // Preserve instant links in normal use. When scrubbing rapidly, write only the latest fragment.
+  let nextWrite=0, pendingWrite;
+  function share(hash,replace=true){
+    clearTimeout(pendingWrite);
+    if(hash===location.hash)return;
+    const now=performance.now();
+    const write=()=>{
+      const target=hash||location.href.split('#')[0];
+      if(replace)history.replaceState(null,'',target);
+      else history.pushState(null,'',target);
+      nextWrite=Math.max(nextWrite,performance.now())+400;
+    };
+    const delay=nextWrite-now-7600;
+    if(delay>0)pendingWrite=setTimeout(write,delay);
+    else write();
+  }
   function openKey(key,replace=false){
-    if(replace)history.replaceState(null,'','#'+key);
-    else history.pushState(null,'','#'+key);
-    sync();
+    share('#'+key,replace);
+    sync(key);
   }
   function dismiss(){
-    history.replaceState(null,'',location.href.split('#')[0]);sync();
+    share('');sync('');
   }
   const jumpTo=(key,text)=>button(text,()=>openKey(key),'jump');
   function linkTo(url,title){
@@ -496,7 +511,10 @@ function start({works,kits,styles,facets,studies,books,screens={},catalogNotes={
       }
       f.append(el('figcaption',pic.seen));
       const links=el('div','','assetlinks');
-      links.append(linkTo(pic.source,'К публикации'));
+      const anchor=el('a','Ссылка на кадр');
+      anchor.href='#'+w.id+'@'+(i+1);
+      anchor.setAttribute('aria-label','Ссылка на кадр '+(i+1));
+      links.append(anchor,linkTo(pic.source,'К публикации'));
       if(pic.url!==pic.source)links.append(linkTo(pic.url,Number.isFinite(pic.at)?'Ролик':'Исходное изображение'));
       f.append(links);
       article.append(f);
@@ -614,8 +632,8 @@ function start({works,kits,styles,facets,studies,books,screens={},catalogNotes={
       el('h3','Как пользоваться'),el('p','Подбери кит по задаче, затем открой совместимые стили или примеры работ. Для исходных материалов перейди по ссылке на сайт автора. Используй приёмы, сохраняя права авторов на изображения.'),
       el('h3','Клавиатура'),el('p','Клавиша / переводит фокус в поиск. Стрелки влево и вправо листают записи. Escape закрывает просмотр.'));
   }
-  function sync(){
-    const key=location.hash.slice(1),info=entries.get(key);
+  function sync(fragment=location.hash.slice(1)){
+    const [key,num]=fragment.split('@'),info=entries.get(key);
     if(!info&&key!=='about'){if(panel.open)panel.close();viewing=null;return}
     const article=el('article'),heading=el('h2',info?(info.x.title||info.x.name):'Как читать атлас');
     heading.id='detailtitle';
@@ -638,6 +656,19 @@ function start({works,kits,styles,facets,studies,books,screens={},catalogNotes={
     by('next').hidden=by('prev').hidden=!info;
     if(!panel.open)panel.showModal();
     panel.scrollTop=0;
+    if(info?.mode==='works'&&/^[1-9]\d*$/.test(num||'')){
+      const frame=article.querySelectorAll('figure.extra')[Number(num)-1];
+      if(frame){
+        frame.tabIndex=-1;
+        frame.focus({preventScroll:true});
+        const show=()=>{
+          if(panel.open&&frame.isConnected&&document.activeElement===frame)
+            frame.scrollIntoView({block:'start'});
+        };
+        show();
+        if(!window.SMOTR.mode)Promise.allSettled([...article.querySelectorAll('img')].map(img=>img.decode())).then(show);
+      }
+    }
   }
   function step(by){
     if(!viewing)return;
@@ -653,14 +684,14 @@ function start({works,kits,styles,facets,studies,books,screens={},catalogNotes={
     const r=panel.getBoundingClientRect();
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss();
   };
-  window.addEventListener('hashchange',sync);
+  window.addEventListener('hashchange',()=>{clearTimeout(pendingWrite);sync()});
   window.addEventListener('keydown',e=>{
     if(e.ctrlKey||e.metaKey||e.altKey)return;
     if(panel.open){
       if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
     }else if(e.key==='/'&&document.activeElement!==query){e.preventDefault();query.focus()}
   });
-  change(entries.get(location.hash.slice(1))?.mode||'works');sync();
+  change(entries.get(location.hash.slice(1).split('@')[0])?.mode||'works');sync();
 }
 if(window.SMOTR)start(window.SMOTR);
 else by('heading').textContent='Рядом с альбомом нужен файл library.js';

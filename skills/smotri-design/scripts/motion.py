@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1] / "references"
 FILM = Path.home() / ".codex" / "skill-sources" / "research-smotr" / "movement" / "film"
 STACKS = ("react", "js", "vue", "svelte", "web")
 SOURCES = {"motion":"Motion", "bits":"React Bits", "awwwards":"Awwwards", "built":"Built for Motion",
-           "animate":"Animate UI", "magic":"Magic UI", "aceternity":"Aceternity UI"}
+           "animate":"Animate UI", "magic":"Magic UI", "aceternity":"Aceternity UI", "aria":"React Aria"}
 # Defaults describe what matters in a scenario, not a requirement to animate it.
 DEFAULT = {
     "landing":"reveal", "corporate":"layout", "commerce":"gallery", "checkout":"feedback",
@@ -116,14 +116,14 @@ def stack_for(query):
 OMIT = re.compile(
     r"\b(?:без|никак\w*|убери|отключи\w*|исключи\w*|не (?:добавляй|используй|нуж\w*)|no|without|avoid|remove|skip|disable|do not use) "
     r"(?:(?:бесконечн\w*|выезжающ\w*|выпадающ\w*|резк\w*|лишн\w*|infinite|sliding|custom|autoplay) )?"
-    r"(?:движения камер\w*|анимаци\w* (?:фон\w*|камер\w*)|camera (?:motion|movement)|"
+    r"(?:движения камер\w*|анимаци\w* (?:фон\w*|камер\w*)|camera (?:motion|movement)|3d(?: модел\w*| models?)?|webgl|"
     r"перел[её]т\w*(?: (?:фото|товара|снимка))?|скролл\w*|автопрокрутк\w*|автопле\w*|прокрутк\w*|скроллинг\w*|параллакс\w*|галере\w*|"
     r"меню|спиннер\w*|тряски|подпрыгиван\w*|размыт\w*|миган\w*|блик\w*|частиц\w*|курсор\w*|зум\w*|"
     r"scroll\w*|parallax|galler\w*|menu\w*|autoplay|spinner\w*|shak\w*|bounce\w*|zoom\w*|blur\w*|particles?|cursor\w*)\b")
 SKIP = {
     "autoplay":r"автопрокрутк|автопле|autoplay", "scroll":r"скролл|прокрутк|scroll", "gallery":r"галере|galler", "menu":r"меню|menu",
     "parallax":r"параллакс|parallax","spinner":r"спиннер|spinner|infinite|бесконечн",
-    "camera":r"камер|camera","shake":r"тряск|shake","bounce":r"подпрыг|bounce",
+    "3d":r"3d|webgl", "camera":r"камер|camera","shake":r"тряск|shake","bounce":r"подпрыг|bounce",
     "blur":r"размыт|blur","particles":r"частиц|particle","cursor":r"курсор|cursor",
     "zoom":r"зум|zoom","flight":r"перелет|fly to cart","glare":r"блик|shimmer|glare"
 }
@@ -149,6 +149,8 @@ ACTION_PATTERNS = {
     "mega-menu": r"мега ?меню|многоуровнев\w* меню|mega ?menu|navigation menu",
     "mobile-menu": r"гамбургер|бургер|мобильн\w* меню|меню (?:в |на |для )?(?:телефон|смартфон)|mobile menu|hamburger",
     "accordion": r"\bfaq\b|аккордеон|раскры\w* (?:ответ|вопрос)|часто задаваем\w+ вопрос|сворачиван\w* (?:текста|описания)|accordion|disclosure",
+    "date-range": r"\b(?:(?:выбор\w*|выбрать) (?:двух дат|дат|период\w*)|(?:период\w*|диапазон\w*|интервал\w*) дат|даты (?:заезда|поездки|выезда)|дат\w* заезда и выезда|date ?range(?: ?picker)?|range ?calendar|check in (?:and )?check out)\b",
+    "date": r"\b(?:(?:выбор\w*|выбрать|выбир\w*) дат[ауы]|дат[ауые] (?:из |в |через )календар\w*|дейт ?пикер\w*|date ?picker|календар[ьяюе]|calendar)\b",
     "suggest": r"автодополн|автоподстанов|autocomplete|autosuggest|search suggestions|подсказки (?:при вводе|в поиске)",
     "tooltip": r"tooltip|подсказк\w* (?:при (?:навед|фокус)|над)|всплывающ\w* подсказк",
     "modal": r"модал|диалог|попап|\bmodal\b|\bdialog\b|popup",
@@ -165,7 +167,7 @@ ACTION_PATTERNS = {
     "loader": r"индикатор ожидания|ожидание ответа|загрузк\w* отчет|пока загружа|лоадер|спиннер|\b(?:loading indicator|loader|spinner|indeterminate progress)\b",
     "theme": r"переключ\w*.{0,20}тем[уы]|смен\w* тем[уы]|тёмн\w* режим|темн\w* режим|theme (?:toggle|switch)|dark mode",
     "billing": r"(?:тариф|цен\w*|оплат\w*) .{0,30}(?:месяц|год)|(?:месяц|год).{0,34}тариф|billing cycle|month(?:ly)?.{0,20}(?:year|annual)",
-    "swatch": r"(?:выбор\w*|выбир\w*|выбран\w*|смен\w*|меня\w*) (?:цвет|оттенк|отделк|материал)|свотч|swatch\w*|colou?r picker",
+    "swatch": r"(?:выбор\w*|выбир\w*|выбран\w*|смен\w*|меня\w*|переключ\w*) (?:цвет|оттенк|отделк|материал)|свотч|swatch\w*|colou?r picker|(?:colou?r|material|finish) (?:selector|switch\w*|picker)|(?:change|switch|select)\w* (?:the )?(?:colou?r|materials?|finish)",
     "grid": r"(?=.*(?:сетк|grid|таблиц))(?=.*(?:спис|list))(?=.*(?:переключ|смена вида|toggle|switch))",
     "tabs": r"вкладо?к\w*|переключени\w* табов|\btabs\b|tab (?:switch|select|transition|indicator)",
     "filter": r"фильтрац|фильтр\w* (?:по |в |для )?(?:спис|товар|каталог|карт|сетк)|filter\w* (?:a )?(?:grid|list|results|products)",
@@ -201,6 +203,8 @@ def action_for(q):
     q=OMIT.sub(" ",norm(q))
     for key,pattern in ACTION_PATTERNS.items():
         if (re.match(pattern,q) if pattern.startswith(("(?=","(?!")) else re.search(pattern,q)):
+            if key=="swatch" and re.search(r"\b(?:3d|webgl|r3f|three js|трехмерн\w*)\b",q):
+                return "model"
             return key
 
 
@@ -238,6 +242,7 @@ def kit_for(query, stack=None):
     """Supplement the design picker only when the medium or the operation is explicit."""
     q=norm(query)
     if PRINT.search(q) and not (WEB.search(q) and MOVING.search(q)):return "print"
+    if re.search(r"\b(?:настенн\w*|настольн\w*|перекидн\w*) календар\w*\b|\b(?:wall|desk) calendar\b",q) and not WEB.search(q):return "print"
     if payment(q) and OUTCOME.search(q) and not re.search(r"\b(?:письм\w*|email|рассылк\w*)\b",q):
         return "finance" if re.search(r"перевод|вывод|возврат|refund|transfer|withdrawal",q) else "checkout"
     if WEB.search(q) and MOVING.search(q) and re.search(r"этикетк|упаковк|плакат|полиграф",q):return "landing"
@@ -246,9 +251,9 @@ def kit_for(query, stack=None):
     if act=="cart" and not payment(q):return "commerce"
     if act=="board":return "admin"
     if act=="archive" and re.search(r"\b(?:native|mobile|свайп\w*)\b",q):return "mobile"
-    if (stack or stack_for(q)) and infer(q) and not re.search(
+    if (stack or stack_for(q) or act in {"date", "date-range"}) and infer(q) and not re.search(
             r"\b(?:лендинг\w*|сайт\w*|портфолио|кабинет\w*|плакат\w*|письм\w*|логотип\w*|упаковк\w*|магазин\w*|"
-            r"дашборд\w*|админ\w*|запис\w*|landing|website|dashboard|checkout|poster|logo|packaging|newsletter)\b",q):
+            r"дашборд\w*|админ\w*|запис\w*|брониров\w*|настенн\w*|рассылк\w*|booking|landing|website|dashboard|checkout|poster|logo|packaging|newsletter)\b",q):
         return "motion"
 
 
@@ -466,6 +471,16 @@ def plan(query,kit=None,route=None,topic=None,stack=None,variant=1,exclude=(),re
     guide=dict(data()["topics"][task])
     if use:guide.update(scene)
     if action:guide.update(data()["actions"][action])
+    if action=="model" and re.search(ACTION_PATTERNS["swatch"],q):
+        guide.update(title="Смена материала на модели",
+                     question="Видна ли разница двух отделок при одном ракурсе и свете?",
+                     anchor="Сохрани выбранный угол камеры, масштаб, геометрию, свет и экспозицию.",
+                     sequence="Отметь образец рядом с моделью. Дождись готовности карт поверхности и замени материал одним шагом. Укажи, какая отделка видна сейчас.",
+                     alternative="Положи рядом два фрагмента одной детали с разной отделкой. Совмести масштаб, изгиб кромки и направление света.",
+                     interrupt="Не сбрасывай ручной поворот при смене материала. Игнорируй запоздалую текстуру предыдущего выбора. При ошибке явно назови оставшуюся отделку.",
+                     reduced="Покажи подписанные снимки с одной точки и образцы фактур. Выбранный материал отметь сразу.",
+                     test="Смени материал дважды при вращении и задержи первую текстуру. Сверь рисунок на изгибе, название, артикул и неподвижный запасной кадр.",
+                     still=data()["actions"]["swatch"]["still"])
     if action=="active-nav" and not re.search(r"оглавлен|скролл|прокрутк|scroll",q):
         guide.update(sequence="При открытии раздела отметь его название. Подведи подчёркивание под надпись, оставь соседние пункты на месте.",
                      interrupt="При отменённом переходе верни метку к открытому разделу. Наведение не меняет выбор.",
@@ -509,6 +524,10 @@ def plan(query,kit=None,route=None,topic=None,stack=None,variant=1,exclude=(),re
     if not use:
         skip={k.lower() for k in exclude}
         if view and view["id"] in skip:raise ValueError("Выбранная компоновка исключена.")
+        if action and guide["still"]["id"].lower() not in skip:
+            ref=guide["still"]
+            path=FILM.parents[1]/"screens"/(ref["id"]+"-"+str(ref["frame"])+".jpg")
+            out["still"]=dict(ref,path=str(path) if path.is_file() else "")
         options=[r for r in guide["layouts"] if r["id"] not in skip]
         if not options:raise ValueError("Исключены все компоновки этого действия.")
         offset=(variant-1)%len(options)
@@ -555,6 +574,12 @@ def print_plan(p, show_layout=True):
     for x in p.get("examples",[]):
         print(x["id"],x["title"],"("+x["requested_stack"]+")",x["url"])
         if not x["direct"]:print("По кадрам изучена версия",x["observed_stack"])
+    if "still" in p:
+        r=p["still"]
+        print("Кадр",r["frame"],"из ["+r["id"]+"]",r["title"],"—",r["source"])
+        print(r["look"])
+        if r["path"]:print(r["path"])
+        print(r["url"])
     if "lesson"in p:print("Разбор реализации или принципа —",p["lesson"])
     if "boundary"in p:print(p["boundary"])
     for item in p.get("related",[]):
@@ -632,7 +657,9 @@ def main():
     if not 1<=getattr(a,"limit",1)<=100:parser.error("Выбери от 1 до 100 результатов.")
     rows={r["id"]:r for r in d["items"]}
     missing=set(getattr(a,"avoid",()))-rows.keys()
-    if a.cmd=="plan":missing-={k.upper() for k in layouts()}
+    if a.cmd=="plan":
+        missing-={k.upper() for k in layouts()}
+        missing-={v["still"]["id"] for v in d["actions"].values()}
     if missing:parser.error("Нет такого примера — "+", ".join(sorted(missing)))
     try:
         if a.cmd=="album":return album(a.output)

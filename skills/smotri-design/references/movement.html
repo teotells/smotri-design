@@ -112,6 +112,11 @@ dd,.column .summary{font-size:1.08rem;line-height:1.42}
 .compare,.example{min-height:44px;text-align:left;line-height:1.5}
 .examples{margin-top:1rem;display:flex;flex-wrap:wrap;gap:0 1.4rem}
 .examples button{overflow-wrap:anywhere}
+.still{margin:1.05rem 0 1.5rem;padding:1rem 0;border-block:1px solid var(--line);align-items:center}
+.still img{display:block;max-width:100%;max-height:21rem;margin:auto}
+.still .links{margin:1rem 0 0;gap:.5rem 1.1rem}
+.still figcaption{max-width:66ch}
+.still .field{margin:.5rem 0}
 .column p.info{line-height:1.45;color:var(--muted)}
 .stamp b{overflow-wrap:anywhere}
 @media(max-width:1150px){
@@ -252,15 +257,32 @@ for(const [mode,list] of Object.entries(lists))for(const r of list){
   const guideName=data.topics[r.topic]?.name||'';
   const stacks=r.urls?Object.keys(r.urls):r.stack||[];
   searchText.set(r,norm([r.id,r.title,r.source,r.series,r.kit,r.topic,guideName,r.collection,
+    r.still?.id,r.still?.title,r.still?.source,r.still?.look,
     ...Object.values(r.study||{}),...(r.refs||[]),r.mechanism,r.adapt,r.test,r.boundary,...(r.tools||[]),
     ...stacks.map(v=>stackNames[v]),...stacks,...(r.cues||[]),...(r.layouts||[]).flatMap(v=>[v.id,v.name,v.scene,v.narrow]),r.question,r.anchor,r.sequence,r.alternative,r.reduced,r.interrupt].join(' ')));
 }
 let mode='items',page=0,hits=[],current=null,pinned=null,lastButton=null;
 const positions=new Map(),viewers=new Map();
 function inPair(){return Boolean(pinned&&pinned!==current&&current?.study)}
+// Preserve instant links in normal use. When scrubbing rapidly, write only the latest fragment.
+let nextWrite=0, pendingWrite;
+function share(hash,replace=true){
+  clearTimeout(pendingWrite);
+  if(hash===location.hash)return;
+  const now=performance.now();
+  const write=()=>{
+    const target=hash||location.href.split('#')[0];
+    if(replace)history.replaceState(null,'',target);
+    else history.pushState(null,'',target);
+    nextWrite=Math.max(nextWrite,performance.now())+400;
+  };
+  const delay=nextWrite-now-7600;
+  if(delay>0)pendingWrite=setTimeout(write,delay);
+  else write();
+}
 function remember(){
   const code=r=>r.id+(positions.has(r.id)&&positions.get(r.id)!==3?'@'+(positions.get(r.id)+1):'');
-  history.replaceState(null,'','#'+code(current)+(inPair()?'~'+code(pinned):''));
+  share('#'+code(current)+(inPair()?'~'+code(pinned):''));
 }
 function neighbor(step){
   let i=hits.indexOf(current);
@@ -437,6 +459,27 @@ function film(r){
   set(positions.get(r.id)??3);visual.append(inspect,line);
   return visual;
 }
+function reference(s){
+  const figure=el('figure','','observe still'),caption=el('figcaption'),links=el('div','','links');
+  const label=s.source+' / '+s.title+' / кадр '+s.frame;
+  if(local){
+    const img=el('img');
+    img.src='screens/'+s.id+'-'+s.frame+'.jpg';img.alt=label;
+    const link=el('a','Открыть в атласе');
+    link.href='index.html#'+s.id+'@'+s.frame;link.target='_blank';link.rel='noopener';
+    links.append(link);figure.append(img);
+  }
+  links.append(sourceLink(s.url,'Страница работы'));
+  caption.append(el('p',label,'field'),el('p',s.look),links);
+  figure.append(caption);
+  return figure;
+}
+function visit(r){
+  choose(entries.get(r.id).mode);
+  page=Math.max(0,Math.floor(hits.indexOf(r)/perPage));showList();
+  lastButton=[...rows.children].find(e=>e.dataset.id===r.id);
+  openRecord(r);by('close').focus({preventScroll:true});
+}
 function article(r,first){
   const out=el('article','','column'),title=el('h2',r.title),nav=el('div','','links');
   title.id=first?'detailtitle':'secondtitle';
@@ -470,6 +513,20 @@ function article(r,first){
     if(s.input?.length)info.append(el('p','Действия в записи — '+s.input.map(([t,v])=>time(t)+' с, '+(inputs[v]||v)).join(' / ')+'.'));
     if(s.duration>s.span+.05)info.append(el('p','Показано начало длиной '+time(s.span)+' с из '+time(s.duration)+' с.'));
     out.append(observe,info);
+    if(!inPair()){
+      const family=new Set([r.id,...Object.values(r.versions||{})]);
+      const related=actions.filter(a=>a.refs.some(id=>family.has(id)));
+      if(related.length){
+        const controls=el('div','','examples');
+        controls.append(el('span','Как применить'));
+        for(const action of related){
+          const button=el('button',action.title,'link example');
+          button.onclick=()=>visit(action);
+          controls.append(button);
+        }
+        out.append(controls);
+      }
+    }
   }else if(r.kit){
     out.append(el('p',data.topics[r.topic].name,'summary'));
     pairs(out,[['Что остаётся',r.anchor],['Экранная версия',r.sequence],['Без движения',r.reduced],['Проверка',r.test]]);
@@ -479,16 +536,16 @@ function article(r,first){
     out.append(nav);
     pairs(out,[['Принцип',r.mechanism],['Как применить',r.adapt],['Проверка',r.test]]);
   }else{
-    out.append(el('p',r.refs?data.topics[r.topic].question:r.question,'summary'));
+    out.append(el('p',r.question||data.topics[r.topic].question,'summary'));
     if(r.refs){
       const examples=el('div','','examples');
       for(const id of r.refs){
         const sample=entries.get(id).r;
         const link=el('button',id+' / '+sample.title+' / '+stackNames[sample.sample.stack],'link example');
-        link.onclick=()=>{choose('items');openRecord(sample);by('close').focus({preventScroll:true})};
+        link.onclick=()=>visit(sample);
         examples.append(link);
       }
-      out.append(examples);
+      out.append(examples,reference(r.still));
     }
     pairs(out,[['Что остаётся',r.anchor],['Последовательность',r.sequence],['Другой подход',r.alternative],['Если действие прервали',r.interrupt],['Без движения',r.reduced],['Проверка',r.test]]);
   }
@@ -573,7 +630,7 @@ for(const [key,step] of [['back',-1],['forward',1]]){
 by('close').onclick=()=>panel.close();
 panel.onclose=()=>{
   if(panel.open)return;
-  history.replaceState(null,'',location.pathname+location.search);
+  share('');
   viewers.clear();
   const back=lastButton?.isConnected&&lastButton.getClientRects().length?lastButton:query;
   back.focus({preventScroll:true});

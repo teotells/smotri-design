@@ -207,7 +207,7 @@ class SmotriCLI(unittest.TestCase):
         self.assertEqual(len(families), stats["groups"])
         self.assertEqual(sum(n>1 for n in families.values()), stats["multistack"])
         reviewed = [r for r in items if "study" in r]
-        self.assertGreaterEqual(len(reviewed), 1317)
+        self.assertGreaterEqual(len(reviewed), 1319)
         self.assertEqual(len(reviewed), stats["studies"])
         self.assertEqual(Counter(r["sample"]["stack"] for r in reviewed), stats["reviewed_stack"])
         self.assertEqual(Counter(r["sample"]["method"] for r in reviewed), stats["method"])
@@ -291,7 +291,7 @@ class SmotriCLI(unittest.TestCase):
         actions=self.cli("motion","actions","--json")
         self.assertEqual(len(actions),m.data()["summary"]["actions"])
         self.assertEqual(set(actions),set(m.ACTION_PATTERNS))
-        self.assertGreaterEqual(len(actions),64)
+        self.assertGreaterEqual(len(actions),66)
         for k,guide in m.data()["actions"].items():
             with self.subTest(action=k):
                 self.assertTrue(guide["refs"])
@@ -369,7 +369,7 @@ scrub|media|react|React аудиоплеер, перетаскивание по�
         index = m.layouts()
         self.assertEqual(len(index),m.data()["summary"]["layouts"])
         self.assertEqual(len(index),len(groups)*4)
-        self.assertGreaterEqual(len(index),336)
+        self.assertGreaterEqual(len(index),344)
         for field in ("id","scene","narrow"):
             self.assertEqual(len({r[field]for r in index.values()}),len(index))
         for key, guide in groups.items():
@@ -399,6 +399,73 @@ scrub|media|react|React аудиоплеер, перетаскивание по�
         for option in g["directions"]:
             self.assertEqual(option["material"],option["control"]["material"])
             self.assertEqual(option["type"],option["control"]["type"])
+
+    def test_action_frames(self):
+        m=self.motion()
+        images=json.loads((SKILL/"references/screens.json").read_text(encoding="utf-8"))
+        works=json.loads((SKILL/"references/collection.json").read_text(encoding="utf-8"))
+        works={w["id"]:w for w in works["works"]}
+        used=set()
+        questions=set()
+        for k,r in m.data()["actions"].items():
+            with self.subTest(action=k):
+                s=r["still"]
+                i=s["id"]
+                self.assertNotIn(i,used)
+                used.add(i)
+                self.assertGreater(s["frame"],0)
+                photo=images[i]["pictures"][s["frame"]-1]
+                self.assertEqual(photo["file"],i+"-"+str(s["frame"])+".jpg")
+                self.assertEqual(s["source"],works[i]["source"])
+                self.assertEqual(s["url"],works[i]["url"])
+                self.assertTrue(s["look"] and s["title"])
+                self.assertTrue(r["question"].endswith("?"))
+                self.assertNotIn(r["question"],questions)
+                questions.add(r["question"])
+                plan=m.plan("",action=k)
+                self.assertEqual(plan["question"],r["question"])
+                self.assertEqual(plan["still"]["look"],s["look"])
+                self.assertNotIn("still",m.plan("",action=k,exclude=[i]))
+        self.assertEqual(len(used),m.data()["summary"]["actions"])
+
+    def test_calendar_and_selected_finish(self):
+        for text,action,work,ref in [
+            ("Выбор даты в React","date","QS16F580E08","RA001"),
+            ("DateRangePicker in React","date-range","CP912EFDF1C","RA002"),
+            ("React. Выбор диапазона дат","date-range","CP912EFDF1C","RA002"),
+            ("Переключение отделки кресла на React","swatch","AW575F946CB",None)
+        ]:
+            with self.subTest(text=text):
+                result=self.cli("design","plan",text,"--json")
+                move=result["motion"]
+                self.assertEqual((move["action"],move["stack"]),(action,"react"))
+                self.assertEqual(result["references"][0]["id"],work)
+                self.assertEqual(move["still"]["id"],work)
+                self.assertEqual(len({r["id"]for r in result["references"]}),3)
+                self.assertTrue(result["directions"][0]["route"]["id"].startswith("view-"+action+"-"))
+                if ref:self.assertEqual(move["examples"][0]["id"],ref)
+        plain=self.cli("design","plan","Выбор даты","--json")
+        self.assertEqual(plain["motion"]["action"],"date")
+        self.assertEqual(self.motion().kit_for("Настенный календарь"),"print")
+        self.assertEqual(self.motion().kit_for("React Hook Form, animate invalid email feedback"),"motion")
+        self.assertIsNone(self.motion().action_for("Выбор датчика температуры"))
+        model=self.motion().plan("Лендинг производителя светильников с 3D и переключением материала")
+        self.assertEqual((model["action"],model["topic"]),("model","scene"))
+        self.assertIn("текстуру",model["interrupt"])
+        self.assertEqual(model["still"]["id"],"AW575F946CB")
+        self.assertEqual(self.motion().action_for("Выбор материала без 3D"),"swatch")
+        self.assertEqual(self.motion().action_for("React Three Fiber 3D material picker"),"model")
+        rows=self.cli("motion","find","--source","aria","--stack","react","--direct","--json")
+        self.assertEqual({r["id"]for r in rows},{"RA001","RA002"})
+        result=self.cli("design","plan","Выбор даты в React","--avoid","qs16f580e08","--avoid","ra001","--json")
+        self.assertNotIn("still",result["motion"])
+        self.assertFalse(result["motion"]["examples"])
+        self.assertNotIn("QS16F580E08",[r["id"]for r in result["references"]])
+        plan=self.cli("motion","plan","--action","date-range","--avoid","cp912efdf1c","--json")
+        self.assertNotIn("still",plan)
+        screens=self.cli("design","find","Выбор даты","--screen","--limit","3","--json")
+        self.assertIn("QS16F580E08",{r["id"]for r in screens})
+        self.assertTrue(all(any("календар" in p["seen"].lower() for p in r["extra"]["pictures"])for r in screens))
 
     def test_motion_scoped_constraints(self):
         m=self.motion()
