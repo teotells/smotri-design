@@ -127,6 +127,8 @@
     if (contentPreview(e)) return !link && textLine(css(e));
     let paired = false, links = false;
     const group = e.closest('.actions,.cta,.button-group,[data-actions],[role=group]');
+    const choice = 'button:is([aria-pressed=true],[aria-pressed=false])';
+    const toggles = group?.matches('[role=group]:is([aria-label],[aria-labelledby])') && e.matches(choice);
     // Учитываем соседние действия в отдельных обёртках, не обходим всю секцию.
     for (let item = e, depth = 0; item && depth < 3; item = item.parentElement, depth++) {
       for (const side of ['previousSibling','nextSibling']) {
@@ -144,6 +146,8 @@
         if (!visible(peer)) continue;
         if (peer.matches(actions)) {
           if (contentPreview(peer)) continue;
+          // Равноправный выбор в именованной группе. Подчёркивания проверяем и здесь.
+          if (toggles && group.contains(peer) && peer.matches(choice) && !surface(css(peer))) continue;
           if (peer.matches('button,input,[role=button]') || surface(css(peer)) ||
               group && group.contains(peer) && side === 'previousSibling') paired = true;
           else links = true;

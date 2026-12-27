@@ -301,7 +301,8 @@ def proposals(args, q, kit, styles, blocked):
     def tie(x):
         return blake2s((q+"/"+x["id"]).encode(),digest_size=8).digest()
     # Explicit exclusions are not topics. The caller can always pin a route by ID.
-    omitted = r"(?:(?:платн\w*|бесплатн\w*|сравнени\w*|блока|списка|лишн\w*|paid|free|monthly|live) )?\w+"
+    # Allow two modifiers in «без блока сравнения тарифов» without consuming the next clause.
+    omitted = r"(?:(?:платн\w*|бесплатн\w*|годов\w*|сравнени\w*|блока|списка|лишн\w*|paid|free|monthly|annual|yearly|live) ){0,2}\w+"
     positive = re.sub(r"\b(?:без|исключи|убери|не (?:надо|показывай|нуж\w*)|no|without|avoid|remove) "
                       + omitted + r"(?: (?:и|или|and|or) " + omitted + r")*", " ", q)
     positive = " ".join(positive.split())

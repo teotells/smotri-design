@@ -239,6 +239,12 @@ if(!fs.existsSync(executablePath))process.exit(77)
       await test('<p>Читайте <a href="/help">справку</a> по установке.</p>',0)
       await test('<nav><a href="/a">Пример</a> <a href="/b">Архив</a></nav>',0)
       await test('<div role="tablist"><button role="tab"><u>Сейчас</u></button></div>',0)
+      const choice='<div role="group" aria-label="Обложка"><button class="plain" aria-pressed="true">Плакат</button>'
+      const other='<button class="plain" aria-pressed="false">Коллаж</button>'
+      await test(choice+other+'</div>',0)
+      await test(choice+other.replace('Коллаж','<u>Коллаж</u>')+'</div>',1)
+      await test(choice+main+'</div>',1)
+      await test('<div role="group" aria-label="Команды">'+main+'<a class="plain" href="/demo">Пример</a></div>',1)
       await test(main+' <button class="plain" style="border:2px solid">Отмена</button>',0)
     }
   } finally { await browser.close() }
@@ -914,13 +920,23 @@ dropzone|drag|Перенос файлов с диска в React"""
             cafe=self.cli("design","plan","лендинг кафе",*opt,"--json")
             self.assertTrue(cafe["directions"][0]["route"].get("adapted"))
             self.assertNotIn("дверц",cafe["motion"]["sequence"])
+        for text,opt in (("нового отеля",[]),("бара с адресом и телефоном",["--reduced"])):
+            move=self.cli("design","plan","Лендинг "+text,*opt,"--json")["motion"]
+            self.assertEqual(move["route"],"landing-place")
+            self.assertIn("вход",move["reduced"].lower())
+            for field in ("anchor","sequence","reduced","test"):
+                self.assertNotIn("кофейн",move.get(field,"").lower(),field)
         variants=[self.cli("design","plan","Сайт мастерской","--style","cinema","--variant",n,"--json")
                   for n in (1,2)]
         self.assertNotEqual(*[[item["route"]["id"] for item in v["directions"]] for v in variants])
         for text in ("без сравнения тарифов","без платной подписки","без демо и макро",
-                     "без подписок и платных тарифов","без списка тарифов"):
+                     "без подписок и платных тарифов","без списка тарифов","без годовой подписки",
+                     "без блока сравнения тарифов","без платных тарифов и годовой подписки"):
             r=self.cli("design","plan","Лендинг "+text,"--json")
-            self.assertNotIn("landing-type",[x["route"]["id"] for x in r["directions"]])
+            self.assertNotIn("landing-type",[x["route"]["id"] for x in r["directions"]],text)
+        for text in ("без иллюстраций, с годовой подпиской","без комиссии, тарифы для команд"):
+            r=self.cli("design","plan","Лендинг "+text,"--json")
+            self.assertEqual(r["directions"][0]["route"]["id"],"landing-type",text)
 
     def test_alternatives(self):
         args=["plan","карта пунктов выдачи","--json"]
