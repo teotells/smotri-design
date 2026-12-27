@@ -207,7 +207,7 @@ class SmotriCLI(unittest.TestCase):
         self.assertEqual(len(families), stats["groups"])
         self.assertEqual(sum(n>1 for n in families.values()), stats["multistack"])
         reviewed = [r for r in items if "study" in r]
-        self.assertGreaterEqual(len(reviewed), 1319)
+        self.assertGreaterEqual(len(reviewed), 1321)
         self.assertEqual(len(reviewed), stats["studies"])
         self.assertEqual(Counter(r["sample"]["stack"] for r in reviewed), stats["reviewed_stack"])
         self.assertEqual(Counter(r["sample"]["method"] for r in reviewed), stats["method"])
@@ -427,6 +427,33 @@ scrub|media|react|React аудиоплеер, перетаскивание по�
                 self.assertEqual(plan["still"]["look"],s["look"])
                 self.assertNotIn("still",m.plan("",action=k,exclude=[i]))
         self.assertEqual(len(used),m.data()["summary"]["actions"])
+
+    def test_react_examples_for_each_action(self):
+        m=self.motion()
+        unique=set()
+        for action,guide in m.data()["actions"].items():
+            with self.subTest(action=action):
+                p=m.plan("",action=action,stack="react")
+                study=guide["react_study"]
+                ids=[e["id"]for e in p["examples"]]
+                self.assertTrue(ids and study["look"])
+                self.assertEqual(study["ids"],ids)
+                self.assertEqual(p["look"],study["look"])
+                self.assertLessEqual(set(ids),set(guide["refs"]))
+                self.assertTrue(all(e["direct"] and e["observed_stack"]=="react" for e in p["examples"]))
+                self.assertNotIn("look",m.plan("",action=action,stack="react",exclude=ids))
+                self.assertNotIn("look",m.plan("",action=action,stack="react",reduced=True))
+                unique.update(ids)
+        self.assertGreaterEqual(len(unique),100)
+        for stack,ids in [("js",["MO086","MO088"]),("react",["MO173","RB104"])]:
+            g=m.plan("Смена материала на 3D модели",stack=stack)
+            self.assertEqual([e["id"]for e in g["examples"]],ids)
+            self.assertIn("look",g)
+            partial=m.plan("Смена материала на 3D модели",stack=stack,exclude=ids[:1])
+            self.assertNotIn("look",partial)
+            self.assertEqual([e["id"]for e in partial["examples"]],ids[1:])
+        rows=self.cli("motion","find","--source","docs","--direct","--json")
+        self.assertEqual({r["id"]for r in rows},{"RD001","RD002"})
 
     def test_calendar_and_selected_finish(self):
         for text,action,work,ref in [

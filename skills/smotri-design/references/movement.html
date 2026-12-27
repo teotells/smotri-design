@@ -241,6 +241,16 @@ if(!data){
 const local=data.local===true,perPage=18;
 const guide=Object.entries(data.topics).map(([id,t])=>({id,...t,title:t.name}));
 const actions=Object.entries(data.actions).map(([id,v])=>({id,...v}));
+const library=new Map(data.items.map(r=>[r.id,r]));
+function actionIds(a,key){
+  if(!key)return a.refs;
+  const ids=a.refs.map(id=>{
+    const r=library.get(id);
+    return r.sample?.stack===key?id:r.versions?.[key];
+  }).filter(id=>id&&library.get(id)?.sample?.stack===key);
+  return [...new Set(ids)];
+}
+for(const a of actions)a.stack=Object.keys(stackNames).filter(key=>actionIds(a,key).length);
 const routes=Object.entries(data.routes).map(([id,v])=>({id,...v}));
 const entries=new Map(),searchText=new Map(),lists={items:data.items.slice(),topics:guide,actions,routes,lessons:data.lessons};
 const lead=['AA059','RB038','AA014','MO110','AA005','AU002','AA090','RB004','MO092','AA248','BF005','MO050','RB035','AA196','AA060','MO260','AA021','AA018'];
@@ -257,7 +267,7 @@ for(const [mode,list] of Object.entries(lists))for(const r of list){
   const guideName=data.topics[r.topic]?.name||'';
   const stacks=r.urls?Object.keys(r.urls):r.stack||[];
   searchText.set(r,norm([r.id,r.title,r.source,r.series,r.kit,r.topic,guideName,r.collection,
-    r.still?.id,r.still?.title,r.still?.source,r.still?.look,
+    r.still?.id,r.still?.title,r.still?.source,r.still?.look,r.react_study?.look,...(r.react_study?.ids||[]),
     ...Object.values(r.study||{}),...(r.refs||[]),r.mechanism,r.adapt,r.test,r.boundary,...(r.tools||[]),
     ...stacks.map(v=>stackNames[v]),...stacks,...(r.cues||[]),...(r.layouts||[]).flatMap(v=>[v.id,v.name,v.scene,v.narrow]),r.question,r.anchor,r.sequence,r.alternative,r.reduced,r.interrupt].join(' ')));
 }
@@ -281,7 +291,7 @@ function share(hash,replace=true){
   else write();
 }
 function remember(){
-  const code=r=>r.id+(positions.has(r.id)&&positions.get(r.id)!==3?'@'+(positions.get(r.id)+1):'');
+  const code=r=>r.id+(r.refs&&stack.value?'/'+stack.value:'')+(positions.has(r.id)&&positions.get(r.id)!==3?'@'+(positions.get(r.id)+1):'');
   share('#'+code(current)+(inPair()?'~'+code(pinned):''));
 }
 function neighbor(step){
@@ -308,7 +318,7 @@ function choose(name){
   const names=[...new Set(lists[mode].map(r=>r.source||r.series||r.kit).filter(Boolean))];
   source.setAttribute('aria-label',mode==='routes'?'Тип макета':'Источник');
   options(source,mode==='routes'?'Все типы макетов':'Все источники',names.map(x=>[x,x]));
-  for(const n of [subject,stack,source])n.hidden=mode==='topics'||(n===stack&&mode==='routes')||(mode==='actions'&&n!==subject);
+  for(const n of [subject,stack,source])n.hidden=mode==='topics'||(n===stack&&mode==='routes')||(mode==='actions'&&n===source);
   by('extra').hidden=mode!=='items';
   reset();
 }
@@ -475,7 +485,11 @@ function reference(s){
   return figure;
 }
 function visit(r){
+  const filter=stack.value||current?.sample?.stack;
   choose(entries.get(r.id).mode);
+  if(filter&&(r.refs?r.stack.includes(filter):r.sample?.stack===filter)){
+    stack.value=filter;apply();
+  }
   page=Math.max(0,Math.floor(hits.indexOf(r)/perPage));showList();
   lastButton=[...rows.children].find(e=>e.dataset.id===r.id);
   openRecord(r);by('close').focus({preventScroll:true});
@@ -539,13 +553,25 @@ function article(r,first){
     out.append(el('p',r.question||data.topics[r.topic].question,'summary'));
     if(r.refs){
       const examples=el('div','','examples');
-      for(const id of r.refs){
+      const ids=actionIds(r,stack.value);
+      for(const id of ids){
         const sample=entries.get(id).r;
         const link=el('button',id+' / '+sample.title+' / '+stackNames[sample.sample.stack],'link example');
         link.onclick=()=>visit(sample);
         examples.append(link);
       }
-      out.append(examples,reference(r.still));
+      out.append(examples);
+      if((!stack.value||stack.value==='react')&&r.react_study){
+        const note=el('div','','field');
+        note.append(el('span','React / '+r.react_study.ids.join(' / ')),el('p',r.react_study.look));
+        out.append(note);
+      }
+      out.append(reference(r.still));
+      const neighbor=entries.get(r.related_action)?.r;
+      if(neighbor&&(!stack.value||neighbor.stack.includes(stack.value))){
+        const link=el('button',neighbor.title,'link compare');
+        link.onclick=()=>visit(neighbor);out.append(link);
+      }
     }
     pairs(out,[['Что остаётся',r.anchor],['Последовательность',r.sequence],['Другой подход',r.alternative],['Если действие прервали',r.interrupt],['Без движения',r.reduced],['Проверка',r.test]]);
   }
@@ -648,15 +674,16 @@ query.oninput=apply;
 for(const node of [subject,source,stack,exact,links])node.onchange=apply;
 function fromHash(token){
   if(!token)return null;
-  const [id,number]=token.split('@'),entry=entries.get(id);
+  const [name,filter]=token.split('/'),[id,number]=name.split('@'),entry=entries.get(id);
   if(local&&entry?.r.study&&/^[1-7]$/.test(number))positions.set(id,Number(number)-1);
-  return entry;
+  return entry?.r.refs&&entry.r.stack.includes(filter)?{...entry,filter}:entry;
 }
 const [target,other]=location.hash.slice(1).split('~');
 const deep=fromHash(target),also=fromHash(other);
 if(deep?.r.study&&also?.r.study&&deep.r!==also.r)mark(also.r);
 choose(deep?.mode||'items');
 if(deep){
+  if(deep.filter){stack.value=deep.filter;apply()}
   if(deep.r.boundary){links.checked=true;apply()}
   page=Math.max(0,Math.floor(hits.indexOf(deep.r)/perPage));showList();
   lastButton=[...rows.children].find(e=>e.dataset.id===deep.r.id);

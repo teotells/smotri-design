@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1] / "references"
 FILM = Path.home() / ".codex" / "skill-sources" / "research-smotr" / "movement" / "film"
 STACKS = ("react", "js", "vue", "svelte", "web")
 SOURCES = {"motion":"Motion", "bits":"React Bits", "awwwards":"Awwwards", "built":"Built for Motion",
-           "animate":"Animate UI", "magic":"Magic UI", "aceternity":"Aceternity UI", "aria":"React Aria"}
+           "animate":"Animate UI", "magic":"Magic UI", "aceternity":"Aceternity UI", "aria":"React Aria",
+           "docs":"React Docs"}
 # Defaults describe what matters in a scenario, not a requirement to animate it.
 DEFAULT = {
     "landing":"reveal", "corporate":"layout", "commerce":"gallery", "checkout":"feedback",
@@ -345,6 +346,13 @@ def action_examples(action,stack,variant,exclude,exclusions):
     return hits[start:]+hits[:start]
 
 
+def curated_examples(action,query,stack,variant,exclude,exclusions):
+    main=action_examples(action,stack,variant,exclude,exclusions)
+    if action!="model" or not re.search(ACTION_PATTERNS["swatch"],query):return main
+    material=action_examples("swatch",stack,variant,exclude,exclusions)
+    return material[:1]+main[:1]
+
+
 def find(query="",topic=None,stack=None,source=None,limit=4,variant=1,exclude=(),links=False,direct=False,literal=False):
     q=norm(query)
     if not literal and not source:
@@ -356,7 +364,7 @@ def find(query="",topic=None,stack=None,source=None,limit=4,variant=1,exclude=()
     guess=topic or infer(q)
     action=action_for(q) if not literal else None
     if action and guess!=data()["actions"][action]["topic"]:action=None
-    curated=action_examples(action,stack,variant,exclude,exclusions) if action else []
+    curated=curated_examples(action,q,stack,variant,exclude,exclusions) if action else []
     goals={r["id"]:len(curated)-i for i,r in enumerate(curated)}
     rows=[]
     by_id=catalog()
@@ -538,7 +546,16 @@ def plan(query,kit=None,route=None,topic=None,stack=None,variant=1,exclude=(),re
         out["constraint"]="Убедись, что без анимации доступны все действия и понятны причина изменения и итог. Проверь клавиатуру и касание."
         return out
     if action:
-        picked=action_examples(action,stack,variant,exclude," ".join(limits))[:2]
+        picked=curated_examples(action,q,stack,variant,exclude," ".join(limits))[:2]
+        if stack=="react":
+            ids=[p["id"] for p in picked]
+            if action=="model" and re.search(ACTION_PATTERNS["swatch"],q):
+                if ids==["MO173","RB104"]:
+                    out["look"]="У диска проверь видимость метки выбора. У кроссовка проследи за краем подошвы при повороте. Смену покрытия при неподвижной камере проверь на самой модели."
+            elif ids==guide["react_study"]["ids"]:
+                out["look"]=guide["react_study"]["look"]
+        elif stack=="js" and [p["id"] for p in picked]==["MO086","MO088"]:
+            out["look"]="Сравни размер блика на одной грани при смене материала. На клетчатом основании проследи за положением камеры. Раздели эти два изменения."
     else:
         picked=find(original,task,stack,limit=2,variant=variant,exclude=exclude)
     out.update(sequence=guide["sequence"],alternative=guide["alternative"],interrupt=guide["interrupt"],
@@ -574,6 +591,7 @@ def print_plan(p, show_layout=True):
     for x in p.get("examples",[]):
         print(x["id"],x["title"],"("+x["requested_stack"]+")",x["url"])
         if not x["direct"]:print("По кадрам изучена версия",x["observed_stack"])
+    if "look" in p:print("В примерах —",p["look"])
     if "still" in p:
         r=p["still"]
         print("Кадр",r["frame"],"из ["+r["id"]+"]",r["title"],"—",r["source"])

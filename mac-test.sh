@@ -33,6 +33,13 @@ fi
 target="$HOME/.agents/skills/smotri-design"
 support="$HOME/Library/Application Support/Smotri Design"
 backups="$support/Backups"
+# Free completed test fixtures between independent scenarios in our temporary HOME.
+clear_test_backups() {
+  case "$backups" in
+    "$scratch"/*) rm -rf "$backups" ;;
+    *) exit 1 ;;
+  esac
+}
 invoke() { /bin/bash "$release/install.sh" "$@" >"$scratch/last.log" 2>&1; }
 must_fail() { if invoke "$@"; then printf 'Unexpected success %s\n' "$*" >&2; exit 1; fi; }
 invoke --help
@@ -76,6 +83,7 @@ invoke --remove
 [ ! -e "$target" ]
 [ "$(find "$backups" -name SKILL.md | wc -l | tr -d ' ')" = 2 ]
 invoke --remove
+clear_test_backups
 mkdir "$target"
 cp "$source_dir/SKILL.md" "$target"
 must_fail
@@ -98,6 +106,7 @@ invoke --check
 [ -d "$SMOTR_SKILLS_DIR/smotri-design" ]
 invoke --remove
 [ ! -e "$SMOTR_SKILLS_DIR/smotri-design" ]
+clear_test_backups
 # Verify both names, preservation of local edits and unmanaged directories.
 export SMOTRI_SKILLS_DIR="$HOME/Переход"
 target="$SMOTRI_SKILLS_DIR/smotri-design"
@@ -129,6 +138,7 @@ invoke --check
 [ ! -e "$old" ]
 [ "$(find "$backups" -name smotr-design -type d | wc -l | tr -d ' ')" = 2 ]
 invoke --remove
+clear_test_backups
 legacy_fixture
 rm "$old/.smotr-install-v1"
 invoke
