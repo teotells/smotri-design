@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare the exact Figma scope with a recorded decision. Offline, read-only. Cannot grant consent."""
+"""Compare Figma layouts or check a scope against a recorded decision. Offline and read-only."""
 import argparse
 from hashlib import sha256
 import json
@@ -96,18 +96,91 @@ def check(manifest, decision):
     return result
 
 
+def valid_size(size):
+    return isinstance(size,(float,int)) and not isinstance(size,bool) and 0.001 <= size <= 1000000
+
+
+def composition(frame):
+    if not isinstance(frame,dict):
+        raise ValueError("Передай объект для каждого фрейма.")
+    width, height = frame.get("width"), frame.get("height")
+    if not valid_size(width) or not valid_size(height):
+        raise ValueError("Укажи ширину и видимую высоту фрейма.")
+    roles = frame.get("roles")
+    if not isinstance(roles,dict) or len(roles) < 3:
+        raise ValueError("Сравни минимум три смысловые области на каждом экране.")
+    areas = {}
+    for role, rect in roles.items():
+        if not role.strip() or not isinstance(rect,list) or len(rect)!=4:
+            raise ValueError("Для каждой роли укажи [x, y, ширина, высота].")
+        x,y,w,h = rect
+        if not (valid_size(w) and valid_size(h) and all(type(v) in (float,int) and 0<=v<=1000000 for v in (x,y))
+                and x+w<=width and y+h<=height):
+            raise ValueError("Проверь видимые границы области "+role)
+        areas[role]=(x/width,y/height,w/width,h/height)
+    return areas
+
+
+def overlap(a,b,mirror):
+    x,y,w,h=a
+    u,v,p,q=b
+    if mirror:
+        u=1-u-p
+    area=max(0,min(x+w,u+p)-max(x,u))*max(0,min(y+h,v+q)-max(y,v))
+    return area/(w*h+p*q-area)
+
+
+def compare(manifest):
+    """Warn on near-identical arrangements at the same width. No aesthetic score or consent."""
+    frames=manifest.get("frames")
+    if not isinstance(frames,list) or len(frames)<2:
+        raise ValueError("Укажи как минимум две сравнимые концепции.")
+    baseline={}
+    comparisons=[]
+    for f in frames:
+        areas=composition(f)
+        node=string(f,"nodeId")
+        if node in baseline:
+            raise ValueError("Повтор фрейма "+node)
+        for earlier,(width,first) in baseline.items():
+            if width!=f["width"]:
+                continue
+            roles=sorted(first.keys() & areas.keys())
+            if len(roles)<3:
+                raise ValueError("Укажи хотя бы три одинаковые роли в паре "+earlier+" и "+node)
+            direct,mirrored=({k:overlap(first[k],areas[k],m) for k in roles} for m in (False,True))
+            def rank(scores):
+                return sum(v>=.60 for v in scores.values()),sum(scores.values())
+            best=max((direct,mirrored),key=rank)
+            hits=[k for k in roles if best[k]>=.60]
+            comparisons.append(dict(nodes=[earlier,node],width=width,mirrored=best is mirrored,
+                                    coincident=hits,overlap={k:round(v,3) for k,v in best.items()},
+                                    flag="same-layout" if len(hits)*4>=len(roles)*3 else None))
+        baseline[node]=(f["width"],areas)
+    if len({n for pair in comparisons for n in pair["nodes"]})!=len(frames):
+        raise ValueError("Для каждой ширины нужны хотя бы два разных варианта.")
+    return {"comparisons":comparisons,"canImplement":False}
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Сверка макетов Figma с зафиксированной приёмкой. Не создаёт согласие.")
+    parser = argparse.ArgumentParser(description="Сравнение композиций и сверка приёмки Figma. Не создаёт согласие.")
     sub = parser.add_subparsers(dest="command", required=True)
-    for cmd in ("review", "check"):
-        p = sub.add_parser(cmd)
+    for cmd, help_text in (("review","Зафиксировать состав макета"),
+                           ("check","Сверить с записанным решением"),
+                           ("compare","Сопоставить смысловые области вариантов на одной ширине")):
+        p = sub.add_parser(cmd,help=help_text)
         p.add_argument("manifest")
         if cmd == "check":
             p.add_argument("decision")
     args = parser.parse_args()
     try:
         data = load(args.manifest)
-        result = review(data) if args.command == "review" else check(data, load(args.decision))
+        if args.command == "check":
+            result = check(data, load(args.decision))
+        elif args.command == "compare":
+            result = compare(data)
+        else:
+            result = review(data)
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, ensure_ascii=False, indent=2))

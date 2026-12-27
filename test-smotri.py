@@ -154,6 +154,78 @@ class SmotriCLI(unittest.TestCase):
         self.assertIn("decorative-arrow",(SKILL/"scripts/probe.js").read_text(encoding="utf-8"))
         self.assertIn("без декоративных стрелок",self.cli("design","plan","сайт отеля","--json")["actions"])
 
+    def test_draft_comparison(self):
+        def sheet(name, areas, w=400):
+            return dict(nodeId=name,width=w,height=800,roles=areas)
+        def compare(*frames, failure=False):
+            return self.cli("handoff","compare",self.write("layouts.json",dict(frames=frames)),failure=failure)
+        # Two real 1440px covers, with different treatments of the same subject.
+        cover=dict(subject=[645,106,760,660],copy=[60,521,460,96],action=[60,649,216,64])
+        pair=[dict(nodeId=name,width=1440,height=900,roles=dict(cover,title=rect))
+              for name,rect in [("A",[49,146,600,336]),("B",[52,135,590,351])]]
+        self.assertEqual(compare(*pair)["comparisons"][0]["flag"],"same-layout")
+        left=dict(title=[10,40,190,120],subject=[200,40,180,480],copy=[10,180,180,150],action=[10,365,115,56])
+        poster=dict(title=[10,20,380,540],subject=[125,88,150,180],copy=[10,600,275,100],action=[260,730,130,50])
+        a=sheet("1:1",left)
+        b=sheet("1:2",dict(left,action=[15,460,115,56]))
+        c=sheet("1:3",poster)
+        d=sheet("1:4",{k:[400-x-w,y,w,h] for k,(x,y,w,h) in left.items()})
+        r=compare(a,b,c,d,sheet("2:1",left,1440),sheet("2:2",poster,1440))
+        self.assertFalse(r["canImplement"])
+        self.assertEqual(len(r["comparisons"]),7)
+        same,changed,mirror=[p for p in r["comparisons"] if p["nodes"][0]=="1:1"]
+        self.assertEqual(same["flag"],"same-layout")
+        self.assertEqual(set(same["coincident"]),{"title","subject","copy"})
+        self.assertIsNone(changed["flag"])
+        self.assertTrue(mirror["mirrored"])
+        self.assertEqual(mirror["flag"],"same-layout")
+        for bad in [a,dict(b,width=900),dict(b,height=False),dict(b,roles={}),dict(b,roles=dict(left,copy=[0,0,900,8])),
+                    dict(b,roles=dict(left,copy=[1.0,4,-20,7])),dict(b,roles=dict(left,copy=[0,0,None,9])),
+                    dict(b,roles=dict(left,copy=[0,10,True,10])),sheet("1:5",dict(x=[0,1,2,3],y=[1,2,3,4],z=[4,3,2,1]))]:
+            compare(a,bad,failure=True)
+
+    def test_actions_in_browser(self):
+        # Optional integration test with the consumer's local Playwright. Never downloads a browser.
+        import shutil
+        if not shutil.which("node"):
+            self.skipTest("Для браузерной проверки нужен Node.")
+        test=r"""
+const fs=require('node:fs'),assert=require('node:assert/strict')
+const probe=fs.readFileSync(process.argv[1],'utf8')
+let chromium
+try { chromium=require('playwright').chromium } catch(e) { if(e.code==='MODULE_NOT_FOUND')process.exit(77);throw e }
+const executablePath=process.env.SMOTRI_CHROMIUM || chromium.executablePath()
+if(!fs.existsSync(executablePath))process.exit(77)
+;(async()=>{
+  const browser=await chromium.launch({headless:true,executablePath})
+  try {
+    const page=await browser.newPage()
+    for(const width of [390,1440]) {
+      await page.setViewportSize({width,height:900})
+      const test=async (body,n)=>{
+        await page.setContent('<style>button,.primary{display:inline-block;padding:16px;background:black;color:white;text-decoration:none}.plain{background:transparent;color:black;border:none;text-decoration:none}</style>'+body)
+        const report=await page.evaluate(probe)
+        assert.equal(report.counts['link-like-action']||0,n,body)
+      }
+      const main='<a class="primary" href="/install">Как установить</a>'
+      await test(main+' <a href="/example">Смотреть пример</a>',1)
+      await test(main+' <a class="plain" href="/example">Пример</a>',1)
+      await test('<button class="plain"><span style="border-bottom:1px solid">Продолжить</span></button>',1)
+      await test('<button class="plain"><u>Создать</u></button>',1)
+      await test('<p>Читайте <a href="/help">справку</a> по установке.</p>',0)
+      await test('<nav><a href="/a">Пример</a> <a href="/b">Архив</a></nav>',0)
+      await test('<div role="tablist"><button role="tab"><u>Сейчас</u></button></div>',0)
+      await test(main+' <button class="plain" style="border:2px solid">Отмена</button>',0)
+    }
+  } finally { await browser.close() }
+})().catch(e=>{console.error(e);process.exitCode=1})
+"""
+        result=subprocess.run(["node","-e",test,str(SKILL/"scripts/probe.js")],
+                              cwd=SKILL.parent.parent,text=True,capture_output=True,timeout=45)
+        if result.returncode==77:
+            self.skipTest("Нет локального Playwright с Chromium.")
+        self.assertEqual(result.returncode,0,result.stderr)
+
     def test_figma_handoff(self):
         self.assertIn("references/figma.md",(SKILL / "SKILL.md").read_text(encoding="utf-8"))
         meta={"fileKey":"ExampleOnly", "version":"112", "scope":"Каталог", "behavior":"Из списка к товару",

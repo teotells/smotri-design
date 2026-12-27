@@ -6,6 +6,7 @@
   const contentWidth = (doc.scrollingElement || root).scrollWidth;
   const findings = [], counts = {}, checked = {elements: 0, contrast: 0};
   const controls = 'a[href],button,input:not([type=hidden]),textarea,select,[role=button],[role=link],[role=checkbox],[role=switch],[role=radio],[role=tab],[role=combobox],[role=textbox]';
+  const actions = 'a[href],button,input[type=submit],input[type=reset],input[type=button],[role=button],[role=link]';
   const layers = new WeakMap();
   const css = e => {
     if (!layers.has(e)) layers.set(e, getComputedStyle(e));
@@ -62,6 +63,76 @@
     }
     return false;
   }
+  const painted = color => color && color !== 'transparent' && !/^(?:rgba\(.*, |.* \/ )0\)$/.test(color);
+  const edge = (s, side) => parseFloat(s['border'+side+'Width']) > 0 && painted(s['border'+side+'Color']);
+  const surface = s => painted(s.backgroundColor) || s.backgroundImage !== 'none' ||
+    parseFloat(s.outlineWidth) > 0 && !['none','auto'].includes(s.outlineStyle) && painted(s.outlineColor) ||
+    ['Top','Right','Left'].some(side => edge(s,side)) ||
+    s.boxShadow.match(/[a-z]+\([^)]*\)/gi)?.some(painted);
+  const visible = n => n.getClientRects().length && css(n).visibility === 'visible' &&
+    (!n.checkVisibility || n.checkVisibility({opacityProperty:true}));
+  function underlined(n) {
+    const s = css(n);
+    if (!visible(n)) return false;
+    if (s.textDecorationLine.includes('underline') && s.textDecorationThickness !== '0px' && painted(s.textDecorationColor)) return true;
+    if (edge(s,'Bottom') && !surface(s)) {
+      // Широкая черта между строками списка часто служит разделителем.
+      const range = doc.createRange();
+      range.selectNodeContents(n);
+      if (n.matches('input') || range.getBoundingClientRect().width >= n.getBoundingClientRect().width/2) return true;
+    }
+    if (n.matches('span,i') && !n.innerText?.trim() && painted(s.backgroundColor)) {
+      const box = n.getBoundingClientRect(), host = n.parentElement.getBoundingClientRect();
+      if (box.height > 0 && box.height <= 3 && box.width >= host.width/2 && box.top >= host.top + host.height/2) return true;
+    }
+    if (s.backgroundImage.startsWith('linear-gradient(') && s.backgroundPositionY === '100%' &&
+        /^100% [1-3]px$/.test(s.backgroundSize) && s.backgroundRepeat === 'no-repeat') return true;
+    const shadow = /^([^)]*\)) 0px -[1-3]px 0px 0px inset$/.exec(s.boxShadow);
+    if (shadow && painted(shadow[1]) && !painted(s.backgroundColor)) return true;
+    for (const part of ['::after','::before']) {
+      const p = getComputedStyle(n,part);
+      if (['none','normal'].includes(p.content) || p.visibility !== 'visible' || p.opacity === '0' || p.display === 'none') continue;
+      if (p.position === 'absolute' ? p.bottom === 'auto' : part !== '::after' || p.display !== 'block') continue;
+      const h = parseFloat(p.height) || 0;
+      const {width:w, height} = n.getBoundingClientRect();
+      if (p.position === 'absolute' && parseFloat(p.bottom) > height/2) continue;
+      const line = p.width.endsWith('%') ? parseFloat(p.width)*w/100 : parseFloat(p.width);
+      if (line < w/2 || p.transform.startsWith('matrix(0, 0,') || p.scale === '0') continue;
+      if (h <= 3 && (edge(p,'Bottom') || edge(p,'Top') || h > 0 && (painted(p.backgroundColor) || p.backgroundImage !== 'none'))) return true;
+    }
+    return false;
+  }
+  function linkLikeAction(e) {
+    if (!(e.matches('input') ? e.value : e.innerText)?.trim() && !e.matches('input:not([value]):is([type=submit],[type=reset])')) return false;
+    if (e.closest('nav,[role=navigation],[role=menu],[role=menubar],[role=menuitem],[role=tablist],[role=tab],[aria-current],[aria-selected],.nav,.navigation,.menu,.tabs,.tab,.breadcrumbs,.pagination')) return false;
+    const link = e.matches('a:not([role=button]),[role=link]');
+    let paired = false, links = false;
+    const group = e.closest('.actions,.cta,.button-group,[data-actions],[role=group]');
+    // Учитываем соседние действия в отдельных обёртках, не обходим всю секцию.
+    for (let item = e, depth = 0; item && depth < 3; item = item.parentElement, depth++) {
+      for (const side of ['previousSibling','nextSibling']) {
+        let peer = item[side];
+        while (peer && (peer.nodeType === 8 || peer.nodeType === 3 && !/[\p{L}\p{N}]/u.test(peer.nodeValue))) peer = peer[side];
+        if (!peer) continue;
+        if (peer.nodeType !== 1) {
+          if (link && peer.nodeType === 3) return false;
+          continue;
+        }
+        if (peer.matches('span,div,p') && peer.childElementCount === 1 && peer.firstElementChild.matches(actions))
+          peer = peer.firstElementChild;
+        if (!visible(peer)) continue;
+        if (peer.matches(actions)) {
+          if (peer.matches('button,input,[role=button]') || surface(css(peer)) ||
+              group && group.contains(peer) && side === 'previousSibling') paired = true;
+          else links = true;
+        } else if (link && css(peer).display === 'inline' && peer.innerText?.trim()) return false;
+      }
+      if (paired || !item.parentElement?.matches('div,span,strong,em,b,i,p') || item.parentElement.childElementCount !== 1) break;
+    }
+    if (link && !paired && !group && (links || e.closest('h1,h2,h3,h4,h5,h6,li,footer') || e.querySelector('h1,h2,h3,h4,h5,h6,p'))) return false;
+    if (paired && !surface(css(e))) return true;
+    return underlined(e) || [...e.querySelectorAll('span,u,strong,em,b,i,small')].some(underlined);
+  }
   function hasLargerLabel(e) {
     if (!e.matches('input,select,button,textarea')) return false;
     return [...(e.labels || [])].some(label => {
@@ -107,12 +178,13 @@
   let e;
   while ((e = walk.nextNode()) && checked.elements < 12000) {
     checked.elements++;
-    if (!(e instanceof HTMLElement || e instanceof SVGSVGElement) || !e.getClientRects().length) continue;
+    if (!(e instanceof HTMLElement || e instanceof SVGSVGElement) || !visible(e)) continue;
     const s = css(e);
-    if (s.visibility !== 'visible' || (e.checkVisibility && !e.checkVisibility({opacityProperty:true}))) continue;
     const r = e.getBoundingClientRect();
-    if (e.matches('a[href],button,input[type=submit],input[type=reset],input[type=button],[role=button],[role=link]') && decorated(e))
-      report('decorative-arrow',e);
+    if (e.matches(actions)) {
+      if (decorated(e)) report('decorative-arrow',e);
+      if (linkLikeAction(e)) report('link-like-action',e);
+    }
     if (!e.closest('[inert],[aria-hidden=true]')) {
       if (e.matches('img:not([alt]):not([role=none]):not([role=presentation])') && !named(e)) report('missing-alt',e);
       if (e.matches(controls+',svg[role=img]') && !named(e)) report('missing-name',e);
@@ -153,6 +225,7 @@
     limits:['До 12 000 элементов основного DOM и 6 примеров на код. Без iframe и теневого DOM.',
       'Проверка имени приблизительная. Цели меньше 24 CSS px требуют проверки расстояний и доступных альтернатив.',
       'Стрелки у текста проверены по символам, CSS и названиям иконок. Векторные контуры и изображения проверь глазами.',
+      'Подчёркивание действий и ссылки рядом с кнопками определены по CSS и соседям в разметке. Назначение ссылки уточни по контексту.',
       'Обрезка проверена по первому прямому фрагменту текста. Ellipsis и ограничение строк пропущены.',
       'Контраст оценён для первых 200 подходящих видимых текстов на явном сплошном фоне. Перекрытия проверь на кадре.',
       'Снимок одного состояния не проверяет клавиатуру, переходы, адаптивность и смысл визуала.']};

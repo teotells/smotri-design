@@ -417,10 +417,10 @@ def directions(args,kits,styles,db,studies):
         if opts:
             chosen=min(rotate(opts,args.variant-1),key=lambda v:by_id[v["id"]]["source"] in [x["source"] for x in refs])
             include(by_id[chosen["id"]],"Приём для «"+s["route"]["name"]+"». "+chosen["why"])
-    return dict(workflow=figma_plan(primary),actions="Кнопки и ссылки с текстом делай без декоративных стрелок. Внешнюю ссылку назови по цели и подчеркни. Проверь также наведение и фокус.",reading=books(q,kit,brief=True),
+    return dict(workflow=figma_plan(primary),actions="Кнопки и ссылки с текстом делай без декоративных стрелок. Запрещены самостоятельные действия в виде подчёркнутой гиперссылки и пары из кнопки и голой ссылки рядом. Встрой пример в композицию или навигацию. Сохрани адрес, роль и фокус. Внутри фразы оставь ссылку различимой.",reading=books(q,kit,brief=True),
                 kit={k:v for k,v in primary.items() if k!="routes"},related=related,directions=options,references=refs,
                 excluded=sorted(blocked),
-                check="Сравни три варианта на одном материале без цвета. Проверь различие первого действия, композиции, доказательства и малого формата. Замени неподходящую идею собственной.")
+                check="Сравни силуэты на одинаковых ширинах и продолжение за первым экраном. Разные картинки, шрифты и эффекты в одной сетке считай одной композицией. Для сравнения областей из Figma используй handoff.py compare. При повторе измени точку входа, доказательство и малый формат.")
 
 
 
