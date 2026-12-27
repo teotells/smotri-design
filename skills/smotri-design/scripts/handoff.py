@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+from statistics import median
 import sys
 
 
@@ -121,13 +122,30 @@ def composition(frame):
     return areas
 
 
-def overlap(a,b,mirror):
+def overlap(a,b):
     x,y,w,h=a
     u,v,p,q=b
-    if mirror:
-        u=1-u-p
     area=max(0,min(x+w,u+p)-max(x,u))*max(0,min(y+h,v+q)-max(y,v))
     return area/(w*h+p*q-area)
+
+
+def alignments(first, areas, roles):
+    """Try one common translation, not independent alignment of every role."""
+    for mirror in (False,True):
+        rects = {k:(1-x-w if mirror else x,y,w,h) for k,(x,y,w,h) in areas.items() if k in first}
+        yield mirror, (0,0), {k:overlap(first[k],rects[k]) for k in roles}
+        offsets=[(x-u+(w-p)/2,y-v+(h-q)/2)
+                 for (x,y,w,h),(u,v,p,q) in ((first[k],rects[k]) for k in roles)]
+        dx,dy=map(median,zip(*offsets))
+        if max(abs(dx),abs(dy)) < .01:
+            continue
+        common=sum(abs(x-dx)<=.02 and abs(y-dy)<=.02 for x,y in offsets)
+        if common*4>=len(roles)*3:
+            yield mirror, (dx,dy), {k:overlap(first[k],(x+dx,y+dy,w,h)) for k,(x,y,w,h) in rects.items()}
+
+
+def coincident(value):
+    return value >= .60 - 1e-12
 
 
 def compare(manifest):
@@ -148,12 +166,13 @@ def compare(manifest):
             roles=sorted(first.keys() & areas.keys())
             if len(roles)<3:
                 raise ValueError("Укажи хотя бы три одинаковые роли в паре "+earlier+" и "+node)
-            direct,mirrored=({k:overlap(first[k],areas[k],m) for k in roles} for m in (False,True))
-            def rank(scores):
-                return sum(v>=.60 for v in scores.values()),sum(scores.values())
-            best=max((direct,mirrored),key=rank)
-            hits=[k for k in roles if best[k]>=.60]
-            comparisons.append(dict(nodes=[earlier,node],width=width,mirrored=best is mirrored,
+            def rank(candidate):
+                values=candidate[2].values()
+                return sum(map(coincident,values)),sum(values)
+            mirror,shift,best=max(alignments(first,areas,roles),key=rank)
+            hits=[k for k in roles if coincident(best[k])]
+            comparisons.append(dict(nodes=[earlier,node],width=width,mirrored=mirror,
+                                    shift=[round(v,4) for v in shift],
                                     coincident=hits,overlap={k:round(v,3) for k,v in best.items()},
                                     flag="same-layout" if len(hits)*4>=len(roles)*3 else None))
         baseline[node]=(f["width"],areas)

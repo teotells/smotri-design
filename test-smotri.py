@@ -179,6 +179,17 @@ class SmotriCLI(unittest.TestCase):
         self.assertIsNone(changed["flag"])
         self.assertTrue(mirror["mirrored"])
         self.assertEqual(mirror["flag"],"same-layout")
+        moved=sheet("3:1",{k:[x,y+64,w,h] for k,(x,y,w,h) in left.items()})
+        shifted=compare(a,moved)["comparisons"][0]
+        self.assertEqual(shifted["flag"],"same-layout")
+        self.assertEqual(shifted["shift"],[0,-.08])
+        # Exact threshold. Different directions prevent a common displacement.
+        def threshold(off):
+            frames=[sheet("4:"+str(i),{str(j):[500+(1-j)*i*off,j*100,200,100] for j in range(3)},1000)
+                    for i in (0,1)]
+            return compare(*frames)["comparisons"][0]
+        self.assertEqual(threshold(50)["flag"],"same-layout")
+        self.assertIsNone(threshold(51)["flag"])
         for bad in [a,dict(b,width=900),dict(b,height=False),dict(b,roles={}),dict(b,roles=dict(left,copy=[0,0,900,8])),
                     dict(b,roles=dict(left,copy=[1.0,4,-20,7])),dict(b,roles=dict(left,copy=[0,0,None,9])),
                     dict(b,roles=dict(left,copy=[0,10,True,10])),sheet("1:5",dict(x=[0,1,2,3],y=[1,2,3,4],z=[4,3,2,1]))]:
@@ -210,8 +221,12 @@ if(!fs.existsSync(executablePath))process.exit(77)
       const main='<a class="primary" href="/install">Как установить</a>'
       await test(main+' <a href="/example">Смотреть пример</a>',1)
       await test(main+' <a class="plain" href="/example">Пример</a>',1)
+      await test(main+'<span hidden>Ждите</span><a class="plain" href="/example">Пример</a>',1)
       await test('<button class="plain"><span style="border-bottom:1px solid">Продолжить</span></button>',1)
       await test('<button class="plain"><u>Создать</u></button>',1)
+      const row='<button class="plain"><strong>Афиша</strong><span style="display:block">Фотография<br>и дата<br>выставки</span></button>'
+      await test(row+row,0)
+      await test(main+'<span style="display:contents">Дальше можно открыть </span><a class="plain" href="/example">пример</a>',0)
       await test('<p>Читайте <a href="/help">справку</a> по установке.</p>',0)
       await test('<nav><a href="/a">Пример</a> <a href="/b">Архив</a></nav>',0)
       await test('<div role="tablist"><button role="tab"><u>Сейчас</u></button></div>',0)

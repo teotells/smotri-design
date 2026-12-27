@@ -1,6 +1,6 @@
 28d33f9568c17beaefbd694865633e18159704f79e156bfc55970a733af2dca9  ./.gitignore
 57dd4516d00e1442f2a5e5ee3baacb5499934792e17f23a826a197616df96209  ./README.md
-72e3b4cbbd94ac5915382f4f9b01d10b10dcb295199536587e76ec429d4ea92f  ./atlas.html
+babd30aeb6fa18c1a2895836b8448fe0eb15bbf57963d05800c1e75674b01648  ./atlas.html
 12da1372af540749a471a15deedcbbc71142f9ffff13adb3471f2e71ece69875  ./cover.svg
 c82babb6835a42d24834f6f73d53bc3803572aff632623441911c7c8466e7eea  ./install.sh
 c4cf3dd41070fbacf3d172738909fc2a2ba57c96a217d5a39b3d4bb4b9b16a06  ./mac-test.sh
@@ -18,7 +18,7 @@ b07a0216c89173a4b16fbcefb033bf9e795bde5a2b84ceb3e3e9c359a64bbb39  ./skills/smotr
 e8e34a367233c249bfac0cb2d21f4814ac45b9615393bbb6036e2c29a81a719b  ./skills/smotri-design/references/compare.html
 caceaff4823764b9db0cf1cb22d9065d50d4d0a95872e2b5d6c5ad9687774a3e  ./skills/smotri-design/references/evidence.md
 57b606ce807ebdb1650d6332d92357468c1f9f73a9f3f04165eeb6399be2b558  ./skills/smotri-design/references/figma.md
-d7e297e5c005d13a16dcc155384ebc16de09a06f8a4af279d900c1b3d288d987  ./skills/smotri-design/references/gallery.html
+91009495a6eb8b027aaf6e14775d28fea5a4fb406e7166b71345620a7e946e1f  ./skills/smotri-design/references/gallery.html
 4ac4810254ab36d45419141aeb8e69bf50652cfafe5b2dab947d06d44e5cbf96  ./skills/smotri-design/references/humanizer-LICENSE.txt
 c92df4de5ae19d05e4afa90931a2061256f7f072043ce3a85b807cebea48a371  ./skills/smotri-design/references/humanizer.md
 833b54823b4e6a882610cdd9811ff07148f86979435ea26a06edff69441c6f24  ./skills/smotri-design/references/index.md
@@ -30,12 +30,12 @@ d1f2e4fc52cbc46e4a88c108c476945c9c7b5d9d90ebff054d6b03c884f8f53e  ./skills/smotr
 0998ac8d6ce8fc733385fbccb8b94dd80168275ee552ca71e687bb9ab80f39e7  ./skills/smotri-design/references/motion-react.tsx
 5c6db0503fe08c8f297501052cf9c9641cb24cebdea16028ae9e4f9313f25ed2  ./skills/smotri-design/references/motion.json
 4a8c07e3d7b2f2453816342f770b8ac933a726ada6bc0083a2b28138ea5ac50e  ./skills/smotri-design/references/motion.md
-53cea1c60d84669b3fe66f42dce3b5b573668ebca83053030db40c07b46d3bdf  ./skills/smotri-design/references/movement.html
+028e922a2b0928601b20eec6886cce0cedce16d4fb5f21afd53d38df99082d1c  ./skills/smotri-design/references/movement.html
 c22dd4f3d727b6c7b0b9b0314f4f8065e41109696abdf8aa2ef7ec904e30fb2f  ./skills/smotri-design/references/perception.md
 fdf73ac7579daaf0b02072c3efb7c584ef4dcde44f4c50ae3eb6d47e25ae020d  ./skills/smotri-design/references/product-design.md
 5b5791d03e47d3a85ddc220ac48aa09ec9a909abc584ce6a664eae21a5dd2100  ./skills/smotri-design/references/production.md
 2983be44b8024a7ca9a30b9c4d6cd34a35b2de51600d1d38e8ee6e86571f1bec  ./skills/smotri-design/references/reading.md
-786954a600ee8f9e07f8c31d53a450a4340656329395bcab00173422f1ef9d32  ./skills/smotri-design/references/review.md
+50fe5afec116751f41f3f3563cd7ed56b17650e92f036efd96edb51e937d8319  ./skills/smotri-design/references/review.md
 ebbb6e523df9e8c20c9138fa810aa631e5ae0d326ed91116875b19abe847b9ac  ./skills/smotri-design/references/screens.json
 68382a71f0e416eed56c66cb75813647edba83878100c73fa8b69d090a085002  ./skills/smotri-design/references/studies.json
 c7800c3e810b750fa336967bcc96a2727c3f615a1e22d491666808d54f2feaad  ./skills/smotri-design/references/styles.json
@@ -45,9 +45,9 @@ b033396ec4119f76a862aed711eab5f2b6a7ef1a170fa32a9518f82c05ed32ec  ./skills/smotr
 ff2b42548c917e81d9c19c64aad72d367b3426211316f6263eb68df12ce9435d  ./skills/smotri-design/scripts/crop.py
 54b537e6edd0b6606506e226d8afcdc4462523704bce6e66da59d4608e819f5d  ./skills/smotri-design/scripts/design.py
 81a1129cb4f35f523272eb3b8e2b1f3966e0b4aeac2e2779fe281aad9e2abecc  ./skills/smotri-design/scripts/gallery.py
-6b142066854f0c42ba2c78a3929d2a99bd8c45da28031520ebb67df14c1a7fbd  ./skills/smotri-design/scripts/handoff.py
+861343869c3978af95268df9378acff9d361aaa5686e0a85128d2f810f769274  ./skills/smotri-design/scripts/handoff.py
 3d11bc47cb05bbf8c0f53b60d2ef95bcaff2041bdd8bc0186ea4329c7b2f5f06  ./skills/smotri-design/scripts/motion-probe.js
 fb0a28b9082bec301081a354cb4a373d321fc588e88cf24a35f85c08753f3335  ./skills/smotri-design/scripts/motion.py
-13b59e46be6b54033b34ffd206928b4b28cef4b28a3ea6b939140afbe602f240  ./skills/smotri-design/scripts/probe.js
+86616006c580d25197b0184a06f43ba22eab060831114fe475702b1f92974522  ./skills/smotri-design/scripts/probe.js
 cd621b700a48fadf0a3486242ba543003aa87f7cbc5fd7df60084027b40dd324  ./skills/smotri-design/scripts/studio.py
-82038ada1ed685c0f3c45182f79a62693c335c80777f131516cbac8c101c4b31  ./test-smotri.py
+354ea4af0b30a4393db5c2081fbe91d41ddc5e28729a4a2c7f29b9b787ddfb0b  ./test-smotri.py

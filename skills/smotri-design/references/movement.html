@@ -17,7 +17,9 @@ body:has(dialog[open]){overflow:hidden}
 h1,h2,h3,p,figure,dl,dd{margin:0}
 button,input,select{min-width:0;border:0;background:none;padding:0}
 button,select,a,label{cursor:pointer;touch-action:manipulation}
-a,button.link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;color:inherit}
+a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;color:inherit}
+button.link,.links a,.pager button,.bar button,.caption .scale{max-width:100%;padding:.45rem .8rem;border:1px solid var(--line);border-radius:4px}
+button.link:hover,.links a:hover,.pager button:enabled:hover,.bar button:enabled:hover,.inspect:hover .scale{border-color:currentColor}
 button:hover:not(:disabled),button[aria-pressed=true],a:hover,summary:hover{color:var(--red)}
 button:disabled{cursor:default;color:var(--muted);opacity:.62}
 :focus-visible{outline:3px solid #214db5;outline-offset:3px}
@@ -29,6 +31,7 @@ header nav{gap:.25rem clamp(.75rem,2.2vw,2.4rem);flex-wrap:wrap}
 header nav button{font-size:1.05rem;position:relative;min-height:44px}
 header nav button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 1px;height:2px;background:currentColor}
 .local{gap:clamp(.8rem,1.6vw,1.8rem)}
+.local a{padding-block:.625rem}
 .head{align-items:flex-end;justify-content:space-between;gap:1.25rem;padding:clamp(1.9rem,3.7vw,4.5rem) 0 1.8rem}
 h1{font:400 clamp(3.4rem,7.7vw,8.5rem)/.98 var(--serif);letter-spacing:-.065em}
 #note{font:500 .82rem/1.5 var(--mono);color:var(--muted);margin:.8rem 0 0 .25rem}
@@ -40,7 +43,7 @@ h1{font:400 clamp(3.4rem,7.7vw,8.5rem)/.98 var(--serif);letter-spacing:-.065em}
 .tools,.limits{flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem}
 .tools{border-top:1px solid var(--line);padding:.8rem 0}
 .selects{flex-wrap:wrap;gap:.5rem 1.25rem;max-width:100%}
-select{max-width:100%;font-size:1rem;min-height:2.6rem;border-radius:0}
+select{max-width:100%;font-size:1rem;height:2.6rem;border-radius:0}
 select:not(:has(option:checked[value=""])){color:var(--red)}
 .limits{margin-left:auto}
 .limits label{display:flex;align-items:center;gap:.5rem;min-height:2.6rem}
@@ -57,7 +60,6 @@ output,.stamp,.caption,.pager span,.bar small{font:normal .8rem/1.35 var(--mono)
 .row .name{display:block;margin:.45rem 0;font-size:clamp(1.18rem,1.7vw,1.75rem);line-height:1.08;letter-spacing:-.045em;font-weight:550;overflow-wrap:anywhere}
 .row .field{display:block;color:var(--muted);font-size:.9rem}
 .row .intro{display:block;color:var(--ink);line-height:1.45;max-width:75ch}
-.row:hover .name{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px}
 .strip{display:flex;align-items:flex-start;gap:2px;position:relative}
 .cell{flex:1;min-width:0;display:block}
 .frame{display:block;overflow:hidden;aspect-ratio:1.6;background:#e9e7df}
@@ -79,7 +81,7 @@ dialog::backdrop{background:#10110fc2}
 .column h2{font:400 clamp(2rem,4.2vw,4.15rem)/1.05 var(--serif);letter-spacing:-.05em;margin:.65rem 0 1rem}
 .pair h2{font-size:clamp(1.7rem,2.85vw,3.15rem)}
 .links{flex-wrap:wrap;gap:.6rem 1.35rem;line-height:1.6;margin-bottom:1rem}
-.links a{color:var(--red)}
+.links a{color:var(--red);text-decoration:none}
 .column .field{color:var(--muted);margin:0 0 .8rem;font-size:.95rem}
 .observe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(1.25rem,3vw,3rem);align-items:start}
 .pair .observe,.plain .observe{display:block}
@@ -90,7 +92,7 @@ dialog::backdrop{background:#10110fc2}
 .inspect .window{display:block;overflow:hidden;aspect-ratio:1.6}
 .inspect .frame{transform-origin:0 0}
 .caption{justify-content:space-between;gap:.45rem;flex-wrap:wrap;margin:.5rem 0 1rem}
-.caption .scale{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.caption .scale{color:var(--ink)}
 .inspect:hover .scale{color:var(--red)}
 .screen button[aria-pressed=true] .frame{outline:3px solid var(--red);outline-offset:-3px}
 .screen button[aria-pressed=true] .time{color:var(--red);font-weight:bold}
@@ -110,7 +112,7 @@ dd,.column .summary{font-size:1.08rem;line-height:1.42}
 .comparison-note label{display:inline-flex;gap:.65em;align-items:center;min-height:44px;margin-right:1.5em;color:var(--ink)}
 #detail.pair{row-gap:.35rem}
 .compare,.example{min-height:44px;text-align:left;line-height:1.5}
-.examples{margin-top:1rem;display:flex;flex-wrap:wrap;gap:0 1.4rem}
+.examples{margin:1rem 0;display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
 .examples button{overflow-wrap:anywhere}
 .still{margin:1.05rem 0 1.5rem;padding:1rem 0;border-block:1px solid var(--line);align-items:center}
 .still img{display:block;max-width:100%;max-height:21rem;margin:auto}
@@ -142,7 +144,7 @@ dd,.column .summary{font-size:1.08rem;line-height:1.42}
   .limits{width:100%;margin:0}
   .strip{gap:1px}
   dialog{width:100%;max-height:100dvh;height:100dvh}
-  .bar{gap:.1rem 1.1rem}
+  .bar{gap:.4rem}
   #detail.pair{grid-template-columns:minmax(0,1fr);gap:1.25rem}
   .pair .column+.column{border-top:1px solid}
   .pair .screen{max-width:100%}
@@ -150,7 +152,7 @@ dd,.column .summary{font-size:1.08rem;line-height:1.42}
   .pick span{flex-basis:100%}
   .screen .cell{min-height:44px}
   .bar small{display:none}
-  .bar button{font-size:.95rem}
+  .bar button{font-size:.95rem;padding-inline:.4rem}
   .bar #close{margin-left:auto}
 }
 @media(max-width:460px){
@@ -163,15 +165,17 @@ dd,.column .summary{font-size:1.08rem;line-height:1.42}
   h1{font-size:clamp(2.65rem,13vw,4rem)}
   .search input{font-size:1rem}
   #note{font-size:.77rem;margin-left:0}
-  .limits,.bar{gap:0 .8rem}
+  .limits{gap:0 .8rem}
   .time,.screen .time{font-size:.61rem}
   .stamp{font-size:.75rem}
   .column .caption{font-size:.74rem}
   .bar button{min-height:2.65rem}
 }
+@media(max-width:375px){
+  .bar{gap:.3rem}
+  .bar button{font-size:.87rem;padding-inline:.2rem}
+}
 @media(max-width:360px){
-  .bar{gap:.05rem .5rem}
-  .bar button{font-size:.87rem}
   header nav button{font-size:.91rem}
   .time,.screen .time{font-size:.56rem}
   .selects{display:flex}

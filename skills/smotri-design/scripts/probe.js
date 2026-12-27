@@ -71,10 +71,12 @@
     s.boxShadow.match(/[a-z]+\([^)]*\)/gi)?.some(painted);
   const visible = n => n.getClientRects().length && css(n).visibility === 'visible' &&
     (!n.checkVisibility || n.checkVisibility({opacityProperty:true}));
+  const textLine = s => s.textDecorationLine.includes('underline') &&
+    s.textDecorationThickness !== '0px' && painted(s.textDecorationColor);
   function underlined(n) {
     const s = css(n);
     if (!visible(n)) return false;
-    if (s.textDecorationLine.includes('underline') && s.textDecorationThickness !== '0px' && painted(s.textDecorationColor)) return true;
+    if (textLine(s)) return true;
     if (edge(s,'Bottom') && !surface(s)) {
       // Широкая черта между строками списка часто служит разделителем.
       const range = doc.createRange();
@@ -102,17 +104,36 @@
     }
     return false;
   }
+  function hiddenPeer(e) {
+    const s = css(e);
+    // У потомка может быть visibility:visible, а display:contents сохраняет текст без собственной рамки.
+    return s.display === 'none' || s.opacity === '0' || s.visibility !== 'visible' && !e.innerText?.trim();
+  }
+  function contentPreview(e) {
+    // У карточки или строки каталога есть собственное содержание, а соседние записи не образуют пару команд.
+    if (e.childElementCount < 2) return false;
+    const box = e.getBoundingClientRect(), line = parseFloat(css(e).lineHeight) || parseFloat(css(e).fontSize)*1.2;
+    if (box.height >= 3*line && e.innerText?.trim().split(/\n+/).length >= 3 &&
+        [...e.children].some(n => n.innerText?.trim() && visible(n) && n.getBoundingClientRect().height >= 2*line)) return true;
+    const media = e.querySelector('img,video,canvas');
+    if (!media || !visible(media)) return false;
+    const r = media.getBoundingClientRect();
+    return r.width >= box.width/2 && r.height >= box.height*.4;
+  }
   function linkLikeAction(e) {
     if (!(e.matches('input') ? e.value : e.innerText)?.trim() && !e.matches('input:not([value]):is([type=submit],[type=reset])')) return false;
     if (e.closest('nav,[role=navigation],[role=menu],[role=menubar],[role=menuitem],[role=tablist],[role=tab],[aria-current],[aria-selected],.nav,.navigation,.menu,.tabs,.tab,.breadcrumbs,.pagination')) return false;
     const link = e.matches('a:not([role=button]),[role=link]');
+    if (contentPreview(e)) return !link && textLine(css(e));
     let paired = false, links = false;
     const group = e.closest('.actions,.cta,.button-group,[data-actions],[role=group]');
     // Учитываем соседние действия в отдельных обёртках, не обходим всю секцию.
     for (let item = e, depth = 0; item && depth < 3; item = item.parentElement, depth++) {
       for (const side of ['previousSibling','nextSibling']) {
         let peer = item[side];
-        while (peer && (peer.nodeType === 8 || peer.nodeType === 3 && !/[\p{L}\p{N}]/u.test(peer.nodeValue))) peer = peer[side];
+        while (peer && (peer.nodeType === 8 ||
+               peer.nodeType === 3 && !/[\p{L}\p{N}]/u.test(peer.nodeValue) ||
+               peer.nodeType === 1 && hiddenPeer(peer))) peer = peer[side];
         if (!peer) continue;
         if (peer.nodeType !== 1) {
           if (link && peer.nodeType === 3) return false;
@@ -122,6 +143,7 @@
           peer = peer.firstElementChild;
         if (!visible(peer)) continue;
         if (peer.matches(actions)) {
+          if (contentPreview(peer)) continue;
           if (peer.matches('button,input,[role=button]') || surface(css(peer)) ||
               group && group.contains(peer) && side === 'previousSibling') paired = true;
           else links = true;
