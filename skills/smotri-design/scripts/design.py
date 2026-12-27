@@ -194,6 +194,7 @@ def path_to_frame(row):
 
 def card(row, studies):
     item = {k:row[k] for k in ("id","title","source","kind","url","year","medium","layout")}
+    if row.get("credit"): item["credit"] = row["credit"]
     item["frame"] = path_to_frame(row)
     item["study"] = row["id"] in studies
     item["extra_roles"] = [p["role"] for p in load("screens").get(row["id"],{}).get("pictures",[])]
@@ -447,6 +448,7 @@ def print_extra(r):
 
 def print_card(r):
     print("\n["+r["id"]+"]",r["title"],"—",r["source"],"/",r["kind"])
+    if r.get("credit"): print(r["credit"])
     if r.get("why"): print(r["why"])
     if r["frame"]: print(r["frame"])
     print(r["url"])

@@ -521,6 +521,7 @@ function start({works,kits,styles,facets,studies,books,screens={},catalogNotes={
       }
     }catch{}
     if(window.SMOTR.mode&&w.image)article.append(el('br'),linkTo(w.image,'Кадр у автора'));
+    if(w.credit)article.append(el("p",w.credit,"hint"));
     const study=studyIndex.get(w.id);
     if(study){
       article.append(el('h3','Разбор кадра'),list(study,{

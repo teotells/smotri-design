@@ -207,9 +207,15 @@ class SmotriCLI(unittest.TestCase):
         kits, styles, notes, anchors=map(data,("kits","styles","studies","anchors"))
         ids={w["id"]:w for w in d["works"]}
         self.assertEqual(len(ids),len(d["works"]))
-        self.assertGreaterEqual(len(ids),7300)
-        self.assertGreaterEqual(len(notes),5500)
-        self.assertTrue(set(notes)<=set(ids))
+        self.assertGreaterEqual(len(ids),7621)
+        self.assertEqual(set(notes),{k for k,w in ids.items() if w["image"]})
+        for field in ("seen","mind","transfer","limit","test"):
+            self.assertEqual(len({n[field] for n in notes.values()}),len(notes),field)
+        for agency in ("QSOFT","Далее","red_mad_robot","AGIMA","AWG","CreativePeople"):
+            self.assertGreaterEqual(sum(w["source"]==agency for w in ids.values()),100,agency)
+        shared=self.cli("design","show","QS1CC7A8507","QS11A2B5B41","--json")
+        self.assertTrue(all("AIC" in w["credit"] for w in shared))
+        self.assertIn("AIC",self.cli("design","show","QS1CC7A8507",raw=True))
         self.assertEqual(set(anchors),{s["id"] for s in styles})
         picked=[r["id"]for pair in anchors.values()for r in pair]
         self.assertEqual(len(set(picked)),2*len(styles))
@@ -259,7 +265,7 @@ class SmotriCLI(unittest.TestCase):
         more=read("screens")
         ids={w["id"] for w in read("collection")["works"] if w["image"]}
         self.assertTrue(set(more)<=ids)
-        self.assertGreaterEqual(len(more),10)
+        self.assertGreaterEqual(len(more),2672)
         stats=self.cli("design","stats")
         self.assertEqual(stats["extra_projects"],len(more))
         self.assertEqual(stats["extra_frames"],sum(len(g["pictures"]) for g in more.values()))
