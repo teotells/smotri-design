@@ -15,6 +15,15 @@ SKILL = Path(sys.argv[1]).expanduser().resolve() if len(sys.argv) > 1 else DEFAU
 
 
 BRIEFS = """landing-cut|лендинг часов с макро механизма
+landing-result|сайт скилла для Codex, показываем бриф и результат
+landing-program|Лендинг конференции, программа и выступления
+landing-place|Restaurant website with opening hours
+landing-lesson|Промостраница курса монтажа с пробным уроком
+landing-edition|Промосайт весенней коллекции одежды
+landing-cost|Сайт типографии с калькулятором печати
+landing-type|Subscription landing page comparing monthly plans
+landing-trial|Landing page with live demo
+landing-trace|Сайт обжарщика кофе с историей производства
 corporate-chain|корпоративный сайт завода оборудования
 commerce-source|интернет-магазин кофе премиум
 checkout-return|оплата и СБП в мобильном приложении
@@ -840,13 +849,19 @@ dropzone|drag|Перенос файлов с диска в React"""
         self.assertTrue(all(w["kits"] for w in records.values()))
         style_index={s["id"]:s for s in styles}
         routes=[r for k in kits for r in k["routes"]]
-        self.assertEqual(len(routes),4*len(kits))
+        self.assertEqual(len(routes),126)
         for key in ("id","sample","scene","narrow","verify","look"):
             self.assertEqual(len({r[key] for r in routes}),len(routes),key)
         for k in kits:
-            self.assertEqual(len(k["routes"]),4)
+            self.assertEqual(len(k["routes"]),10 if k["id"]=="landing" else 4)
             for r in k["routes"]:
                 self.assertTrue(r["id"].startswith(k["id"]+"-"))
+                if k["id"]=="landing":
+                    self.assertEqual(len(r["alternatives"]),3)
+                    for other,values in r["alternatives"].items():
+                        self.assertNotEqual(other,r["id"])
+                        self.assertIn(other,{x["id"] for x in k["routes"]})
+                        self.assertEqual(set(values),{"name","when","scene","narrow","verify"})
                 self.assertIn(r["sample"],notes)
                 self.assertIn(k["id"],records[r["sample"]]["kits"])
                 self.assertTrue(r["cues"] and len(set(r["styles"]))==2)
@@ -866,6 +881,46 @@ dropzone|drag|Перенос файлов с диска в React"""
             self.assertEqual(refs[0]["id"],primary["sample"])
             self.assertTrue(all(r["why"] and r["analysis"] for r in refs),q)
             self.assertEqual(len({x["id"] for x in refs}),3,q)
+
+    def test_web_brief_scope(self):
+        for q,key in [
+            ("Печатная программа фестиваля, буклет со временем сеансов","print"),
+            ("One-page invoice PDF for print","print"),
+            ("Анимация печатного плаката на сайте","landing"),
+            ("Оплата без доставки и промокода","checkout"),
+            ("Сайт авиакомпании с бронированием","service"),
+            ("Сайт с картой пунктов выдачи","map"),
+            ("Сайт с формой оплаты","checkout"),
+            ("Логотип для сайта кофейни","brand"),
+            ("Кнопка копирования ссылки на лендинг в React","motion"),
+            ("Возврат со страницы оплаты. Платёж ещё проверяется","checkout"),
+            ("Возврат средств по карте в обработке","finance"),
+        ]:
+            result=self.cli("design","plan",q,"--json")
+            self.assertEqual(result["kit"]["id"],key,q)
+            if key in ("finance","checkout"):
+                self.assertIn("финального статуса",result["motion"]["constraint"])
+        for opt in ([],["--reduced"],["--variant","2"],["--avoid","landing-cut"]):
+            result=self.cli("design","plan","Сайт кофейни без тарифов и калькулятора",*opt,"--json")
+            routes=[d["route"] for d in result["directions"]]
+            self.assertEqual(routes[0]["id"],"landing-place")
+            self.assertTrue(all("alternatives" not in r for r in routes))
+            self.assertFalse({"landing-type","landing-cost","landing-trial"} & {r["id"] for r in routes})
+            self.assertNotIn("проб",str([r["scene"] for r in routes]))
+            if "--reduced" in opt:self.assertEqual(result["motion"]["mode"],"static")
+        one=self.cli("design","plan","сайт","--route","landing-type","--json")
+        self.assertEqual(one["directions"][0]["route"]["id"],"landing-type")
+        for opt in (["--avoid","landing-place"],["--route","landing-trace"]):
+            cafe=self.cli("design","plan","лендинг кафе",*opt,"--json")
+            self.assertTrue(cafe["directions"][0]["route"].get("adapted"))
+            self.assertNotIn("дверц",cafe["motion"]["sequence"])
+        variants=[self.cli("design","plan","Сайт мастерской","--style","cinema","--variant",n,"--json")
+                  for n in (1,2)]
+        self.assertNotEqual(*[[item["route"]["id"] for item in v["directions"]] for v in variants])
+        for text in ("без сравнения тарифов","без платной подписки","без демо и макро",
+                     "без подписок и платных тарифов","без списка тарифов"):
+            r=self.cli("design","plan","Лендинг "+text,"--json")
+            self.assertNotIn("landing-type",[x["route"]["id"] for x in r["directions"]])
 
     def test_alternatives(self):
         args=["plan","карта пунктов выдачи","--json"]

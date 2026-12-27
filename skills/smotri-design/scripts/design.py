@@ -30,7 +30,7 @@ INTENT = {
     "print": r"полиграф|плакат|обложк\w+ книг|печатн|постер|poster",
     "system": r"дизайн систем|design system|ui ?kit|библиотек\w+ компонент",
     "service": r"личн\w+ кабинет|бронирован|самообслуживан|сайт (?:отеля|гостиницы)|hotel (?:website|booking)",
-    "landing": r"лендинг|посадочн\w+ страниц|\blanding\b|промосайт",
+    "landing": r"\b(?:лендинг\w*|посадочн(?:ая|ую)|промо ?(?:сайт|страниц)\w*|одностраничник\w*|микросайт\w*|landing|microsite|one page|(?:launch|promo|promotional|marketing) page)\b",
     "slides": r"презентац|питчдек|pitch deck|slides",
     "corporate": r"корпоративн\w+ сайт|corporate (?:website|site)",
     "email": r"рассылк|письм[аоу]\b|дайджест|newsletter|\bemail\b",
@@ -76,10 +76,16 @@ def overlap(query, target):
 def shortlist(q, options, intent=False):
     words = terms(q)
     ranked = []
+    # A site about a printed product is still a site. Keep specific requests like
+    # a booking system, store, logo for a site, or a component ahead of this fallback.
+    site = intent and re.search(r"\b(?:сайт|сайта|сайты|website|site|homepage|web page|веб страниц\w*)\b",q)
     for x in options:
         score = overlap(words,terms(x["tags"]+" "+x["name"]+" "+x["id"]))
         if intent:
             match = re.search(INTENT[x["id"]], q)
+            if site and x["id"]=="landing" and not re.search(r"\b(?:для|на|в|из|for|on|of|in) $",q[:site.start()]):
+                specific=any(r.get("needsCue") and overlap(words,terms(r["cues"])) for r in x["routes"])
+                score += 10 if specific else 8
             if match:
                 # The requested deliverable often precedes a domain or channel.
                 score += 9
@@ -294,26 +300,57 @@ def proposals(args, q, kit, styles, blocked):
     """Choose structures before styling. Distinct routes survive even if one style is required."""
     def tie(x):
         return blake2s((q+"/"+x["id"]).encode(),digest_size=8).digest()
-    words = terms(q)
+    # Explicit exclusions are not topics. The caller can always pin a route by ID.
+    omitted = r"(?:(?:платн\w*|бесплатн\w*|сравнени\w*|блока|списка|лишн\w*|paid|free|monthly|live) )?\w+"
+    positive = re.sub(r"\b(?:без|исключи|убери|не (?:надо|показывай|нуж\w*)|no|without|avoid|remove) "
+                      + omitted + r"(?: (?:и|или|and|or) " + omitted + r")*", " ", q)
+    positive = " ".join(positive.split())
+    words = terms(positive)
+    negative = terms(q)-words
+    def cues(x):
+        phrase = any(" "+p+" " in " "+positive+" " for p in x.get("phrases",()))
+        return overlap(words,terms(x["cues"])) + 3*phrase
     def fit(x):
-        return (8*overlap(words,terms(x["cues"])) + 2*overlap(words,terms(x["name"]+" "+x["when"])) +
+        return (10*cues(x) + 2*overlap(words,terms(x["name"]+" "+x["when"])) +
                 overlap(words,terms(x["scene"])))
+    # The subject belongs to the brief even when its usual composition is excluded.
+    suggested=[r for r in kit["routes"] if r.get("alternatives") and cues(r)>0]
+    subject=min(suggested,key=lambda r:(-fit(r),tie(r))) if suggested else None
     routes = []
     for row in kit["routes"]:
         if row["id"] in blocked:
+            continue
+        if row["id"]!=args.route and not cues(row) and (row.get("needsCue") or
+                (kit["id"]=="landing" and overlap(negative,terms(row["cues"])))):
             continue
         r = dict(row,styles=[s for s in row["styles"] if s not in blocked])
         if r["sample"] in blocked:
             del r["sample"], r["look"]
         routes.append(r)
-    if len(routes) < 3:
+    if not routes or (len(routes)<3 and kit["id"]!="landing"):
         raise ValueError("Оставь хотя бы три композиции этого кита или придумай новую по брифу.")
     by_fit = sorted(routes,key=lambda r:(-fit(r),tie(r)))
-    routes = rotate(by_fit,args.variant-1)
-    if args.route:
-        if args.route not in {r["id"] for r in routes}:
-            raise ValueError("Проверь ID композиции, выбранный кит и исключения.")
-        routes.sort(key=lambda r:r["id"]!=args.route)
+    if args.route and args.route not in {r["id"] for r in routes}:
+        raise ValueError("Проверь ID композиции, выбранный кит и исключения.")
+    if kit["id"]=="landing":
+        first=next((r for r in routes if r["id"]==args.route),by_fit[0])
+        if not subject or (args.route and first["id"] not in subject["alternatives"]):
+            subject=first
+        alternatives=subject["alternatives"]
+        routes=[r for r in by_fit if r["id"] in alternatives or r["id"]==subject["id"]]
+        if not routes:
+            raise ValueError("Исключены все подходящие композиции лендинга.")
+        lead=args.route or subject["id"]
+        routes.sort(key=lambda r:r["id"]!=lead)
+        routes[1:]=rotate(routes[1:],args.variant-1)
+    else:
+        alternatives={}
+        routes=rotate(by_fit,args.variant-1)
+        if args.route:routes.sort(key=lambda r:r["id"]!=args.route)
+    for route in routes:
+        route.pop("alternatives",None)
+        if route["id"] in alternatives:
+            route.update(alternatives[route["id"]],adapted=True)
     pool = [s for s in styles if (kit["id"] in s["fits"] or s["id"]==args.style) and s["id"] not in blocked]
     if not pool or args.style in blocked:
         raise ValueError("Выбранный стиль исключён или не осталось подходящих стилей.")
@@ -488,9 +525,15 @@ def apply_motion(result, args, motion):
     """Keep the proposed layout, action and reduced version in the same brief."""
     kit = result["kit"]
     options = result["directions"]
-    move = motion.plan(args.query, kit["id"], args.view or options[0]["route"]["id"], stack=args.stack,
+    first = options[0]["route"]
+    move = motion.plan(args.query, kit["id"], args.view or first["id"], stack=args.stack,
                        variant=args.variant, reduced=args.reduced, pinned=bool(args.route),
                        exclude=result["excluded"])
+    if move and first.get("adapted") and not (move.get("action") or motion.payment(norm(args.query))):
+        move.update(title=first["name"],anchor=first["when"],question=first["verify"],test=first["verify"],
+                    reduced=first["narrow"])
+        if move["mode"]!="static":
+            move.update(sequence=first["scene"],alternative=first["narrow"])
     result["motion"] = move
     if not move:
         for option in options:
@@ -505,7 +548,7 @@ def apply_motion(result, args, motion):
     if focused:
         interaction_layouts(result, move, args)
     for option in options:
-        if still and not focused:
+        if still and not focused and kit["id"]!="landing":
             route = option["route"]
             scene = motion.data()["routes"][route["id"]]
             route.update(scene=scene["reduced"], verify="Проверь действие и результат без анимации.")

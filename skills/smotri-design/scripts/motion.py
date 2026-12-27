@@ -29,7 +29,7 @@ STATIC = re.compile(r"\b(?:без (?:лишн\w+ )?(?:движения|аним�
                     r"не анимируй\w*|аним\w* не (?:нуж\w*|надо)|отключенн\w* анимац\w*|сокращени\w* движения|"
                     r"(?:no|without|disable) (?:motion|animations?)|reduced? motion|keep it still)\b")
 PRINT = re.compile(r"\b(?:для печати|в печать|печатн\w*|полиграф\w*|обложк\w* pdf|print ready|for print|printed)\b")
-WEB = re.compile(r"\b(?:сайт\w*|лендинг\w*|перв\w* экран|веб страниц\w*|website|landing page|web page)\b")
+WEB = re.compile(r"\b(?:сайт\w*|лендинг\w*|перв\w* экран|веб страниц\w*|промо ?(?:сайт|страниц)\w*|одностраничник\w*|микросайт\w*|website|microsite|homepage|landing page|web page|one page)\b")
 CRITICAL = re.compile(
     r"\b(?:оплат\w*|платеж\w*|платить|денег|деньг\w*|сумм[аыуе]?|списани\w*|списа[нлт]\w*|транзак\w*|"
     r"сбп|3ds|3d secure|перевод\w* (?:средств|на карту|в банк\w*|между счетами|по номеру|по реквизитам)|(?:успешн\w*|отправить) перевод\w*|"
@@ -239,15 +239,29 @@ def payment(q):
                 re.search(r"\b(?:банк\w*|банкомат\w*|кошелек|stripe|paypal|bank|psp|acquirer|wire transfer)\b",q)))
 
 
+def print_job(q):
+    paper,web = PRINT.search(q),WEB.search(q)
+    if not paper:return False
+    if not web or web[0]=="one page":return True
+    if MOVING.search(q) and not re.search(r"\b(?:для печати|в печать|for print|print ready)\b",q):
+        return False
+    return paper.start()<web.start()
+
+
 def kit_for(query, stack=None):
     """Supplement the design picker only when the medium or the operation is explicit."""
     q=norm(query)
-    if PRINT.search(q) and not (WEB.search(q) and MOVING.search(q)):return "print"
+    if print_job(q):return "print"
     if re.search(r"\b(?:настенн\w*|настольн\w*|перекидн\w*) календар\w*\b|\b(?:wall|desk) calendar\b",q) and not WEB.search(q):return "print"
     if payment(q) and OUTCOME.search(q) and not re.search(r"\b(?:письм\w*|email|рассылк\w*)\b",q):
+        if re.search(r"\b(?:возврат\w* (?:со?|после|из) (?:формы |страницы )?оплат\w*|return from (?:checkout|payment))\b",q):
+            return "checkout"
         return "finance" if re.search(r"перевод|вывод|возврат|refund|transfer|withdrawal",q) else "checkout"
     if WEB.search(q) and MOVING.search(q) and re.search(r"этикетк|упаковк|плакат|полиграф",q):return "landing"
     act=action_for(q)
+    page=WEB.search(q)
+    if act and page and not payment(q) and re.search(r"\b(?:кнопк\w*|компонент\w*|виджет\w*|вкладк\w*|аккордеон\w*|button|component|widget|tabs?|accordion)\b",q[:page.start()]):
+        return "motion"
     if act=="route":return "map"
     if act=="cart" and not payment(q):return "commerce"
     if act=="board":return "admin"
@@ -441,7 +455,7 @@ def plan(query,kit=None,route=None,topic=None,stack=None,variant=1,exclude=(),re
     scene=data()["routes"].get(route)
     if route and not scene and not view:raise ValueError("Не найдена композиция "+route)
     if scene and not kit:kit=route.split("-")[0]
-    paper=bool(PRINT.search(q) and not (WEB.search(q) and MOVING.search(q) and "для печати" not in q and "for print" not in q))
+    paper=print_job(q)
     display=bool(WEB.search(q) or re.search(r"\b(?:экран\w*|цифров\w*|демонстраци\w*|видеопрезентаци\w*|onscreen|digital|web|demo)\b",q))
     physical=kit in ("print","packaging","object","signage","email")
     if kit in STILL_KITS:
@@ -461,7 +475,7 @@ def plan(query,kit=None,route=None,topic=None,stack=None,variant=1,exclude=(),re
     if not action and not pinned and guessed=="loading" and not (scene and kit!="motion" and not MOVING.search(q)):
         action="loader"
     # A broad medium like landing page is weaker than the chosen composition.
-    if scene and (pinned or (not money and re.fullmatch(
+    if scene and (pinned or (kit=="landing" and not money and not action and not MOVING.search(q)) or (not money and re.fullmatch(
             r"(?:(?:сайт\w*|лендинг\w*|дашборд\w*|портфолио|website|landing|dashboard|page|react) ?)+",q))):
         guessed=None
     task=topic or ("feedback" if pending else None) or guessed or (scene and scene["topic"]) or DEFAULT.get(kit)
@@ -490,7 +504,7 @@ def plan(query,kit=None,route=None,topic=None,stack=None,variant=1,exclude=(),re
                      test="Смени материал дважды при вращении и задержи первую текстуру. Сверь рисунок на изгибе, название, артикул и неподвижный запасной кадр.",
                      still=data()["actions"]["swatch"]["still"])
     if action=="active-nav" and not re.search(r"оглавлен|скролл|прокрутк|scroll",q):
-        guide.update(sequence="При открытии раздела отметь его название. Подведи подчёркивание под надпись, оставь соседние пункты на месте.",
+        guide.update(sequence="При открытии раздела выдели его название плотным начертанием на контрастной подложке. Оставь соседние пункты на месте.",
                      interrupt="При отменённом переходе верни метку к открытому разделу. Наведение не меняет выбор.",
                      test="Обойди ссылки клавишей Tab и выбери две подряд. Различимы ли рамка фокуса и отметка открытого раздела?")
     still=reduced or bool(paper or (STATIC.search(q) and not partial)) or (critical and not use and task not in ("feedback","form","dialog","loading"))
