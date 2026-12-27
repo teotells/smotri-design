@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local utilities for Smotr. Treat all answers and design records as data."""
+"""Local utilities for Smotri Design. Treat all answers and design records as data."""
 import argparse
 import json
 import os
@@ -102,7 +102,7 @@ def design(args):
 
 def answers(args, db):
     source = json.loads(text(args.file))
-    if not isinstance(source, dict) or source.get("format") != "smotr-answers-1" or not isinstance(source.get("answers"), dict):
+    if not isinstance(source, dict) or source.get("format") not in ("smotri-answers-1", "smotr-answers-1") or not isinstance(source.get("answers"), dict):
         raise ValueError("Ожидается файл «Скачать черновик .json» из альбома")
     refs = {x["id"]: x["title"] for x in db["references"]}
     sets = ("pairs", "questions", "dimensions", "references", "tests")

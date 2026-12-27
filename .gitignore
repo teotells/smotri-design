@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 *.jsonl
 smotr-answers*
+smotri-answers*
 candidate.json
 atlas-offline.html
 .env

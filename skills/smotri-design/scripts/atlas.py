@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only lookup in the bundled Smotr atlas. Python 3.9+, no packages or network."""
+"""Read-only lookup in the bundled Smotri Design atlas. Python 3.9+, no packages or network."""
 import argparse
 from collections import Counter
 import json
@@ -172,7 +172,7 @@ def render(row, short):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Смотр — локальный указатель приёмов и источников")
+    parser = argparse.ArgumentParser(description="Смотри дизайн — локальный указатель приёмов и источников")
     sub = parser.add_subparsers(dest="cmd", required=True)
     find = sub.add_parser("search", help="Поиск по терминам, названиям и темам")
     find.add_argument("query", help="Например, 'админка фильтр таблица'")

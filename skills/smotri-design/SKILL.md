@@ -1,9 +1,9 @@
 ---
-name: smotr-design
+name: smotri-design
 description: "Design, build, art-direct, audit and polish distinctive websites, product UI, dashboards, mobile apps, brand identities, logos, icons, packaging, editorial and print. Use for original visual concepts, responsive compositions, GPT ImageGen artwork, accessible UX, editable Figma mockups, user approval before frontend implementation, UX writing and Humanizer copy editing. Для микротекстов, редактуры страниц, веб-дизайна, UX/UI, Фигмы, приёмки макетов, айдентики, рекламы, визуальной системы, графики и редизайна. Не подключай к обычной серверной задаче."
 ---
 
-# Смотр. Дизайн
+# Смотри дизайн
 
 ## Кнопки и ссылки без стрелок
 
@@ -34,7 +34,7 @@ description: "Design, build, art-direct, audit and polish distinctive websites, 
 
 ## Текст и Humanizer
 
-Когда пишешь или меняешь текст, обязательно подключи скилл `humanizer` (в том числе `humanizer:humanizer`) в режиме Embedded и [редакторский проход «Смотра»](references/humanizer.md). Открой локальный SKILL.md Humanizer из доступного списка либо `~/.codex/skills/humanizer/SKILL.md`. Если он недоступен, все 26 проверок и примеры есть в руководстве «Смотра». Сохрани голос автора и ограничения продукта. Выбери слова до вёрстки, сверь их с реальным поведением и перечитай после рендера. Не публикуй черновики, рассуждения и названия скиллов в макете. Не меняй утверждённый текст без запроса.
+Когда пишешь или меняешь текст, обязательно подключи скилл `humanizer` (в том числе `humanizer:humanizer`) в режиме Embedded и [редакторский проход скилла «Смотри дизайн»](references/humanizer.md). Открой локальный SKILL.md Humanizer из доступного списка либо `~/.codex/skills/humanizer/SKILL.md`. Если он недоступен, все 26 проверок и примеры есть в руководстве скилла «Смотри дизайн». Сохрани голос автора и ограничения продукта. Выбери слова до вёрстки, сверь их с реальным поведением и перечитай после рендера. Не публикуй черновики, рассуждения и названия скиллов в макете. Не меняй утверждённый текст без запроса.
 
 Когда нужна только редактура, достаточно этой ветки. Не запускай подбор стилей или генерацию графики. Сверь результат с исходником, укажи существенную потерю исходных данных, если она есть, и верни текст в запрошенном формате.
 

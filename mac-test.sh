@@ -1,21 +1,21 @@
 #!/bin/bash
 # Only exercise the package installer inside an isolated temporary HOME.
 set -euo pipefail
-unset CDPATH SMOTR_SKILLS_DIR
+unset CDPATH SMOTR_SKILLS_DIR SMOTRI_SKILLS_DIR
 umask 077
 here=$(cd -P "$(dirname "$0")" && pwd -P)
 input=${1:-}
 installer="$here/mac-install.sh"
 if [ ! -f "$installer" ]; then installer="$here/install.sh"; fi
-if [ -z "$input" ] && [ -d "$here/skills/smotr-design" ]; then input="$here/skills/smotr-design"; fi
+if [ -z "$input" ] && [ -d "$here/skills/smotri-design" ]; then input="$here/skills/smotri-design"; fi
 tmp_root=${TMPDIR:-$PWD}
 tmp_root=${tmp_root%/}
 [ -d "$tmp_root" ] || tmp_root=$PWD
-scratch=$(mktemp -d "$tmp_root/smotr-test.XXXXXXXX")
+scratch=$(mktemp -d "$tmp_root/smotri-test.XXXXXXXX")
 trap 'rm -rf "$scratch"' EXIT
 export HOME="$scratch/Дом с пробелами"
 release="$scratch/Новая поставка"
-source_dir="$release/skills/smotr-design"
+source_dir="$release/skills/smotri-design"
 mkdir -p "$HOME" "$release/skills"
 cp "$installer" "$release/install.sh"
 if [ -n "$input" ]; then
@@ -23,15 +23,15 @@ if [ -n "$input" ]; then
   cp -R -P "$input" "$source_dir"
 else
   mkdir -p "$source_dir"/{agents,references,scripts}
-  printf '%s\n' '---' 'name: smotr-design' '---' 'Temporary installer fixture' > "$source_dir/SKILL.md"
+  printf '%s\n' '---' 'name: smotri-design' '---' 'Temporary installer fixture' > "$source_dir/SKILL.md"
   printf '%s\n' 'fixture' > "$source_dir/agents/openai.yaml"
   printf '%s\n' '{}' > "$source_dir/references/atlas.json"
   for part in references/art-direction.md references/product-design.md references/index.md references/review.md references/calibration.md scripts/atlas.py scripts/studio.py scripts/design.py scripts/probe.js references/collection.json references/anchors.json references/styles.json references/kits.json references/studies.json references/screens.json references/catalog-notes.json references/gallery.html scripts/gallery.py references/web.md references/production.md references/evidence.md references/perception.md references/humanizer.md references/humanizer-LICENSE.txt scripts/copycheck.py references/books.json references/reading.md references/figma.md scripts/handoff.py scripts/crop.py references/compare.html references/changes.md; do
     printf '%s\n' '# fixture' > "$source_dir/$part"
   done
 fi
-target="$HOME/.agents/skills/smotr-design"
-support="$HOME/Library/Application Support/Smotr Design"
+target="$HOME/.agents/skills/smotri-design"
+support="$HOME/Library/Application Support/Smotri Design"
 backups="$support/Backups"
 invoke() { /bin/bash "$release/install.sh" "$@" >"$scratch/last.log" 2>&1; }
 must_fail() { if invoke "$@"; then printf 'Unexpected success %s\n' "$*" >&2; exit 1; fi; }
@@ -52,8 +52,8 @@ printf 'Release 2\n' >> "$source_dir/SKILL.md"
 invoke
 invoke --check
 [ ! -f "$target/my_notes.txt" ]
-grep -q 'Личные изменения' "$backups"/*/smotr-design/SKILL.md
-grep -q 'private' "$backups"/*/smotr-design/my_notes.txt
+grep -q 'Личные изменения' "$backups"/*/smotri-design/SKILL.md
+grep -q 'private' "$backups"/*/smotri-design/my_notes.txt
 invoke
 [ "$(find "$backups" -name SKILL.md | wc -l | tr -d ' ')" = 1 ]
 mv "$source_dir/references/atlas.json" "$scratch/missing"
@@ -90,14 +90,52 @@ rm "$target"
 mv "$HOME/.agents" "$scratch/alternate"
 ln -s "$scratch/alternate" "$HOME/.agents"
 must_fail
-[ ! -e "$scratch/alternate/skills/smotr-design" ]
+[ ! -e "$scratch/alternate/skills/smotri-design" ]
 rm "$HOME/.agents"
 export SMOTR_SKILLS_DIR="$HOME/Мои скиллы"
 invoke
 invoke --check
-[ -d "$SMOTR_SKILLS_DIR/smotr-design" ]
+[ -d "$SMOTR_SKILLS_DIR/smotri-design" ]
 invoke --remove
-[ ! -e "$SMOTR_SKILLS_DIR/smotr-design" ]
+[ ! -e "$SMOTR_SKILLS_DIR/smotri-design" ]
+# Verify both names, preservation of local edits and unmanaged directories.
+export SMOTRI_SKILLS_DIR="$HOME/Переход"
+target="$SMOTRI_SKILLS_DIR/smotri-design"
+old="$SMOTRI_SKILLS_DIR/smotr-design"
+legacy_fixture() {
+  mkdir -p "$old"
+  printf '%s\n' '---' 'name: smotr-design' '---' 'Имя до переноса' > "$old/SKILL.md"
+  printf '%s\n' 'smotr-design managed installation v1' > "$old/.smotr-install-v1"
+  printf '%s\n' 'Личные заметки' > "$old/my_notes.txt"
+}
+legacy_fixture
+ln -s "$scratch/foreign" "$old/unsafe"
+must_fail
+[ -e "$old/my_notes.txt" ] && [ ! -e "$target" ] || exit 1
+rm "$old/unsafe"
+mkdir "$target"
+must_fail
+[ -e "$old/my_notes.txt" ]
+rmdir "$target"
+invoke
+invoke --check
+[ ! -e "$old" ]
+[ -s "$target/.smotri-install-v1" ]
+grep -q 'Личные заметки' "$backups"/*/smotr-design/my_notes.txt
+legacy_fixture
+must_fail --check
+invoke
+invoke --check
+[ ! -e "$old" ]
+[ "$(find "$backups" -name smotr-design -type d | wc -l | tr -d ' ')" = 2 ]
+invoke --remove
+legacy_fixture
+rm "$old/.smotr-install-v1"
+invoke
+invoke --check
+invoke --remove
+[ -f "$old/my_notes.txt" ]
+unset SMOTRI_SKILLS_DIR
 export SMOTR_SKILLS_DIR="$HOME/Другие/../Тест"
 must_fail
-printf '%s\n' 'Smotr installer regression passed.'
+printf '%s\n' 'Smotri installer regression passed.'

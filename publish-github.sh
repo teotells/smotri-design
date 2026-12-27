@@ -14,15 +14,15 @@ esac
 base=$(cd -P "$(dirname "$0")" && pwd -P)
 cd "$base"
 [ -f SHA256SUMS ] && [ ! -L SHA256SUMS ] || fail 'Нет списка контрольных сумм.'
-stage=$(mktemp -d "${TMPDIR:-/tmp}/smotr-github.XXXXXXXX")
+stage=$(mktemp -d "${TMPDIR:-/tmp}/smotri-github.XXXXXXXX")
 trap 'rm -rf "$stage"' EXIT
 trap 'exit 130' HUP INT TERM
-for dir in skills skills/smotr-design skills/smotr-design/agents skills/smotr-design/references skills/smotr-design/scripts; do
+for dir in skills skills/smotri-design skills/smotri-design/agents skills/smotri-design/references skills/smotri-design/scripts; do
   [ -d "$dir" ] && [ ! -L "$dir" ] || fail "Не найдена папка $dir или обнаружена ссылка"
   mkdir -p "$stage/$dir"
 done
-skill=skills/smotr-design
-for path in README.md .gitignore install.sh mac-test.sh test-smotr.py publish-github.sh atlas.html SHA256SUMS \
+skill=skills/smotri-design
+for path in README.md .gitignore install.sh mac-test.sh test-smotri.py publish-github.sh atlas.html SHA256SUMS \
   "$skill/SKILL.md" "$skill/agents/openai.yaml" \
   "$skill/scripts/atlas.py" "$skill/scripts/studio.py" \
   "$skill/references/atlas.json" "$skill/references/art-direction.md" "$skill/references/product-design.md" \
@@ -44,7 +44,7 @@ if ! gh auth status --hostname github.com >/dev/null 2>&1; then
 fi
 owner=$(gh api user --jq .login)
 case "$owner" in ''|*[!A-Za-z0-9-]*) fail 'Не удалось определить личный аккаунт GitHub.' ;; esac
-repo="$owner/smotr-design"
+repo="$owner/smotri-design"
 if gh repo view "$repo" >/dev/null 2>&1; then
   fail "https://github.com/$repo уже существует. Файлы в нём не изменены."
 fi
@@ -55,8 +55,8 @@ IFS= read -r confirmed
 git init -q
 git symbolic-ref HEAD refs/heads/main
 git add -f -- .
-git -c user.name='Smotr Design' -c user.email="$owner@users.noreply.github.com" -c commit.gpgSign=false commit -qm 'Smotr Design for Codex'
-gh repo create "$repo" --private --source=. --remote=origin --push --description 'Смотр. Дизайн — арт-дирекция и проектирование интерфейсов в Codex'
+git -c user.name='Smotri Design' -c user.email="$owner@users.noreply.github.com" -c commit.gpgSign=false commit -qm 'Smotri Design for Codex'
+gh repo create "$repo" --private --source=. --remote=origin --push --description 'Смотри дизайн — арт-дирекция и проектирование интерфейсов в Codex'
 [ "$(gh repo view "$repo" --json visibility --jq .visibility)" = PRIVATE ] || fail "Проверь права доступа на https://github.com/$repo"
 [ "$(gh api "repos/$repo/commits/main" --jq .sha)" = "$(git rev-parse HEAD)" ] || fail "Проверь содержимое https://github.com/$repo"
 printf 'Готово. Приватный репозиторий https://github.com/%s\n' "$repo"

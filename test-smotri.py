@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline CLI regression tests. Run with python3 -B test-smotr.py [path/to/smotr-design]."""
+"""Offline CLI regression tests. Run with python3 -B test-smotri.py [path/to/smotri-design]."""
 import json
 import importlib.util
 from types import SimpleNamespace
@@ -9,7 +9,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-DEFAULT = Path(__file__).resolve().parent / "skills" / "smotr-design"
+DEFAULT = Path(__file__).resolve().parent / "skills" / "smotri-design"
 SKILL = Path(sys.argv[1]).expanduser().resolve() if len(sys.argv) > 1 else DEFAULT
 
 
@@ -71,13 +71,13 @@ education-path|платформа обучения с прогрессом ку�
 health-record|мобильное приложение с результатами анализов пациента"""
 
 
-class SmotrCLI(unittest.TestCase):
+class SmotriCLI(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.db = json.loads((SKILL / "references" / "atlas.json").read_text(encoding="utf-8"))
 
     def setUp(self):
-        tmp = TemporaryDirectory(prefix="smotr cli ")
+        tmp = TemporaryDirectory(prefix="smotri cli ")
         self.addCleanup(tmp.cleanup)
         self.work = Path(tmp.name)
 
@@ -101,6 +101,17 @@ class SmotrCLI(unittest.TestCase):
 
     def search(self, *args):
         return self.cli("atlas", "search", *args, "--json")
+
+    def test_identity(self):
+        skill = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        meta = (SKILL / "agents/openai.yaml").read_text(encoding="utf-8")
+        self.assertTrue(skill.startswith("---\nname: smotri-design\n"))
+        self.assertIn("# Смотри дизайн\n", skill)
+        self.assertIn('display_name: "Смотри дизайн"', meta)
+        self.assertIn("$smotri-design", meta)
+        self.assertNotIn("$smotr-design", meta + skill)
+        for name in ("gallery", "compare"):
+            self.assertIn("<title>Смотри дизайн", (SKILL / "references" / (name+".html")).read_text(encoding="utf-8"))
 
     def test_editor(self):
         text=(SKILL / "references/humanizer.md").read_text(encoding="utf-8")
@@ -227,7 +238,7 @@ class SmotrCLI(unittest.TestCase):
         self.assertEqual(self.cli("design","stats"),self.cli("atlas","stats")["collection"])
 
     def test_gallery(self):
-        target=self.work/"smotr.html"
+        target=self.work/"smotri.html"
         self.cli("gallery",target,raw=True)
         doc=target.read_text(encoding="utf-8")
         self.assertIn("window.SMOTR=",doc)
@@ -307,7 +318,7 @@ class SmotrCLI(unittest.TestCase):
         self.cli("design","plan","$$$$",failure=True)
 
     def test_routes(self):
-        spec=importlib.util.spec_from_file_location("smotr",SKILL/"scripts/design.py")
+        spec=importlib.util.spec_from_file_location("smotri",SKILL/"scripts/design.py")
         design=importlib.util.module_from_spec(spec)
         spec.loader.exec_module(design)
         kits,styles,db,notes=map(design.load,("kits","styles","collection","studies"))
@@ -477,6 +488,8 @@ class SmotrCLI(unittest.TestCase):
         path = self.write("мои ответы.json", payload)
         before = path.read_bytes()
         data = self.cli("studio", "answers", path)
+        current = self.write("new.json", dict(payload, format="smotri-answers-1"))
+        self.assertEqual(self.cli("studio", "answers", current), data)
         rows = {r["id"]: r for r in data["observations"]}
         self.assertEqual(set(rows), {"Q01", pair["id"], "Л04", "D01", "E01"})
         self.assertEqual(data["unknown_ids"], ["Unknown"])

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a self-contained Smotr reading album. Previews are opt-in. No network calls."""
+"""Build a self-contained Smotri Design reading album. Previews are opt-in. No network calls."""
 from pathlib import Path
 import argparse
 import json

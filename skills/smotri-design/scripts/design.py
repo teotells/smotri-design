@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read the private collection and compose a design brief locally. No network or packages."""
+"""Read the bundled collection and compose a design brief locally. No network or packages."""
 from collections import Counter
 from pathlib import Path
 import argparse
