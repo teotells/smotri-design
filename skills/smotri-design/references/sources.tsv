@@ -1,0 +1,41 @@
+group	name	url	look	check
+web	Godly	https://godly.website/	Найди первый кадр с одним сильным объектом	Что остаётся после загрузки и прокрутки?
+web	Siteinspire	https://www.siteinspire.com/	Сравни два сайта одной тематики с разным ритмом	Проверь живую навигацию
+web	Land-book	https://land-book.com/	Собери два разных входа в один сценарий	Отдели редакционную подборку от самого сайта
+web	Lapa Ninja	https://www.lapa.ninja/	Найди связку между обещанием и доказательством	Открой середину страницы и мобильную версию
+direction	Awwwards	https://www.awwwards.com/	Установи, какая деталь ведёт между экранами	Сними эффект и повтори основное действие
+direction	The FWA	https://thefwa.com/	Разбери интерактив с сильной метафорой	Найди путь без жеста
+direction	CSS Design Awards	https://www.cssdesignawards.com/	Сравни плотность и движение	Премия не доказывает удобство
+product	Mobbin	https://mobbin.com/	Начало, подтверждение и отмена операции	Сверь дату и платформу, учитывай доступ
+product	Page Flows	https://pageflows.com/	Найди, что сохраняется при возврате	Не делай вывод о скорости сервера по ролику
+product	UI Sources	https://www.uisources.com/	Сравни два состояния одной формы	Найди отказ и восстановление
+brand	Brand New	https://www.underconsideration.com/brandnew/	Сопоставь старую и новую систему на одном носителе	Учитывай доступ и мнение автора
+brand	BP&O	https://bpando.org/	Сверь типографику с материалом упаковки	Проверь ограничение печати
+brand	The Brand Identity	https://the-brandidentity.com/	Найди общий принцип между знаком и кампанией	Уменьши до аватара
+type	Fonts In Use	https://fontsinuse.com/	Найди тот же шрифт в двух кеглях	Проверь лицензию и кириллицу
+type	Typewolf	https://www.typewolf.com/	Сравни роль второго шрифта с одним семейством	Проверь реальные цифры и перенос
+type	Type Directors Club	https://tdc.org/	Изучи вынос и силуэт строки	Собери пробу на русском
+motion	Motionographer	https://motionographer.com/	Найди момент остановки и паузу	Сверь длину с частотой операции
+motion	Codrops	https://tympanus.net/codrops/	Изолируй механику перехода	Проверь клавиатуру и прерывание
+motion	GSAP Showcase	https://gsap.com/showcase/	Найди связь скролла с доказательством	Проверь скорость, возврат и reduced motion
+photo	Magnum Photos	https://www.magnumphotos.com/	Сравни общий план и жест в серии	Не переноси сюжет и кадр буквально
+photo	Unsplash	https://unsplash.com/	Сопоставь горизонт и направление света	Сверь лицензию снимка и права на узнаваемых людей
+photo	Aperture	https://aperture.org/	Изучи монтаж редакционной серии	Как меняется смысл без подписи?
+local	Dprofile	https://dprofile.ru/	Рассмотри реальный русский заголовок и действие	Проверь сайт, отдели кейс от продукта
+local	Рейтинг Рунета	https://www.ratingruneta.ru/	Найди первоисточник и исполнителя в отрасли	Позиция в рейтинге не оценивает фрейм
+local	Щука	https://shuka.design/	Разбери ритм букв и идентичность носителей	Повтори принцип на другой длине слова
+local	ONY	https://ony.ru/	Сопоставь бренд и продуктовый интерфейс	Найди независимую от логотипа деталь
+studio	Pentagram	https://www.pentagram.com/	Найди идею, работающую и в пространстве, и в печати	Сформулируй ограничение задачи
+studio	Koto	https://koto.studio/	Сопоставь поведение знака и сетки	Проверь одноцветный вариант
+studio	COLLINS	https://www.wearecollins.com/	Установи связь типографики и голоса	Проверь на обычной служебной фразе
+studio	Porto Rocha	https://portorocha.com/	Отдели постоянный приём от вариаций кампании	Сравни малый и большой носители
+studio	DesignStudio	https://design.studio/	Посмотри, как меняется масштаб марки	Уточни актуальный адрес студии и авторство
+physical	ArchDaily	https://www.archdaily.com/	Проследи смену масштаба и оси на маршруте	Переноси порядок раскрытия, не здание
+physical	The Dieline	https://thedieline.com/	Сравни варианты одной линейки	Проверь различимость без цвета
+physical	magCulture	https://magculture.com/	Сопоставь обложку, оглавление и разворот	Сохраняется ли ритм на телефоне?
+physical	Cooper Hewitt	https://collection.cooperhewitt.org/	Изучи материал, способ захвата и масштаб	Прочти условия воспроизведения и описание объекта
+physical	V&A	https://www.vam.ac.uk/	Найди связь выставки с подписью и навигацией	Учитывай расстояние до экспоната
+access	W3C WAI	https://www.w3.org/WAI/tutorials/	Посмотри группировку формы и связь подсказки с полем	Повтори действие с клавиатурой
+access	GOV.UK Design System	https://design-system.service.gov.uk/	Разбери сообщение об ошибке в контексте сервиса	Проверь возврат к проблемному полю
+access	Inclusive Components	https://inclusive-components.design/	Сравни поведение раскрытия и перехода	Не исчезает ли содержимое при увеличении
+access	The A11Y Project	https://www.a11yproject.com/	Найди приёмы для контраста и движения	Проверь системные предпочтения на устройстве

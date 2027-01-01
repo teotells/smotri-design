@@ -186,15 +186,17 @@ def observations(group):
                     [group[k] for k in ("mind","transfer","test")])
 
 def counters(db, studies):
+    import lab
     w = db["works"]
     extras = load("screens")
     types = Counter(pic["role"] for entry in extras.values() for pic in entry["pictures"])
     return {"extra_projects":len(extras),"extra_frames":sum(types.values()),"extra_types":dict(types),
             "catalog_notes":len(load("catalog-notes")),"works":len(w),"frames":sum(bool(x["image"]) for x in w),"studies":len(studies),
             "motion":load("motion")["summary"],
-            "art_direction":{"version":"2.5","cases":len(load("workshop")),
+            "art_direction":{"version":"6.5","cases":len(load("workshop")),
                              "sketches":sum(len(c["ideas"]) for c in load("workshop")),
-                             "contrasts":len(load("contrasts"))},
+                             "practice":len(lab.cases()),"external":len(lab.rows("sources")),
+                             "paired_studies":len(lab.rows("sequences")),"contrasts":len(load("contrasts"))},
             "sources":dict(Counter(x["source"] for x in w)), "kits":len(load("kits")),
             "routes":sum(len(x["routes"]) for x in load("kits")), "styles":len(load("styles")), "elements":len(db["facets"]), "reading_rules":len(load("books"))}
 
@@ -450,7 +452,7 @@ def directions(args,kits,styles,db,studies):
         include(by_id[route["sample"]],"Композиция «"+route["name"]+"». "+route["look"])
 
     # A transfer suggestion mentioning a checkout does not make a picture of a box a checkout.
-    words_q=terms(q)
+    words_q=terms(q)-set("за кому какой какую когда уже это или если каждого для чего подойдёт подойдет каждой какой кто чтобы можно так также еще только между первой двух".split())
     samples={r["sample"] for r in primary["routes"]}
     subject=words_q-terms(primary["name"]+" "+primary["tags"])
     matches=[]
@@ -686,6 +688,14 @@ def main():
             c.add_argument("--history", type=Path, help="Журнал принятых решений, только чтение")
             c.add_argument("--series", action="store_true", help="Сохранить сходство экранов одной серии")
             c.add_argument("--layouts", type=Path, help="Сравнить геометрию фреймов из layouts.json")
+            c.add_argument("--idea",type=Path,help="Дополнительная авторская композиция JSON")
+            c.add_argument("--brand",type=Path,help="Профиль визуальной системы бренда")
+            c.add_argument("--channel",choices="site app avatar banner social email print".split())
+            c.add_argument("--owner-id",help="Чей явно переданный профиль учитывать")
+            c.add_argument("--project-id",help="Область проекта")
+            c.add_argument("--brand-id",help="Область бренда")
+            c.add_argument("--memory",type=Path,help="Разрешённый журнал решений, только чтение")
+            c.add_argument("--vision",type=Path,help="Выдача vision.py search для просмотра локальных кадров")
             c.add_argument("--board", type=Path, help="Подборка кадров из gallery.py")
             c.add_argument("--art-only", action="store_true", help="Только арт-дирекция без полных карточек")
             c.add_argument("--stack",choices=motion.STACKS,help="Стек для примеров анимации")
@@ -732,6 +742,7 @@ def main():
             if not 1<=a.limit<=100:p.error("Выбери от 1 до 100 работ.")
             if a.detail and a.detail not in db["facets"]:p.error("Допустимые детали — "+", ".join(db["facets"]))
             by_frame={}
+            nearby=[]
             if a.evidence:
                 if not a.query.strip():p.error("Для --evidence укажи задачу.")
                 a.frame_type=a.frame_type or "screen"
@@ -740,7 +751,7 @@ def main():
                       a.extra,a.frame_type,a.pair)
             if frame_search:
                 import frames
-                items=frames.match(hits,load("screens"),a.query,FRAME_TYPES[a.frame_type],norm,terms)
+                items=frames.match(hits,load("screens"),a.query,FRAME_TYPES[a.frame_type],norm,terms,nearby)
                 by_frame={w["id"]:f for w,f in items}
                 hits=[w for w,f in items]
             expanded=a.studied or a.extra or a.frame_type or a.pair
@@ -749,9 +760,9 @@ def main():
             for x in result:
                 if x["id"] in by_frame:x["match"]=by_frame[x["id"]]
             if a.evidence:
-                result=frames.evidence(a.query,load("atlas"),[dict(id=x["id"],**x["match"]) for x in result],a.limit,norm)
+                result=frames.evidence(a.query,load("atlas"),[dict(id=x["id"],**x["match"]) for x in result],a.limit,norm,nearby)
                 if not a.json:
-                    for k,n in (("visible","Видно в кадре"),("documentation","Документация"),("analogies","Аналогии")):
+                    for k,n in (("visible","Видно в кадре"),("related","Близкий предмет без подтверждения операции"),("documentation","Документация"),("analogies","Аналогии")):
                         print(n)
                         for x in result[k]:print(x["id"],x.get("number",""),x.get("seen") or x["observation"])
                     print(result["gap"] or result["note"])
@@ -803,10 +814,27 @@ def main():
                     if page["blocks"][0]["body"] and page["reason"]["field"]!="inferred":
                         result["art"]["rationale"]=page["reason"]["phrase"]+" · "+page["reason"]["question"]
                 result["brief"]=dict(a.intake,surface=result["kit"]["id"])
+                import curation
+                topic=curation.assign(result,a,db,studies,load("screens"),card,norm)
+                curation.related_material(result,a,topic)
+                import craft
+                craft.attach(result,a,topic)
+                if a.brand:
+                    import brand
+                    brand.attach(result,a)
+                elif a.channel:p.error("Укажи --brand для выбора --channel.")
+                if a.memory:
+                    import memory
+                    memory.attach(result,a)
                 if a.explain:
                     result["explain"]=brief.explain(a,result,kits,shortlist(norm(a.query),kits,True))
                 if a.compact:
                     compact=brief.summary(result)
+                    art=result["art"]
+                    compact.update(version=art["version"],anchors=art["anchors"],fit=art["fit"],
+                        research=art["research"],series=[r["name"] for r in art["seriesPlan"]["shots"]])
+                    for key in ("brand","memory","independent"):
+                        if key in art:compact[key]=art[key]
                     if a.json:print(json.dumps(compact,ensure_ascii=False,indent=2))
                     else:
                         print(compact["kit"],"·",compact["goal"])
@@ -816,6 +844,7 @@ def main():
                         print("Основание —",compact["why"])
                         print("Опоры —",*compact["references"])
                         print("Риск —",compact["risk"])
+                        craft.extras(art)
                         if a.explain:print(json.dumps(result["explain"],ensure_ascii=False,indent=2))
                     return
                 if a.art_only:
@@ -824,6 +853,7 @@ def main():
                     else:
                         from direction import show
                         show(result["art"])
+                        craft.show(result["art"])
                     return
             except (ValueError, OSError, RecursionError) as error:p.error(str(error))
     if a.json or a.cmd=="stats":print(json.dumps(result,ensure_ascii=False,indent=2))
@@ -844,6 +874,7 @@ def main():
         from direction import show
         if "page" in result:editorial.show(result["page"])
         show(result["art"])
+        craft.show(result["art"])
         if a.explain:print(json.dumps(result["explain"],ensure_ascii=False,indent=2))
         print(result["workflow"],"\n")
         print(result["actions"],"\n")

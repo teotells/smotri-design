@@ -16,3 +16,10 @@ workshop.html
 smotri-brief*.json
 smotri-content*.json
 smotri-snapshot*.json
+smotri-vote-*.json
+smotri-practice*.json
+smotri-memory*
+private-key.json
+visual-index.json
+clip-index.json
+*.onnx
