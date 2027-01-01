@@ -33,7 +33,7 @@ def studies():
     for row in rows("sequences"):
         w=db[row["id"]]
         group=screens[row["id"]]
-        yield dict(row,title=w["title"],source=w["source"],url=w["url"],year=w["year"] or None,
+        yield dict(row,pairedOn="2027-01-01",title=w["title"],source=w["source"],url=w["url"],year=w["year"] or None,
             observed=[dict(number=n,seen=p["seen"],role=p["role"],source=p["source"],url=p["url"])
                      for n,p in enumerate(group["pictures"],1)],
             scope="Два кадра публикации. Переход и мобильная версия — авторская проба, проверь на работающем продукте.")
@@ -45,7 +45,9 @@ def album(seed):
     for item in deck:
         item["swap"]=rng.randrange(2)
     template=(ROOT/"pairs.html").read_text(encoding="utf-8")
-    return template.replace("/*DATA*/[]", json.dumps(deck,ensure_ascii=False).replace("<","\\u003c"))
+    def safe(data):
+        return json.dumps(data,ensure_ascii=False).replace("<",r"\u003c")
+    return template.replace("/*DATA*/[]",safe(deck)).replace("/*GUIDE*/{}",safe(dict(studies=list(studies()),sources=rows("sources"))))
 
 
 def main():

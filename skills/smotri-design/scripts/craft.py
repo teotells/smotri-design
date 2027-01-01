@@ -163,7 +163,8 @@ def attach(result,args,topic):
             test="Попроси назвать различие до прокрутки.",factor="Виден ли выбор на обеих ширинах?")
     if args.idea:art["independent"]=author(args.idea)
     if args.reduced or move.get("mode")=="static":
-        for option in result["directions"]:option["motion"]="Сразу показать результат без движения."
+        for option in result["directions"]:
+            option["motion"]=move.get("reduced") or "Сразу показать результат без движения."
     for idea in art["ideas"]:
         idea["direction"]["basis"]=dict(fact=fact,claims=hero.get("claims",[]),change=brief.get("change"))
         if brief.get("change"):idea["direction"]["motion"]["test"]=brief["change"]

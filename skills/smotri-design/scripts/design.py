@@ -186,6 +186,7 @@ def observations(group):
                     [group[k] for k in ("mind","transfer","test")])
 
 def counters(db, studies):
+    import lab
     w = db["works"]
     extras = load("screens")
     types = Counter(pic["role"] for entry in extras.values() for pic in entry["pictures"])
@@ -194,7 +195,8 @@ def counters(db, studies):
             "motion":load("motion")["summary"],
             "art_direction":{"version":"6.5","cases":len(load("workshop")),
                              "sketches":sum(len(c["ideas"]) for c in load("workshop")),
-                             "contrasts":len(load("contrasts"))},
+                             "practice":len(lab.cases()),"external":len(lab.rows("sources")),
+                             "paired_studies":len(lab.rows("sequences")),"contrasts":len(load("contrasts"))},
             "sources":dict(Counter(x["source"] for x in w)), "kits":len(load("kits")),
             "routes":sum(len(x["routes"]) for x in load("kits")), "styles":len(load("styles")), "elements":len(db["facets"]), "reading_rules":len(load("books"))}
 
@@ -687,6 +689,8 @@ def main():
             c.add_argument("--series", action="store_true", help="Сохранить сходство экранов одной серии")
             c.add_argument("--layouts", type=Path, help="Сравнить геометрию фреймов из layouts.json")
             c.add_argument("--idea",type=Path,help="Дополнительная авторская композиция JSON")
+            c.add_argument("--brand",type=Path,help="Профиль визуальной системы бренда")
+            c.add_argument("--channel",choices="site app avatar banner social email print".split())
             c.add_argument("--owner-id",help="Чей явно переданный профиль учитывать")
             c.add_argument("--project-id",help="Область проекта")
             c.add_argument("--brand-id",help="Область бренда")
@@ -815,6 +819,10 @@ def main():
                 curation.related_material(result,a,topic)
                 import craft
                 craft.attach(result,a,topic)
+                if a.brand:
+                    import brand
+                    brand.attach(result,a)
+                elif a.channel:p.error("Укажи --brand для выбора --channel.")
                 if a.memory:
                     import memory
                     memory.attach(result,a)

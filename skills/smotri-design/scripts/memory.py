@@ -14,7 +14,7 @@ TOKEN=re.compile(r"[\w.-]{1,64}")
 
 
 def validate(row):
-    if not isinstance(row,dict) or set(row)-{"saved"}!=set(FIELDS):
+    if not isinstance(row,dict) or set(row)-{"saved","example"}!=set(FIELDS):
         raise ValueError("Нужны поля "+", ".join(FIELDS))
     for key in FIELDS:
         if key in ("when","except"):
@@ -27,6 +27,11 @@ def validate(row):
     for key in ("id","context","facet"):
         if not TOKEN.fullmatch(row[key]):raise ValueError("Проверь идентификатор "+key)
     if row["kit"]!="*" and not TOKEN.fullmatch(row["kit"]):raise ValueError("Проверь тип работы.")
+    if "example" in row:
+        example=row["example"]
+        if (not isinstance(example,dict) or set(example)!={"source","rejected","accepted","limit"}
+            or not all(isinstance(v,str) and 0<len(v.strip())<=500 for v in example.values())):
+            raise ValueError("Для разбора нужны source, rejected, accepted и limit.")
     if row["before"].strip()==row["after"].strip():raise ValueError("Опиши, что изменилось.")
     return row
 
@@ -48,7 +53,7 @@ def records(path):
 def edit(path,consent,new=None,forget=None):
     if not consent:raise ValueError("Для записи или удаления нужно согласие владельца и --consent.")
     check(path)
-    if path.suffix!=".jsonl" or any((p/".git").exists() or (p/"SKILL.md").exists() for p in path.resolve().parents):
+    if path.suffix!=".jsonl" or any((p/".git").is_file() or (p/".git/HEAD").is_file() or (p/"SKILL.md").exists() for p in path.resolve().parents):
         raise ValueError("Храни личный .jsonl вне репозитория и скилла.")
     lock=path.with_suffix(".jsonl.lock")
     with lock.open("x"):
@@ -95,11 +100,14 @@ def choose(rows,kit,contexts,query,avoid):
     def roots(s):
         return {w[:4] for w in re.findall(r"[\w-]{4,}",s.casefold())}
     chosen=[]
-    for _,row in picked.values():
+    examples=[]
+    for priority,row in picked.values():
         if roots(avoid)&roots(row["after"]+" "+row["facet"]):
             omitted.append(dict(id=row["id"],why="пересечение с запретом"))
-        else:chosen.append({k:row[k] for k in ("id","facet","before","after","reason","scope")})
-    return dict(use=chosen,skip=omitted,rule="Сверь применимость по свежему брифу. При конфликте отложи прошлый выбор.")
+        else:
+            chosen.append({k:row[k] for k in ("id","facet","before","after","reason","scope","except")})
+            if "example" in row:examples.append((priority,dict(row["example"],id=row["id"],reason=row["reason"])))
+    return dict(use=chosen,skip=omitted,example=max(examples,key=lambda x:x[0])[1] if examples else None,rule="Сверь применимость по свежему брифу. При конфликте отложи прошлый выбор.")
 
 
 def attach(result,args):

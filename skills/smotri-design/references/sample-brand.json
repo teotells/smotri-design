@@ -1,0 +1,15 @@
+{
+  "schema":"smotri-brand-1",
+  "id":"volna-demo",
+  "signature":"Разрыв контура в правом верхнем углу и одна короткая строка у его края.",
+  "logo":{"full":"volna-name","symbol":"volna-wave","mono":"volna-mono","minFull":88,"minSymbol":20,"clear":0.25},
+  "colors":{"paper":"#F4F4EC","ink":"#1B3228","accent":"#9E3824","light":"#FFFFFF"},
+  "pairs":[["ink","paper"],["light","accent"],["accent","paper"]],
+  "fonts":{"display":"Georgia","body":"Arial","fallback":"Verdana"},
+  "weights":[400,700],
+  "materials":"Немелованная бумага, матовая керамика. По одному предмету в кадре.",
+  "light":"Рассеянный свет слева. Тёплый белый, короткая естественная тень.",
+  "voice":"Первой строкой дать предмет и действие. Одно условие в предложении.",
+  "motion":{"gesture":"Провести по контуру до места разрыва.","maxMs":320,"still":"Сразу показать итоговый разрыв."},
+  "avoid":["неоновое свечение","глянцевый пластик","подмена знака буквами"]
+}

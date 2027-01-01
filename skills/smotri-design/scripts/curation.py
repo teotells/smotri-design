@@ -106,6 +106,7 @@ def related_material(result, args, topic):
         "media":"type local","culture":"local physical","icons":"brand type"
     }.get(kit,"product local")
     if topic in TOPICS:need="product web photo" if topic!="map" else "product physical local"
+    if kit in ("checkout","admin","system","health","education","service","email"):need+=" access"
     directory=lab.rows("sources")
     selected=[]
     for group in need.split():
@@ -117,6 +118,18 @@ def related_material(result, args, topic):
     eligible.sort(key=lambda r:r["id"] not in current)
     refs=dict(sources=selected,studies=[{k:s[k] for k in ("id","name","proposal","mobile","check","url")} for s in eligible[:2]],
               status="Открой и проверь источники. Предложения для телефона — гипотезы.")
+    groups={"finance":"sum unit","checkout":"sum label","landing":"scale rhythm","data":"scale sum",
+        "commerce":"unit focus","packaging":"focus tone","media":"type rhythm","brand":"crop focus",
+        "motion":"time label","map":"tone label","social":"crop type","mobile":"label time",
+        "health":"label scale","admin":"label tone","email":"type tone","print":"type scale"}.get(kit,"type rhythm")
+    if topic in ("card","cash"):groups="sum unit"
+    if args.reduced:groups=groups.replace("time","rhythm")
+    pool=lab.cases()
+    refs["practice"]=[]
+    for name in groups.split():
+        choices=[r for r in pool if r["group"]==name]
+        row=choices[(args.variant-1)%len(choices)]
+        refs["practice"].append({k:row[k] for k in ("id","factor","exception")})
     if args.vision:
         if args.vision.stat().st_size>500000:raise ValueError("Ожидается компактная выдача vision.py search.")
         data=json.loads(args.vision.read_text(encoding="utf8"))

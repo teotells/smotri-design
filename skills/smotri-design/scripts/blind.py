@@ -13,8 +13,9 @@ CATEGORIES={"beauty":"Красота","original":"Оригинальность",
 VOTE="smotri-ballot-1"
 
 
-def tasks():
-    return json.loads((ROOT/"benchmarks.json").read_text(encoding="utf8"))
+def tasks(suite="benchmarks"):
+    if suite not in ("benchmarks","transfer"):raise ValueError("Неизвестный набор.")
+    return json.loads((ROOT/(suite+".json")).read_text(encoding="utf8"))
 
 
 def candidate(folder,key,mode):
@@ -32,21 +33,21 @@ def candidate(folder,key,mode):
     return dict(src="data:image/png;base64,"+base64.b64encode(binary).decode("ascii"),size=binary[16:24].hex())
 
 
-def make(left,right,mode):
+def make(left,right,mode,suite="benchmarks"):
     rng=random.SystemRandom()
-    cases=tasks()
+    cases=tasks(suite)
     rng.shuffle(cases)
     variants=[0,1]*(len(cases)//2)
     rng.shuffle(variants)
     public=dict(session=secrets.token_hex(10),mode=mode,categories=CATEGORIES,items=[])
-    secret=dict(session=public["session"],mode=mode,order={},expected={},same=[])
+    secret=dict(session=public["session"],mode=mode,suite=suite,order={},expected={},same=[])
     for (key,brief,question,answer),bit in zip(cases,variants):
         pair=[candidate(folder,key,mode) for folder in (left,right)]
         if mode=="screens" and pair[0]["size"]!=pair[1]["size"]:raise ValueError("Сравни одинаковые размеры "+key)
         if pair[0]==pair[1]:secret["same"].append(key)
         secret["order"][key]="AB"[bit]
         secret["expected"][key]=answer
-        public["items"].append(dict(id=key,brief=brief,task=question,options=pair[::-1] if bit else pair))
+        public["items"].append(dict(id=key,brief=brief if mode=="plans" else "",task=question,options=pair[::-1] if bit else pair))
     template=(ROOT/"blind.html").read_text(encoding="utf8")
     return template.replace("/*SET*/{}",json.dumps(public,ensure_ascii=False).replace("<","\\u003c")),secret
 
@@ -54,7 +55,8 @@ def make(left,right,mode):
 def score(key,ballots):
     people=set()
     table={k:dict(left=0,right=0,tie=0,neither=0,skipped=0) for k in CATEGORIES}
-    keys={r[0] for r in tasks()}
+    keys={r[0] for r in tasks(key.get("suite","benchmarks"))}
+    responses=[]
     if set(key["order"])!=keys or set(key["order"].values())!={"A","B"}:raise ValueError("Неполный ключ.")
     for vote in ballots:
         if vote["schema"]!=VOTE or vote["session"]!=key["session"]:raise ValueError("Ответы из другой пробы.")
@@ -62,6 +64,11 @@ def score(key,ballots):
         if not isinstance(user,str) or not user or user in people:raise ValueError("Повтор или нет кода участника.")
         people.add(user)
         answers=vote["answers"]
+        observations=vote.get("observations",{})
+        if not isinstance(observations,dict) or not set(observations)<=keys:raise ValueError("Неизвестная задача в отзывах.")
+        for k,v in observations.items():
+            if not isinstance(v,dict) or not set(v)<={"answer","reason"} or not all(isinstance(t,str) and len(t)<=400 for t in v.values()):raise ValueError("Неверный формат пояснения.")
+            if any(v.values()):responses.append(dict(case=k,**v))
         if not isinstance(answers,dict) or not set(answers)<=keys:raise ValueError("Неизвестная задача.")
         for case,old in key["order"].items():
             answers_here=answers.get(case,{})
@@ -71,7 +78,7 @@ def score(key,ballots):
                 if val in ("A","B"):val="left" if val==old else "right"
                 elif val not in ("tie","neither","skipped"):raise ValueError("Неверный выбор.")
                 counts[val]+=1
-    return dict(ballots=len(people),mode=key["mode"],identical=key["same"],counts=table,
+    return dict(ballots=len(people),mode=key["mode"],identical=key["same"],counts=table,observations=responses,
         warning="Субъективный выбор. Для успешности дополнительно сравни самостоятельные ответы с ключом.")
 
 
@@ -80,6 +87,7 @@ def main():
     sub=p.add_subparsers(dest="mode",required=True)
     for mode in ("plans","screens"):
         b=sub.add_parser(mode)
+        b.add_argument("--suite",choices=("benchmarks","transfer"),default="benchmarks")
         for k in ("left","right","out"):b.add_argument(k,type=Path)
     b=sub.add_parser("score")
     b.add_argument("key",type=Path)
@@ -89,7 +97,7 @@ def main():
         if a.mode=="score":
             print(json.dumps(score(read(a.key),[read(v) for v in a.votes]),ensure_ascii=False,indent=2))
         else:
-            page,key=make(a.left,a.right,a.mode)
+            page,key=make(a.left,a.right,a.mode,a.suite)
             a.out.mkdir(mode=0o700)
             (a.out/"review.html").write_text(page,encoding="utf8")
             (a.out/"private-key.json").write_text(json.dumps(key,ensure_ascii=False,indent=2),encoding="utf8")
