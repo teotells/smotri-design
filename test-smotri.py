@@ -593,7 +593,12 @@ scrub|media|react|React аудиоплеер, перетаскивание по�
         plan=self.cli("motion","plan","--action","date-range","--avoid","cp912efdf1c","--json")
         self.assertNotIn("still",plan)
         screens=self.cli("design","find","Выбор даты","--screen","--limit","3","--json")
-        self.assertIn("QS16F580E08",{r["id"]for r in screens})
+        self.assertIn("QS08BF63C53",{r["id"]for r in screens})
+        # QS16F580E08 has a useful calendar only in its fragment, not in its screen.
+        self.assertNotIn("QS16F580E08",{r["id"]for r in screens})
+        fragments=self.cli("design","find","Выбор даты","--frame-type","fragment","--json")
+        self.assertIn(("QS16F580E08",2),{(r["id"],r["match"]["number"]) for r in fragments})
+        self.assertTrue(all("календар" in r["match"]["seen"].lower() for r in screens))
         self.assertTrue(all(any("календар" in p["seen"].lower() for p in r["extra"]["pictures"])for r in screens))
 
     def test_motion_scoped_constraints(self):

@@ -11,7 +11,7 @@ import sys
 PART = re.compile(
     r'https?://[^\s<>"»]+|\{\{[^{}]+\}\}|\{[^{}\n]+\}|%(?:\d+\$)?[sdif]|'
     r'`[^`\n]+`|(?:[−+-]?\d{1,3}(?:[ \xa0\u202f]\d{3})+|[−+-]?\d+)(?:[.,:/-]\d+)*|'
-    r'[₽$€£¥₸₴₾₹%]|\b(?:USD|EUR|RUB|CNY|GBP|KZT|МБ|ГБ|КБ|мл|кг|км|мм|см|мс)\b'
+    r'[₽$€£¥₸₴₾₹%]|\b(?:USDT|USD|EUR|RUB|CNY|GBP|KZT|МБ|ГБ|КБ|мл|кг|км|мм|см|мс)\b'
 )
 
 ARROW = r"[\u2190-\u2199\u21aa\u2794\u279c\u279e\u27a1\u27f6\u2b08\u2b67\u203a\u2039\u276f\u276e]"
@@ -27,7 +27,41 @@ def tokens(s):
         parts[token] += 1
     return parts
 
-def check(blocks):
+# These are review signals, not a semantic proof. Compare labels only when stable.
+QUALIFIERS = re.compile(r"\b(?:не|нет|нельзя|только|кроме|от|до|свыше|включительно|после|раньше|без|"
+                        r"only|except|not|until|from|after|before|without)\b", re.I)
+ROLE = re.compile(r"\b(?:администратор\w*|менеджер\w*|владел\w*|редактор\w*|гост[ьяию]|наблюдател\w*|"
+                  r"покупател\w*|оператор\w*|admin|editor|viewer|owner|guest)\b",re.I)
+
+
+def pairs(text):
+    result={}
+    for part in re.split(r"[,;.!?](?!\d)|\n|\s+(?:и|and)\s+", text.casefold()):
+        digit=re.search(r"\d",part)
+        if digit:
+            label=" ".join(re.findall(r"[^\W\d_]+",QUALIFIERS.sub(" ",part[:digit.start()])))
+            if label:
+                result.setdefault(label, Counter()).update(tokens(part[digit.start():]))
+    return result
+
+
+def relations(a,b,strict=False):
+    left,right=pairs(a),pairs(b)
+    changes=["value:"+k for k in sorted(left.keys() & right.keys()) if left[k]!=right[k]]
+    wa,wb=a.casefold(),b.casefold()
+    if strict or Counter(re.findall(r"\w+",QUALIFIERS.sub("",wa)))==Counter(re.findall(r"\w+",QUALIFIERS.sub("",wb))):
+        def bound(s):
+            return Counter(re.findall(r"(?:\b(?:"+QUALIFIERS.pattern+r")\s+)(?:\w+|[−+-]?\d[\d.,]*)",s))
+        if bound(wa)!=bound(wb):changes.append("condition")
+    def rights(s):
+        return Counter(" ".join(re.findall(r"\w+",p)) for p in re.split(r"[,;.!?\n]",s) if ROLE.search(p))
+    if (strict or Counter(wa.split())==Counter(wb.split()) or
+            len(ROLE.findall(wa))>1 and Counter(ROLE.findall(wa))==Counter(ROLE.findall(wb))) and rights(wa)!=rights(wb):
+        changes.append("role")
+    return changes
+
+
+def check(blocks,strict=False):
     if not isinstance(blocks, list) or not blocks:
         raise ValueError("Ожидается непустой массив правок.")
     for i, obj in enumerate(blocks, 1):
@@ -40,8 +74,10 @@ def check(blocks):
         old, new = tokens(a), tokens(b)
         changed = [x for x in keep if a.count(x)!=b.count(x)]
         arrow = obj.get("control") and EDGE.search(b.strip())
-        if old != new or changed or arrow:
+        links=relations(a,b,strict)
+        if old != new or changed or arrow or links:
             issue = dict(block=i, removed=list((old-new).elements()), added=list((new-old).elements()), changed=changed)
+            if links:issue["review"]=links
             if arrow:
                 issue["code"]="decorative-arrow"
             yield issue
@@ -49,10 +85,11 @@ def check(blocks):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("file",nargs="?",default="-")
+    p.add_argument("--strict",action="store_true",help="Подсветить и возможную смену условий или прав")
     args=p.parse_args()
     try:
         blocks=json.loads(sys.stdin.read() if args.file=="-" else Path(args.file).read_text(encoding="utf-8"))
-        issues=list(check(blocks))
+        issues=list(check(blocks,args.strict))
     except (OSError, ValueError) as exc:
         p.error(str(exc))
     print(json.dumps({"blocks":len(blocks),"issues":issues},ensure_ascii=False,indent=2))
