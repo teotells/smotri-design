@@ -469,7 +469,7 @@ def plan(query,kit=None,route=None,topic=None,stack=None,variant=1,exclude=(),re
     guessed=infer(q)
     if view and (paper or critical):
         raise ValueError("Для печати и финансовых операций выбери композицию основного набора.")
-    if scene and pinned and topic and scene["topic"]!=topic:
+    if scene and pinned and topic and not action and scene["topic"]!=topic:
         raise ValueError("Сценарий отличается от сценария выбранной композиции.")
     # A pinned page layout must not replace an explicit operation.
     action=action or (None if view or topic else action_for(q))

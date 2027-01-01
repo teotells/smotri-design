@@ -310,7 +310,7 @@ def proposals(args, q, kit, styles, blocked):
                       + omitted + r"(?: (?:и|или|and|or) " + omitted + r")*", " ", q)
     positive = " ".join(positive.split())
     words = terms(positive)
-    negative = terms(q)-words
+    negative = (terms(q)-words) | terms(getattr(args,"exclusions",""))
     def cues(x):
         phrase = any(" "+p+" " in " "+positive+" " for p in x.get("phrases",()))
         return overlap(words,terms(x["cues"])) + 3*phrase
@@ -324,6 +324,13 @@ def proposals(args, q, kit, styles, blocked):
     authored = director.ideas if director else {}
     routes = []
     for row in kit["routes"]:
+        excluded=getattr(args,"exclusions","")
+        deny={"landing-type":r"тариф|подписк", "commerce-source":r"без (?:фото|макро)|without photos",
+              "landing-cut":r"без макро|without macro"}
+        if row["id"] in deny and re.search(deny[row["id"]],excluded):
+            if row["id"]==args.route:raise ValueError("Выбранная композиция противоречит запрету.")
+            if director:director.excluded.append(dict(route=row["id"],why="Прямое ограничение брифа."))
+            continue
         if row["id"] in blocked:
             continue
         if row["id"]!=args.route and row["id"] not in authored and not cues(row) and (row.get("needsCue") or
@@ -559,7 +566,11 @@ def apply_motion(result, args, motion):
     first = options[0]["route"]
     move = motion.plan(args.query, kit["id"], args.view or first["id"], stack=args.stack,
                        variant=args.variant, reduced=args.reduced, pinned=bool(args.route),
-                       exclude=result["excluded"])
+                       exclude=result["excluded"],action=getattr(args,"action",None))
+    if getattr(args,"action",None) and (not move or args.action!=move.get("action")):
+        raise ValueError("Явное действие несовместимо с носителем или финансовым сценарием.")
+    if move and getattr(args,"intake",{}).get("motion",{}).get("anchor"):
+        move["anchor"]=args.intake["motion"]["anchor"]
     if move and first.get("adapted") and not (move.get("action") or motion.payment(norm(args.query))):
         move.update(title=first["name"],anchor=first["when"],question=first["verify"],test=first["verify"],
                     reduced=first["narrow"])
@@ -572,6 +583,11 @@ def apply_motion(result, args, motion):
         return
     still = move["mode"] == "static"
     focused = kit["id"] == "motion" and not args.route and bool(move.get("layouts"))
+    # A generic feedback topic adds studies to an already matched composition.
+    # Replace that composition only for a specific control or a requested view.
+    if focused and not args.view and not move.get("action") and motion.data()["routes"].get(
+            first["id"],{}).get("topic")==move["topic"]:
+        focused=False
     if focused or (still and kit["id"] == "motion"):
         # The motion section below already includes the question, test and constraint.
         result["kit"] = dict(id=kit["id"], name=move["name"], structure=move["anchor"],
@@ -644,13 +660,16 @@ def main():
         c.add_argument("--json",action="store_true")
         if name in ("kits","styles"): c.add_argument("id",nargs="?")
         if name in ("plan","find","books"):
-            c.add_argument("query",nargs="?" if name!="plan" else None,default="")
+            c.add_argument("query",nargs="?",default="")
             c.add_argument("--kit",choices=[k["id"] for k in kits])
         if name=="books":
             c.add_argument("--group",choices=["studio","books","kovodstvo"])
             c.add_argument("--limit",type=int,default=4)
         if name=="plan":
             c.set_defaults(art=True)
+            c.add_argument("--brief",type=Path,help="Локальный структурированный бриф JSON")
+            c.add_argument("--explain",action="store_true",help="Объяснить выбор и показать ограничения")
+            c.add_argument("--compact",action="store_true",help="Задача, три идеи, опоры и риск")
             c.add_argument("--fact", help="Проверенное свойство материала")
             c.add_argument("--detail", help="Видимая деталь, определяющая композицию")
             c.add_argument("--goal", help="Главное действие или впечатление")
@@ -667,6 +686,7 @@ def main():
             c.add_argument("--route",help="Первой показать конкретную композицию выбранного кита")
             c.add_argument("--variant",type=int,choices=range(1,10),default=1)
         if name=="find":
+            c.add_argument("--evidence",action="store_true",help="Кадры, документация, аналогии и пробелы")
             c.add_argument("--source",default="")
             c.add_argument("--limit",type=int,default=5)
             c.add_argument("--visual",action="store_true")
@@ -700,11 +720,31 @@ def main():
         elif a.cmd=="find":
             if not 1<=a.limit<=100:p.error("Выбери от 1 до 100 работ.")
             if a.detail and a.detail not in db["facets"]:p.error("Допустимые детали — "+", ".join(db["facets"]))
-            hits=rank(db,studies,a.query,a.source,a.kit,a.visual,a.studied,a.detail,
+            by_frame={}
+            if a.evidence:
+                if not a.query.strip():p.error("Для --evidence укажи задачу.")
+                a.frame_type=a.frame_type or "screen"
+            frame_search=a.frame_type and a.query.strip()
+            hits=rank(db,studies,"" if frame_search else a.query,a.source,a.kit,a.visual,a.studied,a.detail,
                       a.extra,a.frame_type,a.pair)
+            if frame_search:
+                import frames
+                items=frames.match(hits,load("screens"),a.query,FRAME_TYPES[a.frame_type],norm,terms)
+                by_frame={w["id"]:f for w,f in items}
+                hits=[w for w,f in items]
             expanded=a.studied or a.extra or a.frame_type or a.pair
             result=[dict(card(x,studies),analysis=studies.get(x["id"]),extra=more(x["id"]))
                     if expanded else card(x,studies) for x in hits[:a.limit]]
+            for x in result:
+                if x["id"] in by_frame:x["match"]=by_frame[x["id"]]
+            if a.evidence:
+                result=frames.evidence(a.query,load("atlas"),[dict(id=x["id"],**x["match"]) for x in result],a.limit,norm)
+                if not a.json:
+                    for k,n in (("visible","Видно в кадре"),("documentation","Документация"),("analogies","Аналогии")):
+                        print(n)
+                        for x in result[k]:print(x["id"],x.get("number",""),x.get("seen") or x["observation"])
+                    print(result["gap"] or result["note"])
+                    return
         else:
             try:
                 a.views=motion.layouts()
@@ -713,11 +753,27 @@ def main():
                 if a.view:
                     if a.kit and a.kit!="motion":p.error("Компоновка взаимодействия относится к набору motion.")
                     a.kit,a.route="motion",None
-                if not a.route and not a.kit:
-                    a.kit=motion.kit_for(a.query,a.stack)
+                import brief
+                if a.compact and a.art_only:p.error("Выбери один формат вывода.")
+                data=brief.prepare(a,kits,motion)
                 result=directions(a,kits,styles,db,studies)
                 apply_motion(result,a,motion)
                 a.director.finish(result)
+                result["brief"]=dict(a.intake,surface=result["kit"]["id"])
+                if a.explain:
+                    result["explain"]=brief.explain(a,result,kits,shortlist(norm(a.query),kits,True))
+                if a.compact:
+                    compact=brief.summary(result)
+                    if a.json:print(json.dumps(compact,ensure_ascii=False,indent=2))
+                    else:
+                        print(compact["kit"],"·",compact["goal"])
+                        print("Проверить —",compact["doubt"])
+                        for row in compact["directions"]:print(row["id"],"·",row["title"])
+                        print("Основание —",compact["why"])
+                        print("Опоры —",*compact["references"])
+                        print("Риск —",compact["risk"])
+                        if a.explain:print(json.dumps(result["explain"],ensure_ascii=False,indent=2))
+                    return
                 if a.art_only:
                     if a.json:
                         print(json.dumps(result["art"],ensure_ascii=False,indent=2))
@@ -743,6 +799,7 @@ def main():
     elif a.cmd=="plan":
         from direction import show
         show(result["art"])
+        if a.explain:print(json.dumps(result["explain"],ensure_ascii=False,indent=2))
         print(result["workflow"],"\n")
         print(result["actions"],"\n")
         describe(result["kit"])
@@ -763,6 +820,7 @@ def main():
         if not result:print("Совпадений нет.")
         for x in result:
             print_card(x)
+            if x.get("match"):print("Кадр",x["match"]["number"],"·",x["match"]["seen"])
             if a.cmd=="show":
                 describe(x)
                 if x["study"]:describe(x["study"])
