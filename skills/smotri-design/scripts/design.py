@@ -686,6 +686,7 @@ def main():
             c.add_argument("--history", type=Path, help="Журнал принятых решений, только чтение")
             c.add_argument("--series", action="store_true", help="Сохранить сходство экранов одной серии")
             c.add_argument("--layouts", type=Path, help="Сравнить геометрию фреймов из layouts.json")
+            c.add_argument("--vision",type=Path,help="Выдача vision.py search для просмотра локальных кадров")
             c.add_argument("--board", type=Path, help="Подборка кадров из gallery.py")
             c.add_argument("--art-only", action="store_true", help="Только арт-дирекция без полных карточек")
             c.add_argument("--stack",choices=motion.STACKS,help="Стек для примеров анимации")
@@ -805,7 +806,8 @@ def main():
                         result["art"]["rationale"]=page["reason"]["phrase"]+" · "+page["reason"]["question"]
                 result["brief"]=dict(a.intake,surface=result["kit"]["id"])
                 import curation
-                curation.assign(result,a,db,studies,load("screens"),card,norm)
+                topic=curation.assign(result,a,db,studies,load("screens"),card,norm)
+                curation.related_material(result,a,topic)
                 if a.explain:
                     result["explain"]=brief.explain(a,result,kits,shortlist(norm(a.query),kits,True))
                 if a.compact:

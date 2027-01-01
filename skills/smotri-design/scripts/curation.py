@@ -92,3 +92,40 @@ def assign(result, args, db, studies, screens, card, norm):
     result["art"]["anchors"] = [dict(id=r["id"], role=r["role"],why=r["why"],
          frame=r.get("evidence",{}).get("number"), boundary=r["boundary"]) for r in result["references"]]
     return topic
+
+
+def related_material(result, args, topic):
+    """These are leads to inspect. A local result is never proof of a website or tap."""
+    import lab
+    import json
+    kit=result["kit"]["id"]
+    need={
+        "landing":"web direction photo", "brand":"brand studio type", "motion":"motion direction",
+        "portfolio":"direction web", "social":"photo brand", "signage":"physical type",
+        "packaging":"physical brand", "object":"physical photo", "print":"type physical",
+        "media":"type local","culture":"local physical","icons":"brand type"
+    }.get(kit,"product local")
+    if topic in TOPICS:need="product web photo" if topic!="map" else "product physical local"
+    directory=lab.rows("sources")
+    selected=[]
+    for group in need.split():
+        opts=[s for s in directory if s["group"]==group]
+        selected.append(opts[(args.variant-1)%len(opts)])
+    lessons=list(lab.studies())
+    current=[r["id"] for r in result["references"]]
+    eligible=[r for r in lessons if (r["id"] in current or r["kit"]==kit) and r["id"] not in result["excluded"]]
+    eligible.sort(key=lambda r:r["id"] not in current)
+    refs=dict(sources=selected,studies=[{k:s[k] for k in ("id","name","proposal","mobile","check","url")} for s in eligible[:2]],
+              status="Открой и проверь источники. Предложения для телефона — гипотезы.")
+    if args.vision:
+        if args.vision.stat().st_size>500000:raise ValueError("Ожидается компактная выдача vision.py search.")
+        data=json.loads(args.vision.read_text(encoding="utf8"))
+        if not isinstance(data,dict) or data.get("schema")!="smotri-neighbors-1" or not isinstance(data.get("results"),list):
+            raise ValueError("Проверь формат локальной выдачи visual search.")
+        from pathlib import Path
+        refs["local"]=[]
+        for row in data["results"][:3]:
+            if not isinstance(row,dict) or not isinstance(row.get("file"),str) or Path(row["file"]).name!=row["file"] or row.get("region") not in ("full","left","right","top","bottom"):
+                raise ValueError("Укажи локальное имя и область снимка.")
+            refs["local"].append(dict(file=row["file"],region=row["region"],state="проверить глазами"))
+    result["art"]["research"]=refs
