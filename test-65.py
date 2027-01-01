@@ -61,7 +61,7 @@ class Release(unittest.TestCase):
     def test_directing(self):
         q="Лендинг. Сравнить две виртуальные карты для подписок и поездок. Снятие наличных в банкомате."
         d=self.cli("plan",q,"--art-only")
-        self.assertEqual(d["version"],"6.5")
+        self.assertEqual(d["version"],"7.0")
         self.assertEqual([a["role"] for a in d["anchors"]],["задача","приём","граница"])
         self.assertEqual(len(d["reviewSheet"]),7)
         self.assertEqual(len({i["direction"]["geometry"] for i in d["ideas"]}),3)

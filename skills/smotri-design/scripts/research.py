@@ -66,7 +66,12 @@ def passages(path):
     return result
 
 
-def scan(path,query="",limit=12):
+def scan(path,query="",limit=12,checked=None,region=None):
+    if checked:
+        from datetime import date
+        date.fromisoformat(checked)
+    if region is not None and not 0<len(region.strip())<=160:raise ValueError("Проверь область.")
+
     words=set(re.findall(r"\w{3,}",query.casefold()))
     pool={}
     for i,(section,text) in enumerate(passages(path),1):
@@ -80,7 +85,7 @@ def scan(path,query="",limit=12):
     limits=sorted((r for r in rows if r["condition"]),
                   key=lambda r:not re.search(r"отключ|недоступ|закрыт|запрещ|unavailable|disabled",r["quote"],re.I))[:min(3,limit//2)]
     selected=limits+[r for r in rows if r not in limits][:limit-len(limits)]
-    return dict(file=path.name,passages=sorted(selected,key=lambda v:v["paragraph"]),total=len(rows),
+    return dict(file=path.name,checked=checked,region=region,passages=sorted(selected,key=lambda v:v["paragraph"]),total=len(rows),
                 omitted=len(rows)-len(selected),note="Фрагменты для чтения. Сверь актуальность, видимость, контекст и право на публикацию.")
 
 
@@ -89,9 +94,11 @@ def main():
     p.add_argument("file",type=Path,nargs="+")
     p.add_argument("--query",default="")
     p.add_argument("--limit",type=int,default=12)
+    p.add_argument("--checked",help="Дата сверки YYYY-MM-DD")
+    p.add_argument("--region",help="Название экрана и области")
     a=p.parse_args()
     if not 1<=a.limit<=500:p.error("От 1 до 500 фрагментов на файл.")
-    try:print(json.dumps([scan(f,a.query,a.limit) for f in a.file],ensure_ascii=False,indent=2))
+    try:print(json.dumps([scan(f,a.query,a.limit,a.checked,a.region) for f in a.file],ensure_ascii=False,indent=2))
     except (ValueError,OSError) as e:p.error(str(e))
 
 

@@ -1,0 +1,113 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Смотри дизайн · Тренажёр 07</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1430px;padding:0 4vw 70px;background:#efeee9;color:#212720;font:16px/1.45 system-ui}header,nav,.end,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid;padding:20px 0}header b{letter-spacing:-.04em;font-size:21px}.num,small,.id,label{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}h1{font:normal clamp(32px,4.7vw,72px)/1.04 Georgia;letter-spacing:-.04em;margin:32px 0 14px;max-width:24ch}p{max-width:70ch}button,select,textarea{background:transparent;border:1px solid #888e83;border-radius:5px;color:inherit;padding:11px 16px;font:inherit;cursor:pointer;max-width:100%}button:hover,button[aria-pressed=true],#next{background:#1c352b;color:white}button:disabled{opacity:.45;cursor:default}button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #d84b19;outline-offset:3px}progress{height:4px;width:100%;accent-color:#c64719;display:block}.compare,.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}.panel{container-type:inline-size;min-width:0}.id{margin-bottom:6px}
+.card{position:relative;min-height:330px;padding:6cqw;background:var(--bg);color:var(--fg);min-width:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:22px;font-family:Arial,sans-serif}.card b,.card i{font-style:normal;font-weight:normal}.card .line{border-bottom:1px solid;padding-bottom:3cqw;font:600 max(12px,2.2cqw) monospace}.card strong{display:block;font:500 8.3cqw/1.04 Georgia;letter-spacing:-.04em}.card .value{font:500 7.4cqw/1.05 Arial;letter-spacing:-.05em}.card .cond{font-size:max(14px,3cqw);max-width:28ch}.card .cta{background:var(--fg);color:var(--bg);padding:3cqw 4cqw;display:inline-block;border-radius:99px;font-size:max(14px,3cqw)}.card .part{display:grid;gap:3cqw}.card .rule{height:1px;background:currentColor}.card .tile{background:var(--fg);color:var(--bg);width:35cqw;height:17cqw;display:grid;place-content:center;font:normal 8cqw Georgia}.card .fit{display:flex;gap:4cqw;align-items:end}.card .list{display:grid;gap:3cqw}.card .list div{border-top:1px solid;padding-top:2cqw;font-size:max(14px,3cqw)}.card .poster{display:flex;white-space:nowrap;gap:10cqw;background:var(--fg);color:var(--bg);font-size:6cqw;padding:4cqw;max-width:100%;overflow:hidden}.card .poster b{font-weight:bold}.card .value,.nowrap{white-space:nowrap}
+.f0.bad .value span{display:block}.f1.bad .cond{color:var(--bg)}.f2.bad .list{gap:0;line-height:.32}.f2.bad .list div{padding-top:0}.f3.bad .value{position:relative;left:82cqw}.f4.bad .tile:last-child{width:12cqw;height:9cqw}.f5.bad .cond{position:absolute;top:101%}.f6.bad .list div:nth-child(2){position:absolute;top:106%}.f7.bad .status{visibility:hidden}.f8.bad .poster b{margin-left:72cqw}.f9.bad .mark{visibility:hidden}
+.f0.open.alt strong{max-width:8ch;overflow-wrap:break-word;font-size:7cqw}.f1.open.alt strong{font:500 5cqw Arial}.f1.open.alt .value{font-size:10cqw}.f2.open.alt .list{gap:0}.f3.open.alt .part{text-align:right}.f4.open.alt .tile{width:25cqw;height:13cqw}.f5.open.alt .cond{order:3}.f6.open.alt .list div:nth-child(2){padding:5cqw 0;font:5cqw Georgia}.f7.open.alt .status{background:var(--fg);color:var(--bg);padding:2cqw}.f8.open.alt .poster{flex-direction:column;gap:1cqw}.f9.open.alt .mark{font:italic 8cqw Georgia;letter-spacing:-.06em}
+nav{justify-content:flex-start}textarea{display:block;min-height:74px;width:100%;background:#fbfaf6;cursor:text}label{display:block;margin:12px 0 5px}#answer{padding:18px 20px;background:#dce6d7;margin:18px 0}#answer:empty{display:none}.end{margin:18px 0}#save{font-size:14px}.weak{color:#515a50;font-size:14px}.num{color:#b13b13}details{padding-top:20px;border-top:1px solid #aaa;margin-top:30px}summary{cursor:pointer}
+@media(max-width:720px){.compare,.form{grid-template-columns:1fr}.card{min-height:264px}nav button{flex:auto}.compare{gap:12px}body{padding-left:5vw;padding-right:5vw}.form{gap:0}header{padding:12px 0}header b{font-size:17px}}
+</style>
+<header><b>смотри дизайн <sup>07</sup></b><div class=num id=counter></div><button id=save>Скачать ответы ↓</button></header>
+<progress id=progress max=144 value=0></progress>
+<main>
+<h1 id=task></h1><p id=hint></p>
+<div class=compare id=compare></div>
+<nav id=choices aria-label="Выбор варианта"></nav>
+<div class=form><div><label for=where>Где видна разница</label><textarea id=where placeholder="Место в кадре или «разницы нет»"></textarea></div><div><label for=why>Что изменится для человека</label><textarea id=why placeholder="Последствие и способ проверки"></textarea></div></div>
+<div class=end><select aria-label="Уверенность" id=certainty><option value="1">Есть сомнения</option><option value="2">Скорее уверен</option><option value="3">Уверен</option></select>
+<button id=next disabled>Зафиксировать выбор</button></div>
+<div id=answer role=status></div>
+<details><summary>Как заниматься</summary><p>Внутри 120 пар и 24 контрольных показа. Сравнивайте версии в одинаковом масштабе. Есть пары без единственно верного ответа. Все данные учебные. Страница работает локально, без отправки данных. Сохраните ответы до закрытия. Повторный запуск с тем же кодом воспроизводит порядок.</p><small id=seed></small></details>
+</main>
+<script>
+const $=s=>document.getElementById(s)
+const cases=[
+ ['Линия','Вечерний сеанс','19:30','мск','Приходите за 15 минут','Выбрать сеанс','Сеанс выбран','название фильма','время начала'],
+ ['Берег','Каяк на двоих','2 400','₽','Сумма за двоих','Выбрать дату','Дата отмечена','вид прогулки','цену за двоих'],
+ ['Точка','Практика рисунка','12','занятий','По субботам','Выбрать группу','Группа выбрана','название курса','число занятий'],
+ ['Полюс','Ночной поезд','22:10','мск','Местное время отличается','Выбрать рейс','Рейс выбран','вид транспорта','время выезда'],
+ ['Лист','Фотокнига года','3 100','₽','Доставка отдельно','В корзину','В корзине','название издания','стоимость издания'],
+ ['Шаг','Маршрут по воде','8','км','Старт у моста','Выбрать маршрут','Маршрут выбран','вид маршрута','длину пути'],
+ ['Штрих','Печатный двор','90','мин','Вход со двора','Выбрать визит','Визит выбран','название места','длительность визита'],
+ ['Рондо','Концерт в саду','17:00','мск','В дождь играем в зале','Выбрать место','Место выбрано','место концерта','время концерта'],
+ ['Окно','Ночь у моря','6 800','₽','Цена за ночь','Выбрать номер','Номер выбран','идею поездки','цену за ночь'],
+ ['Состав','Школа керамики','4','недели','Глина входит в цену','Выбрать курс','Курс выбран','тему курса','срок обучения'],
+ ['Двор','Книжный обмен','11:00','мск','Принесите одну книгу','В календарь','В календаре','название встречи','время встречи'],
+ ['Мера','Забег у реки','5','км','Старт у причала','Выбрать забег','Забег выбран','место забега','дистанцию']
+]
+const rules=[
+ ['Перенос','прочитать значение целиком','.value span','Единица уехала на следующую строку. Свяжите её с числом и проверьте 320 px.'],
+ ['Акцент','заметить условие','.cond','Условие слилось с фоном. Проверьте контраст на реальных цветах.'],
+ ['Плотность','прочитать каждый пункт','.list','Строки перечня накладываются. Верните достаточный интерлиньяж.'],
+ ['Ось','прочитать значение в одной колонке','.value','Правая часть значения вышла из колонки. Верните опорную линию.'],
+ ['Масштаб','сравнить две метки равного размера','.tile:last-child','Разные размеры ложно показывают приоритет. Сравните метки в едином масштабе.'],
+ ['Порядок','увидеть ограничение до выбора','.cond','Условие оказалось за пределами блока. Верните его к действию.'],
+ ['Ритм','найти второй шаг между первым и третьим','.list div:nth-child(2)','Пропущен средний шаг. Восстановите последовательность.'],
+ ['Отклик','увидеть, принят ли выбор','.status','Результат нажатия исчез. Верните видимый и доступный статус.'],
+ ['Кадрирование','увидеть номер события на узком экране','.poster b','Код вышел из обрезки. Смените якорь и повторите на телефоне.'],
+ ['Узнаваемость','вспомнить организатора без логотипа','.mark','Единственное имя организатора исчезло. Верните авторскую подпись.']
+]
+const palettes=[['#f6d5bc','#55270e'],['#1b3d37','#d5f3cf'],['#26253c','#e6dcff'],['#fdfaf2','#27251f'],['#233971','#f0f5fc'],['#f1eab5','#373613']]
+let state=(Number(new URLSearchParams(location.search).get('seed'))>>>0)||Math.floor(Math.random()*2147483646)+1
+const seed=state; $('seed').textContent='Код серии '+seed+' · ?seed='+seed
+function random(){state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const base=Array.from({length:120},(_,i)=>({i,f:Math.floor(i/12),c:(i+Math.floor(i/12)*5)%12,open:i%12>=6,flip:random()<.5}))
+const deck=shuffle(base.concat(shuffle([...base]).slice(0,12).map(o=>({...o,same:true})),shuffle([...base]).slice(0,12).map(o=>({...o,flip:!o.flip,repeated:true}))))
+const options={A:'А',B:'Б',tie:'Равноценны',neither:'Оба слабы',skip:'Пропустить'}
+let pos=0,choice,answered=false,records=[]
+function card(o,side){
+ const [mark,name,value,unit,condition,cta,status]=cases[o.c], f=o.f
+ const [bg,fg]=palettes[o.c%6]
+ const alt=!o.same&&(o.flip?side===0:side===1)
+ const list=f===2||f===6?'<div class=list><div>01 · Предложение</div><div>02 · Условия</div><div>03 · Подтверждение</div></div>':''
+ const extra=f===4?'<div class=fit><div class=tile>01</div><div class=tile>02</div></div>':f===8?'<div class=poster>Событие <b>№ 10'+o.c+'</b></div>':''
+ return '<div class=panel><div class=id>'+(side?'Б':'А')+'</div><div style="--bg:'+bg+';--fg:'+fg+'" class="card f'+f+(o.open?' open':'')+(alt?(o.open?' alt':' bad'):'')+'"><div class=line><span class=mark>'+mark+'</span><i>Апрель / 07</i></div><div class=part><strong>'+name+'</strong>'+extra+'<div class=value>'+value+' <span>'+unit+'</span></div>'+list+'<div class=cond>'+condition+'</div></div><div class=line><span class=cta>'+cta+'</span>'+(f===7?'<b class=status>✓ '+status+'</b>':'')+'</div></div></div>'
+}
+function enable(){$('next').disabled=!choice||choice!=='skip'&&(!$('where').value.trim()||!$('why').value.trim())}
+function show(){
+ const o=deck[pos]
+ $('counter').textContent=String(pos+1).padStart(3,'0')+' / '+deck.length
+ $('task').textContent=o.open?'Где легче запомнить '+cases[o.c][7+o.c%2]+'?':'Где легче '+rules[o.f][1]+'?'
+ $('hint').textContent=o.open?'Представьте, что через пять секунд экран закроется.':'Рассмотрите один и тот же материал. Что поможет человеку справиться?'
+ $('compare').innerHTML=card(o,0)+card(o,1)
+ $('choices').innerHTML=''
+ for(const [id,title] of Object.entries(options)){
+  const b=document.createElement('button');b.textContent=title;b.type='button';b.dataset.choice=id
+  b.onclick=()=>{choice=id;for(const btn of $('choices').children)btn.setAttribute('aria-pressed',String(btn===b));enable()};$('choices').append(b)
+ }
+ $('answer').textContent='';$('where').value=$('why').value='';$('certainty').value='1'
+ for(const id of ['where','why','certainty'])$(id).disabled=false
+ $('next').textContent='Зафиксировать выбор';choice=null;answered=false;enable()
+}
+function summary(){
+ const main=records.filter(r=>!r.same&&!r.repeated)
+ const detected=main.filter(r=>r.correct===true).length
+ const alarms=records.filter(r=>r.same&&r.certainty===3&&['A','B'].includes(r.choice)).length
+ const reversed=records.filter(r=>r.repeated&&r.choice!=='skip'&&main.some(a=>a.i===r.i&&a.choice!=='skip'&&a.variant!==r.variant)).length
+ return {answered:records.length,skipped:records.filter(r=>r.choice==='skip').length,detected,alarms,reversed,
+  missed:main.filter(r=>r.correct===false).map(r=>r.i),tradeoffs:main.filter(r=>r.open&&!r.same).length}
+}
+$('where').oninput=$('why').oninput=enable
+$('next').onclick=()=>{
+ if(answered){
+  if(++pos<deck.length){show();window.scrollTo(0,0);return}
+  const s=summary();document.querySelector('main').innerHTML='<h1>Разбор закончен</h1><p>Выбран вариант без заданного сбоя в '+s.detected+' из 60 пар. Уверенных расхождений на одинаковых экранах — '+s.alarms+'. Смен выбора при перестановке — '+s.reversed+'. Пропусков — '+s.skipped+'.</p><p>Скачайте ответы и проверьте места и последствия вручную. Выбор стороны сам по себе ещё не подтверждает диагноз.</p>';return
+ }
+ const o=deck[pos],r=rules[o.f],key=o.same?'tie':o.open?null:o.flip?'B':'A'
+ const variant=['A','B'].includes(choice)?(choice==='A')!==o.flip?'base':'alternate':choice
+ records.push({...o,choice,variant,certainty:+$('certainty').value,where:$('where').value,why:$('why').value,
+   key,correct:key===null?null:choice===key,topic:r[0],target:o.same||o.open?null:r[2],effect:o.same||o.open?null:r[3]})
+ $('progress').value=records.length
+ for(const b of $('choices').children)b.disabled=true
+ for(const id of ['where','why','certainty'])$(id).disabled=true
+ $('answer').textContent='Ответ сохранён в этой вкладке. Ключ будет в выгрузке.'
+ $('next').textContent=pos===143?'Результаты':'Следующая пара →';answered=true
+}
+$('save').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify({schema:'smotri-practice-7',seed,summary:summary(),records},null,2)],{type:'application/json'}))
+ const a=document.createElement('a');a.href=url;a.download='smotri-practice-'+seed+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+show()
+</script></html>

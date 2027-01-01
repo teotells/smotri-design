@@ -192,6 +192,11 @@ def show(art):
 
 
 def extras(art):
+    if art.get("decision"):
+        d=art["decision"]
+        print("Основание",d["trace"]["phrase"],"·",d["choice"])
+        if art.get("retrieval"):print("Кадры",art["retrieval"]["reason"])
+        if art.get("taste"):print("Из сравнений",art["taste"]["consider"])
     if art["fit"]["inspect"]!=art["fit"]["first"]:print("Сначала проверь",art["fit"]["inspect"],"·",art["fit"]["why"])
     for shot in art["research"].get("local",[]):print("Сверить локально",shot["file"],shot["region"])
     for r in art.get("memory",{}).get("use",[]):print("Выбор",r["after"],"·",r["reason"])

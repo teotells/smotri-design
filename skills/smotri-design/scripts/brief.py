@@ -161,7 +161,9 @@ def prepare(a,kits,motion):
         if mode=="auto":mode="both"
     if a.reduced or mode=="static":a.reduced=True;mode="static"
     clean=clean.strip(" ,.-") or data.get("surface") or ""
-    q=motion.norm(clean)
+    # Preserve the exact phrase in the trace. Schedule phrases should not trigger chart motion.
+    routed=re.sub(r"\bграфик(?:а|ом)?\s+(?:работы|при[её]ма|посещений)\b","часы работы",clean,flags=re.I) if getattr(a,"engine",None)=="7.0" else clean
+    q=motion.norm(routed)
     surface=data.get("surface")
     if surface:
         surface=SURFACES.get(surface,surface)
@@ -174,14 +176,14 @@ def prepare(a,kits,motion):
     reason="явный выбор" if a.kit or a.route or surface else ""
     a.kit=a.kit or surface
     if not a.kit and not a.route:
-        oper=motion.kit_for(clean,a.stack)
+        oper=motion.kit_for(routed,a.stack)
         context=infer_surface(q)
         if oper in ("checkout","finance") and motion.payment(q) and motion.OUTCOME.search(q):
             a.kit=oper
         else:a.kit=context or oper
         reason="носитель или операция" if a.kit else "совпадения с описаниями наборов"
     a.action=action
-    a.query=clean
+    a.query=routed
     a.goal=goal
     a.exclusions=" ".join(limits).casefold()
     if any(re.fullmatch(r"(?:фото|макро|photos|images)",v,re.I) for v in avoid):

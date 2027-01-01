@@ -170,10 +170,15 @@ def search(db, query=None, text=None, model=None, mode="layout", limit=5, box=WH
         geom=score(feat,row["features"],mode) if feat else None
         cos=sum(a*b for a,b in zip(target,vector(row["vector"],512))) if model else None
         val=cos if text else geom if cos is None else .6*cos+.4*geom
-        hits.append(dict(file=Path(row["file"]).name,region=row["region"],box=row["box"],
+        hits.append(dict(checked=row.get("checked"),file=Path(row["file"]).name,region=row["region"],box=row["box"],
             similarity=round(val,5),clip=round(cos,5) if model else None,appearance=round(geom,5) if feat else None))
     hits.sort(key=lambda v:-v["similarity"])
-    return dict(schema="smotri-neighbors-1",mode="text-image" if text else mode,
+    tonal=None
+    if im:
+        from PIL import ImageStat
+        grid=im.convert("L").resize((90,90))
+        tonal=[round(ImageStat.Stat(grid.crop((x,y,x+30,y+30))).mean[0]) for y in (0,30,60) for x in (0,30,60)]
+    return dict(schema="smotri-neighbors-1",tonalGrid=tonal,mode="text-image" if text else mode,
                 results=hits[:limit],note="Открой файл в разрешённой папке и сравни действие и соседство. Сходство не измеряет качество.")
 
 
@@ -184,7 +189,9 @@ def main():
         p=sub.add_parser(name)
         p.add_argument("path",type=Path)
         if name!="inspect":p.add_argument("--clip",type=Path)
-        if name=="index":p.add_argument("--tiles",action="store_true")
+        if name=="index":
+            p.add_argument("--tiles",action="store_true")
+            p.add_argument("--checked",help="Дата сверки YYYY-MM-DD")
         if name!="index":p.add_argument("--box",type=float,nargs=4,default=WHOLE)
         if name=="search":
             who=p.add_mutually_exclusive_group(required=True)
@@ -197,7 +204,12 @@ def main():
     try:
         model=Clip(a.clip) if getattr(a,"clip",None) else None
         if a.op=="inspect":out=describe(region(open_picture(a.path),a.box))
-        elif a.op=="index":out=build(a.path,a.tiles,model)
+        elif a.op=="index":
+            out=build(a.path,a.tiles,model)
+            if a.checked:
+                from datetime import date
+                date.fromisoformat(a.checked)
+                for row in out["items"]:row["checked"]=a.checked
         else:
             if a.path.stat().st_size>64000000:raise ValueError("Слишком большой индекс.")
             out=search(json.loads(a.path.read_text(encoding="utf8")),a.image,a.text,model,a.mode,a.limit,a.box,a.areas)

@@ -1,0 +1,9655 @@
+[
+ {
+  "id": "01.09",
+  "section": "Деньги и платежи",
+  "module": "Карты и повседневные деньги",
+  "cohort": "Контроль",
+  "name": "Chime",
+  "domain": "chime.com",
+  "url": "https://www.chime.com/",
+  "source": "Официальный сайт",
+  "sourceUrl": "",
+  "listing": "",
+  "basis": "Продукт",
+  "label": "Прямой выбор для практики",
+  "date": "",
+  "dateYear": "",
+  "question": "Где условия ограничивают самую заметную выгоду и легко ли это заметить?",
+  "compare": "01.10",
+  "variable": "расстояние от выгоды до оговорки",
+  "task": "Выбрать предложение и найти условие, которое может изменить выбор.",
+  "experiment": "Спрятать цвет. Оставить сумму, единицу расчёта и ограничение. Сравнить точность ответа.",
+  "hypothesis": "Оставь условие рядом с выгодой. Сопоставь с парой 01.10.",
+  "observation": "На зелёном градиенте текст и форма слева, наклонённый телефон справа. В узкой версии действие опускается вниз, в центре свободное поле.",
+  "entry": {
+   "type": "H1",
+   "text": "America’s #1 Choice for Banking ®"
+  },
+  "capture": {},
+  "filmstripDelta": {
+   "normal": [
+    1.21,
+    1.5,
+    1.66
+   ],
+   "reduced": [
+    0.34,
+    0.44,
+    0.52
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    10,
+    11
+   ],
+   "images": 148,
+   "alt": 148,
+   "forms": 1,
+   "links": 77,
+   "buttons": 16
+  },
+  "region": {
+   "kind": "снимок страницы",
+   "url": "https://www.chime.com/",
+   "dimensions": [
+    1440,
+    900
+   ],
+   "widths": [
+    1440,
+    390
+   ],
+   "notice": "Есть снимок предыдущего открытия. При повторной загрузке нет данных."
+  },
+  "tonalGrid": [
+   61,
+   45,
+   69,
+   71,
+   77,
+   145,
+   54,
+   73,
+   85
+  ],
+  "transfer": "Оставь условие рядом с выгодой",
+  "limit": "Интонация обесценивает серьёзность договора",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "01.10",
+  "section": "Деньги и платежи",
+  "module": "Карты и повседневные деньги",
+  "cohort": "Контроль",
+  "name": "Up",
+  "domain": "up.com.au",
+  "url": "https://up.com.au/",
+  "source": "Lapa Ninja",
+  "sourceUrl": "https://www.lapa.ninja/post/up-com-au/",
+  "listing": "https://www.lapa.ninja/category/finance/page/5/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "",
+  "dateYear": "",
+  "question": "Как разговорная интонация выдерживает переход от описания к условиям счёта?",
+  "compare": "01.09",
+  "variable": "расстояние от выгоды до оговорки",
+  "task": "Выбрать предложение и найти условие, которое может изменить выбор.",
+  "experiment": "Спрятать цвет. Оставить сумму, единицу расчёта и ограничение. Сравнить точность ответа.",
+  "observation": "На коралловом поле рука с телефоном находится ниже кнопок. К платформе над ней ведёт диагональная лестница.",
+  "hypothesis": "Оставь условие рядом с выгодой. Сопоставь с парой 01.09.",
+  "entry": {
+   "type": "title",
+   "text": "Up - Upgrade Your Banking"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    0,
+    5,
+    0
+   ],
+   "images": 2,
+   "alt": 1,
+   "forms": 0,
+   "links": 50,
+   "buttons": 1
+  },
+  "tonalGrid": [
+   157,
+   153,
+   159,
+   189,
+   189,
+   191,
+   192,
+   191,
+   207
+  ],
+  "transfer": "Оставь условие рядом с выгодой",
+  "limit": "Интонация обесценивает серьёзность договора",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.lapa.ninja/post/up-com-au/",
+   "dimensions": [
+    756,
+    1000
+   ]
+  }
+ },
+ {
+  "id": "01.19",
+  "section": "Деньги и платежи",
+  "module": "Платёжная инфраструктура",
+  "cohort": "Контроль",
+  "name": "Airwallex",
+  "domain": "airwallex.com",
+  "url": "https://www.airwallex.com/global",
+  "source": "Официальный сайт",
+  "sourceUrl": "",
+  "listing": "",
+  "basis": "Продукт",
+  "label": "Прямой выбор для практики",
+  "date": "",
+  "dateYear": "",
+  "question": "Сколько переходов отделяют международное обещание от списка доступных стран?",
+  "compare": "01.20",
+  "variable": "положение географического ограничения",
+  "task": "Выбрать предложение и найти условие, которое может изменить выбор.",
+  "experiment": "Спрятать цвет. Оставить сумму, единицу расчёта и ограничение. Сравнить точность ответа.",
+  "hypothesis": "Назови регион до начала подключения. Сопоставь с парой 01.20.",
+  "observation": "",
+  "entry": {
+   "type": "H1",
+   "text": "The intelligent financial platform for global businesses"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    12,
+    10
+   ],
+   "images": 126,
+   "alt": 24,
+   "forms": 0,
+   "links": 314,
+   "buttons": 18
+  },
+  "transfer": "Назови регион до начала подключения",
+  "limit": "Язык сайта принимают за страну доступности",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "текст страницы",
+   "url": "https://www.airwallex.com/global"
+  }
+ },
+ {
+  "id": "01.20",
+  "section": "Деньги и платежи",
+  "module": "Платёжная инфраструктура",
+  "cohort": "Контроль",
+  "name": "Trustly",
+  "domain": "trustly.com",
+  "url": "https://www.trustly.com/",
+  "source": "SaaS Landing Page",
+  "sourceUrl": "https://saaslandingpage.com/trustly/",
+  "listing": "https://saaslandingpage.com/page/2/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "",
+  "dateYear": "",
+  "question": "Как отличить опыт плательщика от условий для продавца?",
+  "compare": "01.19",
+  "variable": "положение географического ограничения",
+  "task": "Выбрать предложение и найти условие, которое может изменить выбор.",
+  "experiment": "Спрятать цвет. Оставить сумму, единицу расчёта и ограничение. Сравнить точность ответа.",
+  "observation": "Между чёрной кнопкой и человеком в полосатой рубашке много белого поля. Следующий тезис перенесён на сам снимок.",
+  "hypothesis": "Назови регион до начала подключения. Сопоставь с парой 01.19.",
+  "entry": {
+   "type": "H1",
+   "text": "The Pay by Bank pioneer, built to convert"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    9,
+    8
+   ],
+   "images": 80,
+   "alt": 33,
+   "forms": 0,
+   "links": 103,
+   "buttons": 7
+  },
+  "tonalGrid": [
+   247,
+   219,
+   242,
+   185,
+   94,
+   135,
+   232,
+   216,
+   230
+  ],
+  "transfer": "Назови регион до начала подключения",
+  "limit": "Язык сайта принимают за страну доступности",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://saaslandingpage.com/trustly/",
+   "dimensions": [
+    380,
+    475
+   ]
+  }
+ },
+ {
+  "id": "01.29",
+  "section": "Деньги и платежи",
+  "module": "Доверие и решение о деньгах",
+  "cohort": "Контроль",
+  "name": "Checkmyfile",
+  "domain": "checkmyfile.com",
+  "url": "https://www.checkmyfile.com/",
+  "source": "Lapa Ninja",
+  "sourceUrl": "https://www.lapa.ninja/post/checkmyfile/",
+  "listing": "https://www.lapa.ninja/category/finance/page/3/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "",
+  "dateYear": "",
+  "question": "Как объясняется разница между отчётом и кредитным рейтингом?",
+  "compare": "01.30",
+  "variable": "наглядность результата проверки",
+  "task": "Выбрать предложение и найти условие, которое может изменить выбор.",
+  "experiment": "Спрятать цвет. Оставить сумму, единицу расчёта и ограничение. Сравнить точность ответа.",
+  "observation": "Чёрный заголовок про кредитный рейтинг с одной кнопкой занимает белую часть. Ниже яркий пейзаж с солнцем и чёрным контуром.",
+  "hypothesis": "Покажи результат со стороны адресата. Сопоставь с парой 01.30.",
+  "entry": {
+   "type": "H1",
+   "text": "The UK's most detailed report and credit score"
+  },
+  "capture": {
+   "d0": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 9,
+    "headers": [
+     {
+      "box": [
+       216,
+       253,
+       712,
+       349
+      ],
+      "px": 48
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       863,
+       160,
+       1185,
+       807
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       152,
+       24,
+       358,
+       56
+      ],
+      "kind": "svg"
+     }
+    ],
+    "focus": "INPUT"
+   },
+   "d1": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": 0,
+    "controls": 10,
+    "headers": [
+     {
+      "box": [
+       192,
+       89,
+       1248,
+       153
+      ],
+      "px": 64
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       720,
+       287,
+       1216,
+       767
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       152,
+       24,
+       358,
+       56
+      ],
+      "kind": "svg"
+     }
+    ],
+    "focus": "INPUT"
+   },
+   "d2": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 363,
+    "overflow": 0,
+    "controls": 9,
+    "headers": [
+     {
+      "box": [
+       192,
+       572,
+       1248,
+       636
+      ],
+      "px": 64
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       863,
+       0,
+       1185,
+       444
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       720,
+       770,
+       1216,
+       900
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "BUTTON"
+   },
+   "m0": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 9,
+    "headers": [
+     {
+      "box": [
+       16,
+       732,
+       374,
+       768
+      ],
+      "px": 36
+     },
+     {
+      "box": [
+       16,
+       112,
+       374,
+       176
+      ],
+      "px": 32
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       16,
+       28,
+       170,
+       52
+      ],
+      "kind": "svg"
+     }
+    ],
+    "focus": "BUTTON"
+   },
+   "m1": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 793,
+    "overflow": 0,
+    "controls": 10,
+    "headers": [
+     {
+      "box": [
+       16,
+       591,
+       374,
+       663
+      ],
+      "px": 36
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       16,
+       28,
+       170,
+       52
+      ],
+      "kind": "svg"
+     }
+    ],
+    "focus": "BUTTON"
+   },
+   "m2": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 793,
+    "overflow": 0,
+    "controls": 10,
+    "headers": [
+     {
+      "box": [
+       16,
+       591,
+       374,
+       663
+      ],
+      "px": 36
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       16,
+       28,
+       170,
+       52
+      ],
+      "kind": "svg"
+     }
+    ],
+    "focus": "BUTTON"
+   },
+   "motion": {
+    "normal": [
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ]
+    ],
+    "reduced": [
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ]
+    ]
+   }
+  },
+  "filmstripDelta": {
+   "normal": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduced": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    7,
+    6
+   ],
+   "images": 14,
+   "alt": 10,
+   "forms": 1,
+   "links": 68,
+   "buttons": 23
+  },
+  "tonalGrid": [
+   249,
+   212,
+   246,
+   230,
+   178,
+   225,
+   242,
+   219,
+   242
+  ],
+  "transfer": "Покажи результат со стороны адресата",
+  "limit": "Предпросмотр выдают за выполненную операцию",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.lapa.ninja/post/checkmyfile/",
+   "dimensions": [
+    756,
+    1000
+   ]
+  }
+ },
+ {
+  "id": "01.30",
+  "section": "Деньги и платежи",
+  "module": "Доверие и решение о деньгах",
+  "cohort": "Контроль",
+  "name": "Buy Me a Coffee",
+  "domain": "buymeacoffee.com",
+  "url": "https://buymeacoffee.com/",
+  "source": "Lapa Ninja",
+  "sourceUrl": "https://www.lapa.ninja/post/buymeacoffee/",
+  "listing": "https://www.lapa.ninja/category/finance/page/4/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "",
+  "dateYear": "",
+  "question": "За сколько действий автор сможет понять, что увидит его спонсор?",
+  "compare": "01.29",
+  "variable": "наглядность результата проверки",
+  "task": "Выбрать предложение и найти условие, которое может изменить выбор.",
+  "experiment": "Спрятать цвет. Оставить сумму, единицу расчёта и ограничение. Сравнить точность ответа.",
+  "observation": "Жёлтая кнопка выделена посередине белой страницы. По краям мелкие рукописные знаки с подписями, следующий заголовок по оси первого.",
+  "hypothesis": "Покажи результат со стороны адресата. Сопоставь с парой 01.29.",
+  "entry": {
+   "type": "H1",
+   "text": "Fund your creative work"
+  },
+  "capture": {
+   "d0": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 5,
+    "headers": [
+     {
+      "box": [
+       355,
+       247,
+       1085,
+       437
+      ],
+      "px": 96
+     },
+     {
+      "box": [
+       642,
+       578,
+       798,
+       614
+      ],
+      "px": 24
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       620,
+       6,
+       820,
+       64
+      ],
+      "kind": "svg"
+     }
+    ]
+   },
+   "d1": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": 0,
+    "controls": 0,
+    "headers": [
+     {
+      "box": [
+       291,
+       34,
+       1149,
+       194
+      ],
+      "px": 64
+     },
+     {
+      "box": [
+       291,
+       888,
+       1149,
+       900
+      ],
+      "px": 64
+     },
+     {
+      "box": [
+       252,
+       216,
+       1188,
+       280
+      ],
+      "px": 24
+     }
+    ],
+    "media": []
+   },
+   "d2": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 8,
+    "headers": [
+     {
+      "box": [
+       355,
+       247,
+       1085,
+       437
+      ],
+      "px": 96
+     },
+     {
+      "box": [
+       291,
+       871,
+       1149,
+       900
+      ],
+      "px": 64
+     },
+     {
+      "box": [
+       642,
+       578,
+       798,
+       614
+      ],
+      "px": 24
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       620,
+       6,
+       820,
+       64
+      ],
+      "kind": "svg"
+     },
+     {
+      "box": [
+       69,
+       498,
+       123,
+       553
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "A"
+   },
+   "m0": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 3,
+    "headers": [
+     {
+      "box": [
+       32,
+       142,
+       358,
+       252
+      ],
+      "px": 48
+     },
+     {
+      "box": [
+       41,
+       508,
+       360,
+       613
+      ],
+      "px": 30
+     },
+     {
+      "box": [
+       41,
+       625,
+       360,
+       721
+      ],
+      "px": 18
+     }
+    ],
+    "media": []
+   },
+   "m1": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 793,
+    "overflow": 0,
+    "controls": 0,
+    "headers": [
+     {
+      "box": [
+       40,
+       504,
+       350,
+       574
+      ],
+      "px": 30
+     },
+     {
+      "box": [
+       40,
+       586,
+       350,
+       706
+      ],
+      "px": 18
+     },
+     {
+      "box": [
+       40,
+       476,
+       350,
+       496
+      ],
+      "px": 12
+     }
+    ],
+    "media": []
+   },
+   "m2": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 3,
+    "headers": [
+     {
+      "box": [
+       32,
+       142,
+       358,
+       252
+      ],
+      "px": 48
+     },
+     {
+      "box": [
+       40,
+       508,
+       350,
+       613
+      ],
+      "px": 30
+     },
+     {
+      "box": [
+       40,
+       625,
+       350,
+       721
+      ],
+      "px": 18
+     }
+    ],
+    "media": [],
+    "focus": "A"
+   },
+   "motion": {
+    "normal": [
+     [
+      480,
+      2
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ]
+    ],
+    "reduced": [
+     [
+      480,
+      2
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ]
+    ]
+   }
+  },
+  "filmstripDelta": {
+   "normal": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduced": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    11,
+    13
+   ],
+   "images": 26,
+   "alt": 26,
+   "forms": 0,
+   "links": 63,
+   "buttons": 0
+  },
+  "tonalGrid": [
+   251,
+   238,
+   251,
+   254,
+   235,
+   254,
+   254,
+   232,
+   254
+  ],
+  "transfer": "Покажи результат со стороны адресата",
+  "limit": "Предпросмотр выдают за выполненную операцию",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.lapa.ninja/post/buymeacoffee/",
+   "dimensions": [
+    756,
+    1000
+   ]
+  }
+ },
+ {
+  "id": "02.09",
+  "section": "Сервисы и тарифы",
+  "module": "Демонстрация инструмента",
+  "cohort": "Контроль",
+  "name": "Webflow",
+  "domain": "webflow.com",
+  "url": "https://webflow.com/",
+  "source": "Официальный сайт",
+  "sourceUrl": "",
+  "listing": "",
+  "basis": "Продукт",
+  "label": "Прямой выбор для практики",
+  "date": "",
+  "dateYear": "",
+  "question": "Какой фрагмент редактора подтверждает обещание контроля над вёрсткой?",
+  "compare": "02.10",
+  "variable": "крупность значимого элемента редактора",
+  "task": "Выполнить первое действие и предсказать результат.",
+  "experiment": "Заменить весь интерфейс одним значимым фрагментом. Считать ошибки в понимании результата.",
+  "hypothesis": "Оставь выделенной область, которую изменил редактор. Сопоставь с парой 02.10.",
+  "observation": "Заголовок по центру над двумя командами в одной строке. Ниже видны названия разделов. Сам рабочий экран не загрузился полностью.",
+  "entry": {
+   "type": "H1",
+   "text": "Build for what’s next"
+  },
+  "capture": {},
+  "filmstripDelta": {
+   "normal": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduced": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    3,
+    59,
+    4
+   ],
+   "images": 157,
+   "alt": 29,
+   "forms": 1,
+   "links": 338,
+   "buttons": 90
+  },
+  "region": {
+   "kind": "снимок страницы",
+   "url": "https://webflow.com/",
+   "dimensions": [
+    390,
+    844
+   ],
+   "widths": [
+    390
+   ],
+   "notice": "Есть снимок предыдущего открытия. При повторной загрузке нет данных."
+  },
+  "tonalGrid": [
+   200,
+   189,
+   213,
+   227,
+   231,
+   248,
+   248,
+   249,
+   252
+  ],
+  "transfer": "Оставь выделенной область, которую изменил редактор",
+  "limit": "Декоративное окно прячет результат",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "02.10",
+  "section": "Сервисы и тарифы",
+  "module": "Демонстрация инструмента",
+  "cohort": "Контроль",
+  "name": "Subframe",
+  "domain": "subframe.com",
+  "url": "https://www.subframe.com/",
+  "source": "Lapa Ninja",
+  "sourceUrl": "https://www.lapa.ninja/post/subframe-2/",
+  "listing": "https://www.lapa.ninja/category/saas/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "",
+  "dateYear": "",
+  "question": "Где становится видна связь между визуальным компонентом и кодом?",
+  "compare": "02.09",
+  "variable": "крупность значимого элемента редактора",
+  "task": "Выполнить первое действие и предсказать результат.",
+  "experiment": "Заменить весь интерфейс одним значимым фрагментом. Считать ошибки в понимании результата.",
+  "observation": "Один мягкий квадратный знак стоит над заголовком. Внизу видны наклонённые листы с превью интерфейсов, разделённые промежутками.",
+  "hypothesis": "Оставь выделенной область, которую изменил редактор. Сопоставь с парой 02.09.",
+  "entry": {
+   "type": "H1",
+   "text": "Design agent with taste."
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    7,
+    11
+   ],
+   "images": 101,
+   "alt": 57,
+   "forms": 0,
+   "links": 35,
+   "buttons": 5
+  },
+  "tonalGrid": [
+   248,
+   229,
+   248,
+   242,
+   229,
+   245,
+   242,
+   234,
+   247
+  ],
+  "transfer": "Оставь выделенной область, которую изменил редактор",
+  "limit": "Декоративное окно прячет результат",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.lapa.ninja/post/subframe-2/",
+   "dimensions": [
+    756,
+    1000
+   ]
+  }
+ },
+ {
+  "id": "02.19",
+  "section": "Сервисы и тарифы",
+  "module": "Цена и выбор тарифа",
+  "cohort": "Контроль",
+  "name": "Shopify",
+  "domain": "shopify.com",
+  "url": "https://www.shopify.com/",
+  "source": "Официальный сайт",
+  "sourceUrl": "",
+  "listing": "",
+  "basis": "Продукт",
+  "label": "Прямой выбор для практики",
+  "date": "",
+  "dateYear": "",
+  "question": "В какой момент тестового предложения понятна обычная цена после акции?",
+  "compare": "02.20",
+  "variable": "порядок показа отсроченного расхода",
+  "task": "Выполнить первое действие и предсказать результат.",
+  "experiment": "Заменить весь интерфейс одним значимым фрагментом. Считать ошибки в понимании результата.",
+  "hypothesis": "Поставь первую полную оплату у предложения. Сопоставь с парой 02.20.",
+  "observation": "",
+  "entry": {
+   "type": "H1",
+   "text": "Be the next AI all-star"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    6,
+    14
+   ],
+   "images": 177,
+   "alt": 52,
+   "forms": 0,
+   "links": 215,
+   "buttons": 5
+  },
+  "transfer": "Поставь первую полную оплату у предложения",
+  "limit": "Промопериод скрывает продление",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "текст страницы",
+   "url": "https://www.shopify.com/"
+  }
+ },
+ {
+  "id": "02.20",
+  "section": "Сервисы и тарифы",
+  "module": "Цена и выбор тарифа",
+  "cohort": "Контроль",
+  "name": "Pitch",
+  "domain": "pitch.com",
+  "url": "https://pitch.com/",
+  "source": "Официальный сайт",
+  "sourceUrl": "",
+  "listing": "",
+  "basis": "Продукт",
+  "label": "Прямой выбор для практики",
+  "date": "",
+  "dateYear": "",
+  "question": "Сможет ли автор узнать, нужно ли оплачивать место для зрителя?",
+  "compare": "02.19",
+  "variable": "порядок показа отсроченного расхода",
+  "task": "Выполнить первое действие и предсказать результат.",
+  "experiment": "Заменить весь интерфейс одним значимым фрагментом. Считать ошибки в понимании результата.",
+  "hypothesis": "Поставь первую полную оплату у предложения. Сопоставь с парой 02.19.",
+  "observation": "",
+  "entry": {
+   "type": "title",
+   "text": "The agentic presentation platform | Pitch"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    10,
+    22
+   ],
+   "images": 227,
+   "alt": 105,
+   "forms": 0,
+   "links": 291,
+   "buttons": 5
+  },
+  "transfer": "Поставь первую полную оплату у предложения",
+  "limit": "Промопериод скрывает продление",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "текст страницы",
+   "url": "https://pitch.com/"
+  }
+ },
+ {
+  "id": "02.29",
+  "section": "Сервисы и тарифы",
+  "module": "Первое полезное действие",
+  "cohort": "Контроль",
+  "name": "Slite",
+  "domain": "slite.com",
+  "url": "https://slite.com/",
+  "source": "SaaS Landing Page",
+  "sourceUrl": "https://saaslandingpage.com/slite/",
+  "listing": "https://saaslandingpage.com/page/3/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "",
+  "dateYear": "",
+  "question": "Как отличить цитату из базы знаний от пересказа системы?",
+  "compare": "02.30",
+  "variable": "сохранение контекста фрагмента",
+  "task": "Выполнить первое действие и предсказать результат.",
+  "experiment": "Заменить весь интерфейс одним значимым фрагментом. Считать ошибки в понимании результата.",
+  "observation": "Под заголовком о проверенных знаниях стоит яркая кнопка, ниже крупный документ с боковым списком разделов на светлом поле.",
+  "hypothesis": "Оставь путь назад видимым в детали. Сопоставь с парой 02.30.",
+  "entry": {
+   "type": "H1",
+   "text": "A source of truth for your team. And the AI they work with."
+  },
+  "capture": {
+   "d0": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 12,
+    "headers": [
+     {
+      "box": [
+       270,
+       144,
+       1170,
+       278
+      ],
+      "px": 56
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       797,
+       408,
+       997,
+       470
+      ],
+      "kind": "IMG"
+     }
+    ]
+   },
+   "d1": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": 0,
+    "controls": 12,
+    "headers": [
+     {
+      "box": [
+       410,
+       713,
+       1030,
+       800
+      ],
+      "px": 36
+     },
+     {
+      "box": [
+       172,
+       880,
+       452,
+       900
+      ],
+      "px": 28
+     },
+     {
+      "box": [
+       580,
+       880,
+       860,
+       900
+      ],
+      "px": 28
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       145,
+       485,
+       295,
+       513
+      ],
+      "kind": "svg"
+     },
+     {
+      "box": [
+       945,
+       485,
+       1095,
+       513
+      ],
+      "kind": "svg"
+     }
+    ]
+   },
+   "d2": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": 0,
+    "controls": 12,
+    "headers": [
+     {
+      "box": [
+       410,
+       713,
+       1030,
+       800
+      ],
+      "px": 36
+     },
+     {
+      "box": [
+       172,
+       880,
+       452,
+       900
+      ],
+      "px": 28
+     },
+     {
+      "box": [
+       580,
+       880,
+       860,
+       900
+      ],
+      "px": 28
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       145,
+       485,
+       295,
+       513
+      ],
+      "kind": "svg"
+     },
+     {
+      "box": [
+       945,
+       485,
+       1095,
+       513
+      ],
+      "kind": "svg"
+     }
+    ],
+    "focus": "A"
+   },
+   "m0": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 4,
+    "headers": [
+     {
+      "box": [
+       20,
+       175,
+       370,
+       327
+      ],
+      "px": 34
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       0,
+       65,
+       390,
+       487
+      ],
+      "kind": "svg"
+     },
+     {
+      "box": [
+       23,
+       540,
+       203,
+       596
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "A"
+   },
+   "m1": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 793,
+    "overflow": 0,
+    "controls": 2,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       54,
+       628,
+       161,
+       648
+      ],
+      "kind": "svg"
+     }
+    ],
+    "focus": "A"
+   },
+   "m2": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 793,
+    "overflow": 0,
+    "controls": 2,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       54,
+       628,
+       161,
+       648
+      ],
+      "kind": "svg"
+     }
+    ],
+    "focus": "BUTTON"
+   },
+   "motion": {
+    "normal": [
+     [
+      480,
+      16
+     ],
+     [
+      480,
+      16
+     ],
+     [
+      480,
+      16
+     ],
+     [
+      480,
+      16
+     ]
+    ],
+    "reduced": [
+     [
+      480,
+      16
+     ],
+     [
+      480,
+      15
+     ],
+     [
+      480,
+      15
+     ],
+     [
+      480,
+      15
+     ]
+    ]
+   }
+  },
+  "filmstripDelta": {
+   "normal": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduced": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    3,
+    14,
+    17
+   ],
+   "images": 71,
+   "alt": 4,
+   "forms": 0,
+   "links": 75,
+   "buttons": 30
+  },
+  "tonalGrid": [
+   245,
+   230,
+   243,
+   247,
+   243,
+   250,
+   244,
+   239,
+   245
+  ],
+  "transfer": "Оставь путь назад видимым в детали",
+  "limit": "Ссылка ведёт к другому состоянию поиска",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://saaslandingpage.com/slite/",
+   "dimensions": [
+    380,
+    475
+   ]
+  }
+ },
+ {
+  "id": "02.30",
+  "section": "Сервисы и тарифы",
+  "module": "Первое полезное действие",
+  "cohort": "Контроль",
+  "name": "Mobbin",
+  "domain": "mobbin.com",
+  "url": "https://mobbin.com/",
+  "source": "SaaS Landing Page",
+  "sourceUrl": "https://saaslandingpage.com/mobbin/",
+  "listing": "https://saaslandingpage.com/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "",
+  "dateYear": "",
+  "question": "Сохраняется ли контекст сценария при открытии одного экрана из подборки?",
+  "compare": "02.29",
+  "variable": "сохранение контекста фрагмента",
+  "task": "Выполнить первое действие и предсказать результат.",
+  "experiment": "Заменить весь интерфейс одним значимым фрагментом. Считать ошибки в понимании результата.",
+  "observation": "На первом белом поле короткий заголовок, кнопка и одна строка логотипов. Край большой панели под ними обозначает начало каталога.",
+  "hypothesis": "Оставь путь назад видимым в детали. Сопоставь с парой 02.29.",
+  "entry": {
+   "type": "H1",
+   "text": "Where teams and agents find designs that work."
+  },
+  "capture": {
+   "d0": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 10,
+    "headers": [
+     {
+      "box": [
+       394,
+       228,
+       1046,
+       468
+      ],
+      "px": 80
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       198,
+       822,
+       1243,
+       900
+      ],
+      "kind": "IMG"
+     }
+    ]
+   },
+   "d1": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": 0,
+    "controls": 12,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       198,
+       0,
+       1243,
+       611
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       198,
+       0,
+       1243,
+       611
+      ],
+      "kind": "VIDEO"
+     }
+    ]
+   },
+   "d2": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": 0,
+    "controls": 12,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       198,
+       0,
+       1243,
+       611
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       198,
+       0,
+       1243,
+       611
+      ],
+      "kind": "VIDEO"
+     }
+    ],
+    "focus": "A"
+   },
+   "m0": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 11,
+    "headers": [
+     {
+      "box": [
+       27,
+       256,
+       363,
+       366
+      ],
+      "px": 37
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       20,
+       744,
+       390,
+       844
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       20,
+       744,
+       390,
+       844
+      ],
+      "kind": "VIDEO"
+     }
+    ]
+   },
+   "m1": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 793,
+    "overflow": 0,
+    "controls": 5,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       20,
+       0,
+       390,
+       310
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       20,
+       0,
+       390,
+       310
+      ],
+      "kind": "VIDEO"
+     }
+    ]
+   },
+   "m2": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 793,
+    "overflow": 0,
+    "controls": 6,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       20,
+       0,
+       390,
+       310
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       20,
+       0,
+       390,
+       310
+      ],
+      "kind": "VIDEO"
+     }
+    ],
+    "focus": "A"
+   },
+   "motion": {
+    "normal": [
+     [
+      480,
+      4
+     ],
+     [
+      480,
+      11
+     ],
+     [
+      480,
+      3
+     ],
+     [
+      480,
+      1
+     ]
+    ],
+    "reduced": [
+     [
+      480,
+      1
+     ],
+     [
+      480,
+      1
+     ],
+     [
+      480,
+      11
+     ],
+     [
+      480,
+      21
+     ]
+    ]
+   }
+  },
+  "filmstripDelta": {
+   "normal": [
+    1.51,
+    0.01,
+    0.0
+   ],
+   "reduced": [
+    0.0,
+    0.01,
+    0.02
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    4,
+    0
+   ],
+   "images": 298,
+   "alt": 160,
+   "forms": 0,
+   "links": 40,
+   "buttons": 10
+  },
+  "tonalGrid": [
+   250,
+   229,
+   251,
+   248,
+   245,
+   248,
+   219,
+   224,
+   244
+  ],
+  "transfer": "Оставь путь назад видимым в детали",
+  "limit": "Ссылка ведёт к другому состоянию поиска",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://saaslandingpage.com/mobbin/",
+   "dimensions": [
+    380,
+    475
+   ]
+  }
+ },
+ {
+  "id": "03.09",
+  "section": "Покупки",
+  "module": "Карточка товара",
+  "cohort": "Контроль",
+  "name": "Your KAYA · SPF 50",
+  "domain": "yourkaya.pl",
+  "url": "https://yourkaya.pl/products/nawilzajacy-krem-spf-50",
+  "source": "Land-book",
+  "sourceUrl": "https://land-book.com/websites/79759-nawilzajacy-krem-spf-50-your-kaya",
+  "listing": "https://land-book.com/design/product-page",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "",
+  "dateYear": "",
+  "question": "В какой момент выбора SPF видны состав и ограничения использования?",
+  "compare": "03.10",
+  "variable": "место свидетельства об эффекте",
+  "task": "Решить, подходит ли конкретная вещь.",
+  "experiment": "На 390 px сопоставить общий план и деталь. Проверить, сколько раз нужно вернуться к описанию.",
+  "observation": "В сетке видны упаковка, продукт в руке, лицо и информационный лист. Справа отделены заголовок SPF 50 и раскрываемые условия.",
+  "hypothesis": "Укажи основание заявления у самого свойства. Сопоставь с парой 03.10.",
+  "entry": {
+   "type": "title",
+   "text": "NawilÅ¼ajÄ cy krem SPF 50 | Your KAYA"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    7,
+    3
+   ],
+   "images": 149,
+   "alt": 116,
+   "forms": 3,
+   "links": 216,
+   "buttons": 20
+  },
+  "tonalGrid": [
+   218,
+   213,
+   241,
+   177,
+   229,
+   238,
+   224,
+   245,
+   228
+  ],
+  "transfer": "Укажи основание заявления у самого свойства",
+  "limit": "Эффект обещан по виду продукта",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://land-book.com/websites/79759-nawilzajacy-krem-spf-50-your-kaya",
+   "dimensions": [
+    600,
+    900
+   ]
+  }
+ },
+ {
+  "id": "03.10",
+  "section": "Покупки",
+  "module": "Карточка товара",
+  "cohort": "Контроль",
+  "name": "Luminous Labs · Essential",
+  "domain": "luminouslabs.health",
+  "url": "https://www.luminouslabs.health/products/essential",
+  "source": "Land-book",
+  "sourceUrl": "https://land-book.com/websites/80776-luminous-labs-essential",
+  "listing": "https://land-book.com/design/product-page",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "",
+  "dateYear": "",
+  "question": "Где заканчивается показ устройства и начинается проверяемое утверждение об эффекте?",
+  "compare": "03.09",
+  "variable": "место свидетельства об эффекте",
+  "task": "Решить, подходит ли конкретная вещь.",
+  "experiment": "На 390 px сопоставить общий план и деталь. Проверить, сколько раз нужно вернуться к описанию.",
+  "observation": "Тёмная панель с красными точками стоит на цветном поле, рядом цена и кнопка. Под ними меньшие снимки человека с устройством.",
+  "hypothesis": "Укажи основание заявления у самого свойства. Сопоставь с парой 03.09.",
+  "entry": {
+   "type": "H1",
+   "text": "Essential"
+  },
+  "capture": {
+   "d0": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 7,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       160,
+       192,
+       680,
+       712
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       30,
+       41,
+       179,
+       56
+      ],
+      "kind": "svg"
+     }
+    ]
+   },
+   "d1": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": 0,
+    "controls": 2,
+    "headers": [
+     {
+      "box": [
+       619,
+       847,
+       821,
+       890
+      ],
+      "px": 36
+     }
+    ],
+    "media": []
+   },
+   "d2": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 7,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       160,
+       192,
+       680,
+       712
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       30,
+       41,
+       179,
+       56
+      ],
+      "kind": "svg"
+     }
+    ],
+    "focus": "A"
+   },
+   "m0": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 0,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       12,
+       122,
+       378,
+       488
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       22,
+       24,
+       172,
+       39
+      ],
+      "kind": "svg"
+     }
+    ],
+    "focus": "A"
+   },
+   "m1": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 793,
+    "overflow": 0,
+    "controls": 2,
+    "headers": [
+     {
+      "box": [
+       29,
+       640,
+       361,
+       704
+      ],
+      "px": 28
+     }
+    ],
+    "media": [],
+    "focus": "A"
+   },
+   "m2": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 1261,
+    "overflow": 0,
+    "controls": 4,
+    "headers": [
+     {
+      "box": [
+       27,
+       623,
+       363,
+       687
+      ],
+      "px": 28
+     },
+     {
+      "box": [
+       133,
+       656,
+       257,
+       683
+      ],
+      "px": 22
+     }
+    ],
+    "media": [],
+    "focus": "BUTTON"
+   },
+   "motion": {
+    "normal": [
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ]
+    ],
+    "reduced": [
+     [
+      480,
+      5
+     ],
+     [
+      480,
+      3
+     ],
+     [
+      480,
+      3
+     ],
+     [
+      480,
+      0
+     ]
+    ]
+   }
+  },
+  "filmstripDelta": {
+   "normal": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduced": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    10,
+    16
+   ],
+   "images": 102,
+   "alt": 22,
+   "forms": 5,
+   "links": 81,
+   "buttons": 7
+  },
+  "tonalGrid": [
+   213,
+   206,
+   241,
+   229,
+   209,
+   213,
+   234,
+   235,
+   244
+  ],
+  "transfer": "Укажи основание заявления у самого свойства",
+  "limit": "Эффект обещан по виду продукта",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://land-book.com/websites/80776-luminous-labs-essential",
+   "dimensions": [
+    600,
+    900
+   ]
+  }
+ },
+ {
+  "id": "03.19",
+  "section": "Покупки",
+  "module": "Ассортимент и сравнение",
+  "cohort": "Контроль",
+  "name": "Fred Home",
+  "domain": "fredhome.com.au",
+  "url": "https://fredhome.com.au/categories/baguette-bag",
+  "source": "Land-book",
+  "sourceUrl": "https://land-book.com/websites/72720-fred-home",
+  "listing": "https://land-book.com/design/product-listing-page",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "",
+  "dateYear": "",
+  "question": "Что помогает отличить категорию от отдельного предмета интерьера?",
+  "compare": "03.20",
+  "variable": "сохранение места в списке",
+  "task": "Решить, подходит ли конкретная вещь.",
+  "experiment": "На 390 px сопоставить общий план и деталь. Проверить, сколько раз нужно вернуться к описанию.",
+  "observation": "Большая строка с засечками занимает три яруса над рядом сумок. Все три предмета висят вертикально на одном сером фоне.",
+  "hypothesis": "Верни покупателя к прежнему ряду. Сопоставь с парой 03.20.",
+  "entry": {
+   "type": "H1",
+   "text": "Baguette Bags Timeless"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    2,
+    2,
+    0
+   ],
+   "images": 7,
+   "alt": 0,
+   "forms": 2,
+   "links": 23,
+   "buttons": 5
+  },
+  "tonalGrid": [
+   246,
+   228,
+   247,
+   220,
+   205,
+   246,
+   116,
+   157,
+   206
+  ],
+  "transfer": "Верни покупателя к прежнему ряду",
+  "limit": "Фильтр сброшен после просмотра",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://land-book.com/websites/72720-fred-home",
+   "dimensions": [
+    600,
+    900
+   ]
+  }
+ },
+ {
+  "id": "03.20",
+  "section": "Покупки",
+  "module": "Ассортимент и сравнение",
+  "cohort": "Контроль",
+  "name": "Bruxa",
+  "domain": "bruxaofficial.com",
+  "url": "https://www.bruxaofficial.com/collections/all",
+  "source": "Land-book",
+  "sourceUrl": "https://land-book.com/websites/72752-all-bruxa-our-carnal-reverence",
+  "listing": "https://land-book.com/design/product-listing-page",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "",
+  "dateYear": "",
+  "question": "Как вернуться на ту же позицию списка после просмотра вещи?",
+  "compare": "03.19",
+  "variable": "сохранение места в списке",
+  "task": "Решить, подходит ли конкретная вещь.",
+  "experiment": "На 390 px сопоставить общий план и деталь. Проверить, сколько раз нужно вернуться к описанию.",
+  "observation": "Справа вверху крупный профиль с флаконом у шеи, слева узкая подпись. Под ними три упаковки в отдельных светлых полях.",
+  "hypothesis": "Верни покупателя к прежнему ряду. Сопоставь с парой 03.19.",
+  "entry": {
+   "type": "title",
+   "text": "All – BRUXA: Our Carnal Reverence"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    0,
+    1,
+    1
+   ],
+   "images": 66,
+   "alt": 43,
+   "forms": 4,
+   "links": 91,
+   "buttons": 11
+  },
+  "tonalGrid": [
+   246,
+   114,
+   79,
+   213,
+   238,
+   238,
+   233,
+   225,
+   224
+  ],
+  "transfer": "Верни покупателя к прежнему ряду",
+  "limit": "Фильтр сброшен после просмотра",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://land-book.com/websites/72752-all-bruxa-our-carnal-reverence",
+   "dimensions": [
+    600,
+    900
+   ]
+  }
+ },
+ {
+  "id": "03.29",
+  "section": "Покупки",
+  "module": "Магазин как бренд",
+  "cohort": "Контроль",
+  "name": "Counterprint",
+  "domain": "counter-print.co.uk",
+  "url": "https://www.counter-print.co.uk/",
+  "source": "Httpster",
+  "sourceUrl": "https://httpster.net/website/counterprint/",
+  "listing": "https://httpster.net/type/online-store/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2023-01-23",
+  "dateYear": "2023",
+  "question": "По каким признакам оцениваешь книгу до чтения описания?",
+  "compare": "03.30",
+  "variable": "видимость фактуры",
+  "task": "Решить, подходит ли конкретная вещь.",
+  "experiment": "На 390 px сопоставить общий план и деталь. Проверить, сколько раз нужно вернуться к описанию.",
+  "observation": "Слева стопка одинаковых оранжевых книг, справа другая обложка в руке. Кадры соприкасаются под узкой зелёной строкой.",
+  "hypothesis": "Проверь край предмета и его тень. Сопоставь с парой 03.30.",
+  "entry": {
+   "type": "title",
+   "text": "COUNTER-PRINT – Counterprint"
+  },
+  "capture": {
+   "d0": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 5,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       11,
+       15,
+       91,
+       68
+      ],
+      "kind": "IMG"
+     }
+    ]
+   },
+   "d1": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": 0,
+    "controls": 2,
+    "headers": [
+     {
+      "box": [
+       11,
+       745,
+       578,
+       765
+      ],
+      "px": 20
+     }
+    ],
+    "media": []
+   },
+   "d2": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 5,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       11,
+       15,
+       91,
+       68
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "A"
+   },
+   "m0": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 4,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       11,
+       15,
+       91,
+       68
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "A"
+   },
+   "m1": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 793,
+    "overflow": 0,
+    "controls": 2,
+    "headers": [
+     {
+      "box": [
+       11,
+       108,
+       158,
+       128
+      ],
+      "px": 20
+     }
+    ],
+    "media": [],
+    "focus": "A"
+   },
+   "m2": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 4,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       11,
+       15,
+       91,
+       68
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "BUTTON"
+   },
+   "motion": {
+    "normal": [
+     [
+      480,
+      2
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ]
+    ],
+    "reduced": [
+     [
+      480,
+      2
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ]
+    ]
+   }
+  },
+  "filmstripDelta": {
+   "normal": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduced": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    0,
+    12,
+    0
+   ],
+   "images": 70,
+   "alt": 69,
+   "forms": 5,
+   "links": 653,
+   "buttons": 15
+  },
+  "tonalGrid": [
+   132,
+   124,
+   121,
+   105,
+   123,
+   147,
+   117,
+   118,
+   144
+  ],
+  "transfer": "Проверь край предмета и его тень",
+  "limit": "Ретушь подменяет материал",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://httpster.net/website/counterprint/",
+   "dimensions": [
+    600,
+    374
+   ]
+  }
+ },
+ {
+  "id": "03.30",
+  "section": "Покупки",
+  "module": "Магазин как бренд",
+  "cohort": "Контроль",
+  "name": "Chawan",
+  "domain": "chawanset.com",
+  "url": "https://chawanset.com/",
+  "source": "Awwwards",
+  "sourceUrl": "https://www.awwwards.com/sites/chawan",
+  "listing": "https://www.awwwards.com/websites/e-commerce/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "",
+  "dateYear": "",
+  "question": "Можно ли понять характер поверхности чаши по свету на её краю?",
+  "compare": "03.29",
+  "variable": "видимость фактуры",
+  "task": "Решить, подходит ли конкретная вещь.",
+  "experiment": "На 390 px сопоставить общий план и деталь. Проверить, сколько раз нужно вернуться к описанию.",
+  "observation": "Название CHAWAN крупнее чаши и частично закрыто её краем. Боковой свет показывает вертикальные рёбра и длинные тени.",
+  "hypothesis": "Проверь край предмета и его тень. Сопоставь с парой 03.29.",
+  "entry": {
+   "type": "H1",
+   "text": "CHAWAN"
+  },
+  "capture": {
+   "d0": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 5,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       686,
+       386,
+       754,
+       449
+      ],
+      "kind": "svg"
+     },
+     {
+      "box": [
+       686,
+       386,
+       754,
+       449
+      ],
+      "kind": "svg"
+     }
+    ]
+   },
+   "d1": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 6,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       686,
+       396,
+       754,
+       460
+      ],
+      "kind": "svg"
+     },
+     {
+      "box": [
+       686,
+       396,
+       754,
+       460
+      ],
+      "kind": "svg"
+     }
+    ]
+   },
+   "d2": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 6,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       686,
+       386,
+       754,
+       449
+      ],
+      "kind": "svg"
+     },
+     {
+      "box": [
+       686,
+       386,
+       754,
+       449
+      ],
+      "kind": "svg"
+     }
+    ],
+    "focus": "A"
+   },
+   "m0": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 3,
+    "headers": [],
+    "media": [],
+    "focus": "A"
+   },
+   "m1": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 3,
+    "headers": [
+     {
+      "box": [
+       11,
+       60,
+       376,
+       144
+      ],
+      "px": 82
+     }
+    ],
+    "media": [],
+    "focus": "A"
+   },
+   "m2": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 3,
+    "headers": [
+     {
+      "box": [
+       11,
+       60,
+       376,
+       144
+      ],
+      "px": 82
+     }
+    ],
+    "media": [],
+    "focus": "A"
+   },
+   "motion": {
+    "normal": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "reduced": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "filmstripDelta": {
+   "normal": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduced": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    15,
+    0
+   ],
+   "images": 0,
+   "alt": 0,
+   "forms": 1,
+   "links": 19,
+   "buttons": 13
+  },
+  "tonalGrid": [
+   99,
+   122,
+   108,
+   49,
+   143,
+   132,
+   83,
+   125,
+   63
+  ],
+  "transfer": "Проверь край предмета и его тень",
+  "limit": "Ретушь подменяет материал",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.awwwards.com/sites/chawan",
+   "dimensions": [
+    440,
+    330
+   ]
+  }
+ },
+ {
+  "id": "04.09",
+  "section": "Техника и предмет",
+  "module": "Техника и тактильность",
+  "cohort": "Контроль",
+  "name": "Oura",
+  "domain": "ouraring.com",
+  "url": "https://ouraring.com/",
+  "source": "Официальный сайт",
+  "sourceUrl": "",
+  "listing": "",
+  "basis": "Продукт",
+  "label": "Прямой выбор для практики",
+  "date": "",
+  "dateYear": "",
+  "question": "С какого шага человеку становится понятно, как подобрать кольцо по размеру?",
+  "compare": "04.10",
+  "variable": "крупность работающей части",
+  "task": "Понять, как устроен предмет и какого он размера.",
+  "experiment": "Убрать ориентир масштаба. Спросить, где именно происходит действие и что поменялось.",
+  "hypothesis": "Увеличь место сопряжения с телом или деталью. Сопоставь с парой 04.10.",
+  "observation": "На светлом фоне слева короткий слоган, справа крупный жест руки. Чтобы проверить узнаваемость предмета, прикрой название в шапке.",
+  "entry": {
+   "type": "H1",
+   "text": "Wear your best life"
+  },
+  "capture": {},
+  "filmstripDelta": {
+   "normal": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduced": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    6,
+    9
+   ],
+   "images": 12,
+   "alt": 12,
+   "forms": 1,
+   "links": 24,
+   "buttons": 18
+  },
+  "region": {
+   "kind": "снимок страницы",
+   "url": "https://ouraring.com/",
+   "dimensions": [
+    1440,
+    900
+   ],
+   "widths": [
+    1440
+   ],
+   "notice": "Есть снимок предыдущего открытия. При повторной загрузке нет данных."
+  },
+  "tonalGrid": [
+   241,
+   239,
+   239,
+   234,
+   237,
+   210,
+   242,
+   242,
+   208
+  ],
+  "transfer": "Увеличь место сопряжения с телом или деталью",
+  "limit": "Макро скрывает место на целом",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "04.10",
+  "section": "Техника и предмет",
+  "module": "Техника и тактильность",
+  "cohort": "Контроль",
+  "name": "Dyson",
+  "domain": "dyson.com",
+  "url": "https://www.dyson.com/en",
+  "source": "Официальный сайт",
+  "sourceUrl": "",
+  "listing": "",
+  "basis": "Продукт",
+  "label": "Прямой выбор для практики",
+  "date": "",
+  "dateYear": "",
+  "question": "Сравни вид механизма изнутри с показом результата на поверхности.",
+  "compare": "04.09",
+  "variable": "крупность работающей части",
+  "task": "Понять, как устроен предмет и какого он размера.",
+  "experiment": "Убрать ориентир масштаба. Спросить, где именно происходит действие и что поменялось.",
+  "hypothesis": "Увеличь место сопряжения с телом или деталью. Сопоставь с парой 04.09.",
+  "observation": "Под чёрной шапкой горизонтальный ряд товарных изображений с названиями. На телефоне видна часть ряда, текстовые колонки идут одна за другой.",
+  "entry": {
+   "type": "title",
+   "text": "Dyson US | Hair care, vacuums, air treatment & more Previous Next"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    0,
+    7,
+    11
+   ],
+   "images": 30,
+   "alt": 22,
+   "forms": 1,
+   "links": 277,
+   "buttons": 43
+  },
+  "region": {
+   "kind": "снимок страницы",
+   "url": "https://www.dyson.com/en",
+   "dimensions": [
+    1440,
+    900
+   ],
+   "widths": [
+    1440,
+    390
+   ],
+   "notice": "Есть снимок предыдущего открытия. При повторной загрузке нет данных."
+  },
+  "tonalGrid": [
+   120,
+   126,
+   123,
+   235,
+   238,
+   239,
+   246,
+   248,
+   250
+  ],
+  "transfer": "Увеличь место сопряжения с телом или деталью",
+  "limit": "Макро скрывает место на целом",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "04.19",
+  "section": "Техника и предмет",
+  "module": "Транспорт и масштаб",
+  "cohort": "Контроль",
+  "name": "Heart Aerospace",
+  "domain": "heartaerospace.com",
+  "url": "https://www.heartaerospace.com/",
+  "source": "Lapa Ninja",
+  "sourceUrl": "https://www.lapa.ninja/post/heartaerospace/",
+  "listing": "https://www.lapa.ninja/category/automotive/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "",
+  "dateYear": "",
+  "question": "Какая подпись нужна, чтобы не перепутать концепт самолёта с готовой моделью?",
+  "compare": "04.20",
+  "variable": "объяснение принципа движения",
+  "task": "Понять, как устроен предмет и какого он размера.",
+  "experiment": "Убрать ориентир масштаба. Спросить, где именно происходит действие и что поменялось.",
+  "observation": "Самолёт на фоне гор показан сбоку над заголовком. Нижняя строка с моделью растянута почти на всю ширину.",
+  "hypothesis": "Покажи опору и направление силы. Сопоставь с парой 04.20.",
+  "entry": {
+   "type": "H1",
+   "text": "Electrifying regional air travel"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    6,
+    2
+   ],
+   "images": 14,
+   "alt": 13,
+   "forms": 0,
+   "links": 33,
+   "buttons": 3
+  },
+  "tonalGrid": [
+   125,
+   121,
+   118,
+   182,
+   160,
+   169,
+   211,
+   205,
+   210
+  ],
+  "transfer": "Покажи опору и направление силы",
+  "limit": "Схема обещает неподтверждённые характеристики",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.lapa.ninja/post/heartaerospace/",
+   "dimensions": [
+    756,
+    1000
+   ]
+  }
+ },
+ {
+  "id": "04.20",
+  "section": "Техника и предмет",
+  "module": "Транспорт и масштаб",
+  "cohort": "Контроль",
+  "name": "Lift Foils",
+  "domain": "liftfoils.com",
+  "url": "https://liftfoils.com/",
+  "source": "Siteinspire",
+  "sourceUrl": "https://www.siteinspire.com/website/13557-lift-foils",
+  "listing": "https://www.siteinspire.com/websites/category/e-commerce",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2026-09-01",
+  "dateYear": "2026",
+  "question": "По какому кадру становится понятна роль подводного крыла?",
+  "compare": "04.19",
+  "variable": "объяснение принципа движения",
+  "task": "Понять, как устроен предмет и какого он размера.",
+  "experiment": "Убрать ориентир масштаба. Спросить, где именно происходит действие и что поменялось.",
+  "observation": "Семья на уровне воды занимает фон, белый текст о доставке стоит слева над бирюзовой кнопкой. Видна кромка доски.",
+  "hypothesis": "Покажи опору и направление силы. Сопоставь с парой 04.19.",
+  "entry": {
+   "type": "title",
+   "text": "Industry-Leading eFoils & Hydrofoils for Every Rider – Lift Foils"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    0,
+    15,
+    12
+   ],
+   "images": 70,
+   "alt": 55,
+   "forms": 3,
+   "links": 149,
+   "buttons": 23
+  },
+  "tonalGrid": [
+   117,
+   128,
+   122,
+   83,
+   90,
+   84,
+   88,
+   83,
+   85
+  ],
+  "transfer": "Покажи опору и направление силы",
+  "limit": "Схема обещает неподтверждённые характеристики",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.siteinspire.com/website/13557-lift-foils",
+   "dimensions": [
+    384,
+    240
+   ]
+  }
+ },
+ {
+  "id": "04.29",
+  "section": "Техника и предмет",
+  "module": "Устройство, материал, среда",
+  "cohort": "Контроль",
+  "name": "Verre Vert Glass",
+  "domain": "verrevertglass.com",
+  "url": "https://www.verrevertglass.com/",
+  "source": "Httpster",
+  "sourceUrl": "https://httpster.net/website/verre-vert-glass/",
+  "listing": "https://httpster.net/type/product/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2021-10-14",
+  "dateYear": "2021",
+  "question": "По каким данным можно судить об экономии материала для одной бутылки?",
+  "compare": "04.30",
+  "variable": "место технической характеристики",
+  "task": "Понять, как устроен предмет и какого он размера.",
+  "experiment": "Убрать ориентир масштаба. Спросить, где именно происходит действие и что поменялось.",
+  "observation": "Высота бутылки справа сопоставима с высотой заголовка и ряда процентов слева. На светлом фоне выделены зелёные элементы.",
+  "hypothesis": "Вынеси техническую мерку к силуэту. Сопоставь с парой 04.30.",
+  "entry": {
+   "type": "H1",
+   "text": "The world is ready for a better wine bottle."
+  },
+  "capture": {
+   "d2": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 1959,
+    "controls": 6,
+    "headers": [
+     {
+      "box": [
+       212,
+       173,
+       828,
+       397
+      ],
+      "px": 68
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       990,
+       136,
+       1262,
+       797
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       188,
+       18,
+       235,
+       71
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "A"
+   },
+   "m0": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 3,
+    "headers": [
+     {
+      "box": [
+       35,
+       140,
+       390,
+       347
+      ],
+      "px": 47
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       208,
+       540,
+       390,
+       844
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       45,
+       16,
+       98,
+       76
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "A"
+   },
+   "m1": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 793,
+    "overflow": 0,
+    "controls": 0,
+    "headers": [
+     {
+      "box": [
+       35,
+       616,
+       355,
+       772
+      ],
+      "px": 43
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       208,
+       0,
+       390,
+       448
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "A"
+   },
+   "m2": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 3,
+    "headers": [
+     {
+      "box": [
+       35,
+       140,
+       390,
+       347
+      ],
+      "px": 47
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       208,
+       540,
+       390,
+       844
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       45,
+       16,
+       98,
+       76
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "DIV"
+   },
+   "motion": {
+    "normal": [
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ]
+    ],
+    "reduced": [
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ]
+    ]
+   }
+  },
+  "filmstripDelta": {
+   "normal": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduced": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    6,
+    15
+   ],
+   "images": 49,
+   "alt": 29,
+   "forms": 2,
+   "links": 32,
+   "buttons": 0
+  },
+  "tonalGrid": [
+   223,
+   225,
+   209,
+   221,
+   227,
+   185,
+   237,
+   237,
+   200
+  ],
+  "transfer": "Вынеси техническую мерку к силуэту",
+  "limit": "Дизайн отвлекает от несовместимости",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://httpster.net/website/verre-vert-glass/",
+   "dimensions": [
+    600,
+    374
+   ]
+  }
+ },
+ {
+  "id": "04.30",
+  "section": "Техника и предмет",
+  "module": "Устройство, материал, среда",
+  "cohort": "Контроль",
+  "name": "Duten",
+  "domain": "duten.com",
+  "url": "https://www.duten.com/en/",
+  "source": "Awwwards",
+  "sourceUrl": "https://www.awwwards.com/sites/duten",
+  "listing": "https://www.awwwards.com/websites/sites_of_the_day/?page=26",
+  "basis": "Премия",
+  "label": "Сайт дня",
+  "date": "Nov 03, 2024",
+  "dateYear": "2024",
+  "question": "Достаточно ли виден узел крепления для решения архитектора?",
+  "compare": "04.29",
+  "variable": "место технической характеристики",
+  "task": "Понять, как устроен предмет и какого он размера.",
+  "experiment": "Убрать ориентир масштаба. Спросить, где именно происходит действие и что поменялось.",
+  "observation": "Изгиб металлического крана снят очень крупно. Светлая полоса на поверхности повторяет форму изгиба, подпись снизу в левой части.",
+  "hypothesis": "Вынеси техническую мерку к силуэту. Сопоставь с парой 04.29.",
+  "entry": {
+   "type": "H1",
+   "text": "Duten, a line that joins quality and minimal design Products that stand the test of time …"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    4,
+    9
+   ],
+   "images": 20,
+   "alt": 2,
+   "forms": 3,
+   "links": 80,
+   "buttons": 19
+  },
+  "tonalGrid": [
+   175,
+   189,
+   215,
+   133,
+   119,
+   185,
+   174,
+   190,
+   183
+  ],
+  "transfer": "Вынеси техническую мерку к силуэту",
+  "limit": "Дизайн отвлекает от несовместимости",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.awwwards.com/sites/duten",
+   "dimensions": [
+    440,
+    330
+   ]
+  }
+ },
+ {
+  "id": "05.09",
+  "section": "Медиа и данные",
+  "module": "Рассказ через данные",
+  "cohort": "Контроль",
+  "name": "Low-tech Magazine",
+  "domain": "lowtechmagazine.com",
+  "url": "https://solar.lowtechmagazine.com/",
+  "source": "Httpster",
+  "sourceUrl": "https://httpster.net/website/low-tech-magazine/",
+  "listing": "https://httpster.net/type/magazine/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2022-11-09",
+  "dateYear": "2022",
+  "question": "Что теряется при экономии цвета и что вёрстка делает для сохранения смысла?",
+  "compare": "05.10",
+  "variable": "цена визуальной паузы",
+  "task": "Пересказать тезис и показать его основание.",
+  "experiment": "Перенести источник к тезису. Проверить, можно ли отличить измерение от мнения.",
+  "observation": "Под газетной шапкой технический текст набран в узком левом столбце, доминирует двухцветное изображение велосипеда и техники.",
+  "hypothesis": "Проверь смысл без фоновой фотографии. Сопоставь с парой 05.10.",
+  "entry": {
+   "type": "H1",
+   "text": "LOW←TECH MAGAZINE"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    2,
+    16
+   ],
+   "images": 0,
+   "alt": 0,
+   "forms": 0,
+   "links": 51,
+   "buttons": 0
+  },
+  "tonalGrid": [
+   200,
+   190,
+   236,
+   193,
+   114,
+   209,
+   220,
+   173,
+   188
+  ],
+  "transfer": "Проверь смысл без фоновой фотографии",
+  "limit": "Пауза мешает вернуться к чтению",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://httpster.net/website/low-tech-magazine/",
+   "dimensions": [
+    600,
+    374
+   ]
+  }
+ },
+ {
+  "id": "05.10",
+  "section": "Медиа и данные",
+  "module": "Рассказ через данные",
+  "cohort": "Контроль",
+  "name": "Emergence Magazine",
+  "domain": "emergencemagazine.org",
+  "url": "https://emergencemagazine.org/",
+  "source": "Httpster",
+  "sourceUrl": "https://httpster.net/website/emergence-magazine/",
+  "listing": "https://httpster.net/type/magazine/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2022-03-11",
+  "dateYear": "2022",
+  "question": "Что читатель узнаёт о длительности материала до начала погружения?",
+  "compare": "05.09",
+  "variable": "цена визуальной паузы",
+  "task": "Пересказать тезис и показать его основание.",
+  "experiment": "Перенести источник к тезису. Проверить, можно ли отличить измерение от мнения.",
+  "observation": "Под большой паузой в шапке широкая голубая иллюстрация с несколькими мотивами. Заголовок и абзац выровнены по левому краю изображения.",
+  "hypothesis": "Проверь смысл без фоновой фотографии. Сопоставь с парой 05.09.",
+  "entry": {
+   "type": "title",
+   "text": "Connecting the threads between ecology, culture, and spirituality – Emergence Magazine Em…"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    0,
+    4,
+    4
+   ],
+   "images": 13,
+   "alt": 0,
+   "forms": 4,
+   "links": 63,
+   "buttons": 19
+  },
+  "tonalGrid": [
+   242,
+   232,
+   229,
+   244,
+   203,
+   207,
+   250,
+   236,
+   253
+  ],
+  "transfer": "Проверь смысл без фоновой фотографии",
+  "limit": "Пауза мешает вернуться к чтению",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://httpster.net/website/emergence-magazine/",
+   "dimensions": [
+    600,
+    374
+   ]
+  }
+ },
+ {
+  "id": "05.19",
+  "section": "Медиа и данные",
+  "module": "Редакционная фотография",
+  "cohort": "Контроль",
+  "name": "Wax Poetics",
+  "domain": "waxpoetics.com",
+  "url": "https://waxpoetics.com/",
+  "source": "Lapa Ninja",
+  "sourceUrl": "https://www.lapa.ninja/post/waxpoetics/",
+  "listing": "https://www.lapa.ninja/category/magazine/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "",
+  "dateYear": "",
+  "question": "Как обложка пластинки помогает войти в историю исполнителя?",
+  "compare": "05.20",
+  "variable": "роль подписи в начале сюжета",
+  "task": "Пересказать тезис и показать его основание.",
+  "experiment": "Перенести источник к тезису. Проверить, можно ли отличить измерение от мнения.",
+  "observation": "Белое название закрывает небо на архивной фотографии. У нижнего края крупная жёлтая надпись проходит через фигуры музыкантов.",
+  "hypothesis": "Отдели подпись от заголовка изменением масштаба. Сопоставь с парой 05.20.",
+  "entry": {
+   "type": "H1",
+   "text": "Wax Poetics"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    17,
+    0
+   ],
+   "images": 470,
+   "alt": 445,
+   "forms": 43,
+   "links": 456,
+   "buttons": 179
+  },
+  "tonalGrid": [
+   142,
+   148,
+   139,
+   169,
+   171,
+   163,
+   201,
+   201,
+   176
+  ],
+  "transfer": "Отдели подпись от заголовка изменением масштаба",
+  "limit": "Броский текст не связан со снимком",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.lapa.ninja/post/waxpoetics/",
+   "dimensions": [
+    756,
+    1000
+   ]
+  }
+ },
+ {
+  "id": "05.20",
+  "section": "Медиа и данные",
+  "module": "Редакционная фотография",
+  "cohort": "Контроль",
+  "name": "INFRINGE",
+  "domain": "infringe.com",
+  "url": "https://www.infringe.com/",
+  "source": "Lapa Ninja",
+  "sourceUrl": "https://www.lapa.ninja/post/infringe/",
+  "listing": "https://www.lapa.ninja/category/magazine/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "",
+  "dateYear": "",
+  "question": "Где проходит граница между подписью к снимку и самостоятельным заголовком?",
+  "compare": "05.19",
+  "variable": "роль подписи в начале сюжета",
+  "task": "Пересказать тезис и показать его основание.",
+  "experiment": "Перенести источник к тезису. Проверить, можно ли отличить измерение от мнения.",
+  "observation": "Чёрно-белая шапка на всю ширину. Три портрета с разными причёсками образуют единый ряд. Слева вертикально повторяется название.",
+  "hypothesis": "Отдели подпись от заголовка изменением масштаба. Сопоставь с парой 05.19.",
+  "entry": {
+   "type": "title",
+   "text": "Home - INFRINGE"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    0,
+    0,
+    0
+   ],
+   "images": 51,
+   "alt": 0,
+   "forms": 4,
+   "links": 43,
+   "buttons": 1
+  },
+  "tonalGrid": [
+   128,
+   95,
+   174,
+   43,
+   102,
+   139,
+   39,
+   97,
+   118
+  ],
+  "transfer": "Отдели подпись от заголовка изменением масштаба",
+  "limit": "Броский текст не связан со снимком",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.lapa.ninja/post/infringe/",
+   "dimensions": [
+    756,
+    1000
+   ]
+  }
+ },
+ {
+  "id": "05.29",
+  "section": "Медиа и данные",
+  "module": "Архив, автор и навигация",
+  "cohort": "Контроль",
+  "name": "The Surfer’s Journal",
+  "domain": "surfersjournal.com",
+  "url": "https://archives.surfersjournal.com/",
+  "source": "Siteinspire",
+  "sourceUrl": "https://www.siteinspire.com/website/13639-the-surfers-journal-archives",
+  "listing": "https://www.siteinspire.com/websites/category/magazines",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2026-09-29",
+  "dateYear": "2026",
+  "question": "За сколько шагов можно найти материал по году и номеру выпуска?",
+  "compare": "05.30",
+  "variable": "обратный переход в серию",
+  "task": "Пересказать тезис и показать его основание.",
+  "experiment": "Перенести источник к тезису. Проверить, можно ли отличить измерение от мнения.",
+  "observation": "Одна синяя обложка с волной на ровном бледно-розовом фоне. Сверху маленькое название архива, под выпуском короткая подпись.",
+  "hypothesis": "Сохрани номер серии в детальной странице. Сопоставь с парой 05.30.",
+  "entry": {
+   "type": "H1",
+   "text": "Issues"
+  },
+  "capture": {
+   "d0": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 8,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       478,
+       158,
+       962,
+       742
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       590,
+       440,
+       850,
+       461
+      ],
+      "kind": "svg"
+     }
+    ]
+   },
+   "d1": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 8,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       478,
+       160,
+       962,
+       744
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       592,
+       18,
+       848,
+       39
+      ],
+      "kind": "svg"
+     }
+    ]
+   },
+   "d2": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 8,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       478,
+       158,
+       962,
+       742
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       592,
+       18,
+       848,
+       39
+      ],
+      "kind": "svg"
+     }
+    ],
+    "focus": "A"
+   },
+   "m0": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 5,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       60,
+       259,
+       330,
+       585
+      ],
+      "kind": "IMG"
+     }
+    ]
+   },
+   "m1": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 5,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       60,
+       259,
+       330,
+       585
+      ],
+      "kind": "IMG"
+     }
+    ]
+   },
+   "m2": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 5,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       60,
+       259,
+       330,
+       585
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "A"
+   },
+   "motion": {
+    "normal": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "reduced": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "filmstripDelta": {
+   "normal": [
+    2.45,
+    0.61,
+    47.6
+   ],
+   "reduced": [
+    0.0,
+    21.16,
+    52.74
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    35,
+    0
+   ],
+   "images": 378,
+   "alt": 378,
+   "forms": 0,
+   "links": 384,
+   "buttons": 5
+  },
+  "tonalGrid": [
+   238,
+   186,
+   238,
+   239,
+   119,
+   239,
+   237,
+   194,
+   238
+  ],
+  "transfer": "Сохрани номер серии в детальной странице",
+  "limit": "Возврат ведёт в начало ленты",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.siteinspire.com/website/13639-the-surfers-journal-archives",
+   "dimensions": [
+    384,
+    240
+   ]
+  }
+ },
+ {
+  "id": "05.30",
+  "section": "Медиа и данные",
+  "module": "Архив, автор и навигация",
+  "cohort": "Контроль",
+  "name": "Plaster Magazine",
+  "domain": "plastermagazine.com",
+  "url": "https://plastermagazine.com/",
+  "source": "Siteinspire",
+  "sourceUrl": "https://www.siteinspire.com/website/11917-plaster-magazine",
+  "listing": "https://www.siteinspire.com/websites/category/magazines",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2024-01-02",
+  "dateYear": "2024",
+  "question": "Как вернуться в выбранную серию после прочтения интервью?",
+  "compare": "05.29",
+  "variable": "обратный переход в серию",
+  "task": "Пересказать тезис и показать его основание.",
+  "experiment": "Перенести источник к тезису. Проверить, можно ли отличить измерение от мнения.",
+  "observation": "Снимок человека с поднятыми руками занимает ширину страницы. Поверх него вверху мелкий знак, внизу белый заголовок на чёрной полосе.",
+  "hypothesis": "Сохрани номер серии в детальной странице. Сопоставь с парой 05.29.",
+  "entry": {
+   "type": "H1",
+   "text": "Whatever happened to bad taste? Our top shows this week Am I looking at art wrong? Eddy F…"
+  },
+  "capture": {
+   "d0": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 3,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       665,
+       12,
+       775,
+       35
+      ],
+      "kind": "IMG"
+     }
+    ]
+   },
+   "d1": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": 0,
+    "controls": 12,
+    "headers": [
+     {
+      "box": [
+       72,
+       730,
+       1368,
+       802
+      ],
+      "px": 72
+     },
+     {
+      "box": [
+       1384,
+       730,
+       1440,
+       802
+      ],
+      "px": 72
+     },
+     {
+      "box": [
+       0,
+       658,
+       56,
+       802
+      ],
+      "px": 72
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       64,
+       0,
+       1376,
+       810
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       1376,
+       0,
+       1440,
+       810
+      ],
+      "kind": "IMG"
+     }
+    ]
+   },
+   "d2": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": 0,
+    "controls": 12,
+    "headers": [
+     {
+      "box": [
+       72,
+       730,
+       1368,
+       802
+      ],
+      "px": 72
+     },
+     {
+      "box": [
+       1384,
+       730,
+       1440,
+       802
+      ],
+      "px": 72
+     },
+     {
+      "box": [
+       0,
+       658,
+       56,
+       802
+      ],
+      "px": 72
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       64,
+       0,
+       1376,
+       810
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       1376,
+       0,
+       1440,
+       810
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "A"
+   },
+   "m0": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 3,
+    "headers": [
+     {
+      "box": [
+       0,
+       553,
+       31,
+       697
+      ],
+      "px": 48
+     },
+     {
+      "box": [
+       63,
+       601,
+       390,
+       697
+      ],
+      "px": 48
+     },
+     {
+      "box": [
+       0,
+       786,
+       390,
+       816
+      ],
+      "px": 30
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       0,
+       46,
+       47,
+       713
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       140,
+       12,
+       250,
+       35
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "A"
+   },
+   "m1": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 793,
+    "overflow": 0,
+    "controls": 6,
+    "headers": [
+     {
+      "box": [
+       0,
+       507,
+       20,
+       651
+      ],
+      "px": 48
+     },
+     {
+      "box": [
+       52,
+       555,
+       390,
+       651
+      ],
+      "px": 48
+     },
+     {
+      "box": [
+       0,
+       0,
+       390,
+       23
+      ],
+      "px": 30
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       0,
+       0,
+       36,
+       667
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "A"
+   },
+   "m2": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 793,
+    "overflow": 0,
+    "controls": 6,
+    "headers": [
+     {
+      "box": [
+       0,
+       507,
+       20,
+       651
+      ],
+      "px": 48
+     },
+     {
+      "box": [
+       52,
+       555,
+       390,
+       651
+      ],
+      "px": 48
+     },
+     {
+      "box": [
+       0,
+       0,
+       390,
+       23
+      ],
+      "px": 30
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       0,
+       0,
+       36,
+       667
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "A"
+   },
+   "motion": {
+    "normal": [
+     [
+      480,
+      1
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ]
+    ],
+    "reduced": [
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ]
+    ]
+   }
+  },
+  "filmstripDelta": {
+   "normal": [
+    2.46,
+    0.13,
+    0.15
+   ],
+   "reduced": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    14,
+    50,
+    52
+   ],
+   "images": 210,
+   "alt": 33,
+   "forms": 1,
+   "links": 174,
+   "buttons": 11
+  },
+  "tonalGrid": [
+   193,
+   183,
+   211,
+   118,
+   111,
+   107,
+   52,
+   57,
+   60
+  ],
+  "transfer": "Сохрани номер серии в детальной странице",
+  "limit": "Возврат ведёт в начало ленты",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.siteinspire.com/website/11917-plaster-magazine",
+   "dimensions": [
+    384,
+    240
+   ]
+  }
+ },
+ {
+  "id": "06.09",
+  "section": "Музеи и события",
+  "module": "Музей и визит",
+  "cohort": "Контроль",
+  "name": "Cooper Hewitt",
+  "domain": "cooperhewitt.org",
+  "url": "https://www.cooperhewitt.org/",
+  "source": "Официальный сайт",
+  "sourceUrl": "",
+  "listing": "",
+  "basis": "Продукт",
+  "label": "Прямой выбор для практики",
+  "date": "",
+  "dateYear": "",
+  "question": "Как из карточки предмета перейти к другому объекту из того же материала?",
+  "compare": "06.10",
+  "variable": "навигация по автору",
+  "task": "Выбрать объект или событие и вернуться к списку.",
+  "experiment": "Проверить на телефоне, сохранились ли дата, фильтр, позиция и обратный путь.",
+  "hypothesis": "Оставь материал или автора как соседний путь. Сопоставь с парой 06.10.",
+  "observation": "Навигация в чёрной полосе над фотографией фасада с наложенными подписями. На телефоне видны ещё две главы с другими изображениями.",
+  "entry": {
+   "type": "H1",
+   "text": "Welcome to Cooper Hewitt Plan Your Visit “Design Across Time” “Frederic Church in Jamaica…"
+  },
+  "capture": {},
+  "filmstripDelta": {
+   "normal": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduced": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    8,
+    0,
+    0
+   ],
+   "images": 16,
+   "alt": 14,
+   "forms": 2,
+   "links": 127,
+   "buttons": 1
+  },
+  "region": {
+   "kind": "снимок страницы",
+   "url": "https://www.cooperhewitt.org/",
+   "dimensions": [
+    1440,
+    900
+   ],
+   "widths": [
+    1440,
+    390
+   ],
+   "notice": "Есть снимок предыдущего открытия. При повторной загрузке нет данных."
+  },
+  "tonalGrid": [
+   57,
+   57,
+   58,
+   130,
+   126,
+   140,
+   128,
+   130,
+   139
+  ],
+  "transfer": "Оставь материал или автора как соседний путь",
+  "limit": "Кураторство ошибочно принимают за авторство",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "06.10",
+  "section": "Музеи и события",
+  "module": "Музей и визит",
+  "cohort": "Контроль",
+  "name": "Josef & Anni Albers Foundation",
+  "domain": "albersfoundation.org",
+  "url": "https://www.albersfoundation.org/",
+  "source": "Siteinspire",
+  "sourceUrl": "https://www.siteinspire.com/website/13660-josef-and-anni-albers-foundation",
+  "listing": "https://www.siteinspire.com/websites/category/culture",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2026-11-10",
+  "dateYear": "2026",
+  "question": "Как различаются работы двух авторов внутри общей истории?",
+  "compare": "06.09",
+  "variable": "навигация по автору",
+  "task": "Выбрать объект или событие и вернуться к списку.",
+  "experiment": "Проверить на телефоне, сохранились ли дата, фильтр, позиция и обратный путь.",
+  "observation": "Под фразой с засечками у левого края помещены две работы. Квадратное изображение соседствует с высокой полосатой тканью, у каждого своя подпись.",
+  "hypothesis": "Оставь материал или автора как соседний путь. Сопоставь с парой 06.09.",
+  "entry": {
+   "type": "H1",
+   "text": "Josef & Anni Albers Foundation"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    10,
+    21
+   ],
+   "images": 35,
+   "alt": 0,
+   "forms": 3,
+   "links": 132,
+   "buttons": 20
+  },
+  "tonalGrid": [
+   246,
+   251,
+   254,
+   246,
+   239,
+   242,
+   243,
+   227,
+   223
+  ],
+  "transfer": "Оставь материал или автора как соседний путь",
+  "limit": "Кураторство ошибочно принимают за авторство",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.siteinspire.com/website/13660-josef-and-anni-albers-foundation",
+   "dimensions": [
+    384,
+    240
+   ]
+  }
+ },
+ {
+  "id": "06.19",
+  "section": "Музеи и события",
+  "module": "Цифровые коллекции",
+  "cohort": "Контроль",
+  "name": "Rhythm Dialogues",
+  "domain": "rhythmdialogues.ca",
+  "url": "https://rhythmdialogues.ca/",
+  "source": "Siteinspire",
+  "sourceUrl": "https://www.siteinspire.com/website/13385-rhythm-dialogues",
+  "listing": "https://www.siteinspire.com/websites/category/culture",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2026-03-27",
+  "dateYear": "2026",
+  "question": "Каким способом посетитель возвращается к началу диалога?",
+  "compare": "06.20",
+  "variable": "выбор точки входа в коллекцию",
+  "task": "Выбрать объект или событие и вернуться к списку.",
+  "experiment": "Проверить на телефоне, сохранились ли дата, фильтр, позиция и обратный путь.",
+  "observation": "Синий кадр с фигурами фланкирован жёлтой полосой слева и лиловым полем справа. Маленькое меню размещено на цветной полосе.",
+  "hypothesis": "Оставь поиск по памяти о форме. Сопоставь с парой 06.20.",
+  "entry": {
+   "type": "H1",
+   "text": "Rhythm Dialogues"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    4,
+    3
+   ],
+   "images": 0,
+   "alt": 0,
+   "forms": 1,
+   "links": 4,
+   "buttons": 3
+  },
+  "tonalGrid": [
+   140,
+   55,
+   117,
+   140,
+   64,
+   117,
+   137,
+   36,
+   117
+  ],
+  "transfer": "Оставь поиск по памяти о форме",
+  "limit": "Одинаковые обложки без подписи неотличимы",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.siteinspire.com/website/13385-rhythm-dialogues",
+   "dimensions": [
+    384,
+    240
+   ]
+  }
+ },
+ {
+  "id": "06.20",
+  "section": "Музеи и события",
+  "module": "Цифровые коллекции",
+  "cohort": "Контроль",
+  "name": "DISC™ Archive",
+  "domain": "discarchive.art",
+  "url": "https://discarchive.art/",
+  "source": "CSS Winner",
+  "sourceUrl": "https://www.csswinner.com/details/disc-archive/19636",
+  "listing": "https://www.csswinner.com/winners",
+  "basis": "Премия",
+  "label": "Сайт дня",
+  "date": "17 Dec 2026",
+  "dateYear": "2026",
+  "question": "Что сохраняется от физической коллекции дисков при поиске по названию?",
+  "compare": "06.19",
+  "variable": "выбор точки входа в коллекцию",
+  "task": "Выбрать объект или событие и вернуться к списку.",
+  "experiment": "Проверить на телефоне, сохранились ли дата, фильтр, позиция и обратный путь.",
+  "observation": "Прозрачные коробки дисков идут дугой с изменением ракурса. Нижняя строка выделяет название текущего диска белым по чёрному.",
+  "hypothesis": "Оставь поиск по памяти о форме. Сопоставь с парой 06.19.",
+  "entry": {
+   "type": "H1",
+   "text": "DISC™ — Interactive 3D CD Archive"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    0,
+    0
+   ],
+   "images": 0,
+   "alt": 0,
+   "forms": 0,
+   "links": 0,
+   "buttons": 0
+  },
+  "tonalGrid": [
+   35,
+   45,
+   16,
+   40,
+   113,
+   49,
+   28,
+   23,
+   62
+  ],
+  "transfer": "Оставь поиск по памяти о форме",
+  "limit": "Одинаковые обложки без подписи неотличимы",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.csswinner.com/details/disc-archive/19636",
+   "dimensions": [
+    1100,
+    770
+   ]
+  }
+ },
+ {
+  "id": "06.29",
+  "section": "Музеи и события",
+  "module": "Событие и время",
+  "cohort": "Контроль",
+  "name": "MassiveMusic",
+  "domain": "massivemusic.com",
+  "url": "https://massivemusic.com/",
+  "source": "Lapa Ninja",
+  "sourceUrl": "https://www.lapa.ninja/post/massivemusic-2/",
+  "listing": "https://www.lapa.ninja/category/music/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "",
+  "dateYear": "",
+  "question": "Что объясняет работу со звуком в браузере с выключенным аудио?",
+  "compare": "06.30",
+  "variable": "доступность содержания без аудио",
+  "task": "Выбрать объект или событие и вернуться к списку.",
+  "experiment": "Проверить на телефоне, сохранились ли дата, фильтр, позиция и обратный путь.",
+  "observation": "Частые оранжевые и синие линии складываются в волны над белой надписью. В следующей секции те же цвета переносятся на буквы.",
+  "hypothesis": "Оцени афишу при выключенном звуке. Сопоставь с парой 06.30.",
+  "entry": {
+   "type": "H1",
+   "text": "New dimensions in sound"
+  },
+  "capture": {
+   "d0": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 1,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       0,
+       0,
+       1440,
+       640
+      ],
+      "kind": "IMG"
+     }
+    ]
+   },
+   "d1": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 1,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       0,
+       0,
+       1440,
+       640
+      ],
+      "kind": "IMG"
+     }
+    ]
+   },
+   "d2": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 1,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       0,
+       0,
+       1440,
+       640
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "BUTTON"
+   },
+   "m0": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 3,
+    "headers": [
+     {
+      "box": [
+       16,
+       588,
+       374,
+       672
+      ],
+      "px": 28
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       0,
+       0,
+       390,
+       300
+      ],
+      "kind": "IMG"
+     }
+    ]
+   },
+   "m1": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 3,
+    "headers": [
+     {
+      "box": [
+       16,
+       588,
+       374,
+       672
+      ],
+      "px": 28
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       0,
+       0,
+       390,
+       300
+      ],
+      "kind": "IMG"
+     }
+    ]
+   },
+   "m2": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 3,
+    "headers": [
+     {
+      "box": [
+       16,
+       588,
+       374,
+       672
+      ],
+      "px": 28
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       0,
+       0,
+       390,
+       300
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "BUTTON"
+   },
+   "motion": {
+    "normal": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "reduced": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "filmstripDelta": {
+   "normal": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduced": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    4,
+    0
+   ],
+   "images": 53,
+   "alt": 52,
+   "forms": 1,
+   "links": 104,
+   "buttons": 12
+  },
+  "tonalGrid": [
+   122,
+   135,
+   118,
+   203,
+   217,
+   215,
+   130,
+   121,
+   121
+  ],
+  "transfer": "Оцени афишу при выключенном звуке",
+  "limit": "Обложке не хватает названия",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.lapa.ninja/post/massivemusic-2/",
+   "dimensions": [
+    756,
+    1000
+   ]
+  }
+ },
+ {
+  "id": "06.30",
+  "section": "Музеи и события",
+  "module": "Событие и время",
+  "cohort": "Контроль",
+  "name": "GASS Records",
+  "domain": "gass.zone",
+  "url": "https://www.gass.zone/",
+  "source": "Httpster",
+  "sourceUrl": "https://httpster.net/website/gass-records/",
+  "listing": "https://httpster.net/type/music/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2023-03-10",
+  "dateYear": "2023",
+  "question": "Как устроен выбор релиза, если пользователь помнит только обложку?",
+  "compare": "06.29",
+  "variable": "доступность содержания без аудио",
+  "task": "Выбрать объект или событие и вернуться к списку.",
+  "experiment": "Проверить на телефоне, сохранились ли дата, фильтр, позиция и обратный путь.",
+  "observation": "Знак GASS расположен слева на красном поле. Справа оптическая чёрно-белая решётка. Ниже начинаются полосы разных релизов.",
+  "hypothesis": "Оцени афишу при выключенном звуке. Сопоставь с парой 06.29.",
+  "entry": {
+   "type": "title",
+   "text": "GASS Records"
+  },
+  "capture": {
+   "d0": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 0,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       16,
+       578,
+       703,
+       900
+      ],
+      "kind": "svg"
+     },
+     {
+      "box": [
+       16,
+       340,
+       102,
+       392
+      ],
+      "kind": "svg"
+     }
+    ]
+   },
+   "d1": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": 0,
+    "controls": 10,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       16,
+       0,
+       703,
+       56
+      ],
+      "kind": "svg"
+     },
+     {
+      "box": [
+       1330,
+       122,
+       1440,
+       434
+      ],
+      "kind": "IMG"
+     }
+    ]
+   },
+   "d2": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": 0,
+    "controls": 12,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       1330,
+       122,
+       1440,
+       434
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       1330,
+       312,
+       1440,
+       504
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "A"
+   },
+   "m0": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 6,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       16,
+       17,
+       178,
+       115
+      ],
+      "kind": "svg"
+     },
+     {
+      "box": [
+       16,
+       183,
+       100,
+       234
+      ],
+      "kind": "svg"
+     }
+    ]
+   },
+   "m1": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 587,
+    "overflow": 0,
+    "controls": 5,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       16,
+       54,
+       100,
+       105
+      ],
+      "kind": "svg"
+     },
+     {
+      "box": [
+       360,
+       68,
+       390,
+       152
+      ],
+      "kind": "IMG"
+     }
+    ]
+   },
+   "m2": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 6,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       16,
+       16,
+       178,
+       114
+      ],
+      "kind": "svg"
+     },
+     {
+      "box": [
+       16,
+       4,
+       100,
+       55
+      ],
+      "kind": "svg"
+     }
+    ],
+    "focus": "A"
+   },
+   "motion": {
+    "normal": [
+     [
+      480,
+      22
+     ],
+     [
+      480,
+      22
+     ],
+     [
+      480,
+      22
+     ],
+     [
+      480,
+      22
+     ]
+    ],
+    "reduced": [
+     [
+      0,
+      22
+     ],
+     [
+      480,
+      22
+     ],
+     [
+      480,
+      22
+     ],
+     [
+      480,
+      22
+     ]
+    ]
+   }
+  },
+  "filmstripDelta": {
+   "normal": [
+    35.21,
+    32.25,
+    30.82
+   ],
+   "reduced": [
+    35.15,
+    32.06,
+    32.92
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    0,
+    0,
+    0
+   ],
+   "images": 4,
+   "alt": 4,
+   "forms": 0,
+   "links": 8,
+   "buttons": 1
+  },
+  "tonalGrid": [
+   67,
+   100,
+   146,
+   87,
+   103,
+   111,
+   65,
+   71,
+   65
+  ],
+  "transfer": "Оцени афишу при выключенном звуке",
+  "limit": "Обложке не хватает названия",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://httpster.net/website/gass-records/",
+   "dimensions": [
+    600,
+    374
+   ]
+  }
+ },
+ {
+  "id": "07.09",
+  "section": "Здоровье и знания",
+  "module": "Помощь и общественные услуги",
+  "cohort": "Контроль",
+  "name": "WWF",
+  "domain": "worldwildlife.org",
+  "url": "https://www.worldwildlife.org/",
+  "source": "Официальный сайт",
+  "sourceUrl": "",
+  "listing": "",
+  "basis": "Продукт",
+  "label": "Прямой выбор для практики",
+  "date": "",
+  "dateYear": "",
+  "question": "Как иллюстрация конкретного вида связана с действием по его сохранению?",
+  "compare": "07.10",
+  "variable": "прямая связь призыва с целью",
+  "task": "Понять, кому адресован материал и где его ограничения.",
+  "experiment": "Проверить путь при увеличении текста до 200%. Записать, где теряется оговорка.",
+  "hypothesis": "Покажи адресата конкретной поддержки. Сопоставь с парой 07.10.",
+  "observation": "",
+  "entry": {
+   "type": "title",
+   "text": "WWF | (WWF) Endangered Species Conservation"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "transfer": "Покажи адресата конкретной поддержки",
+  "limit": "Сильная эмоция скрывает способ участия",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "текст страницы",
+   "url": "https://www.worldwildlife.org/"
+  }
+ },
+ {
+  "id": "07.10",
+  "section": "Здоровье и знания",
+  "module": "Помощь и общественные услуги",
+  "cohort": "Контроль",
+  "name": "Movember Australia",
+  "domain": "movember.com",
+  "url": "https://movember.com/",
+  "source": "Httpster",
+  "sourceUrl": "https://httpster.net/website/movember-australia/",
+  "listing": "https://httpster.net/type/fundraising/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2012-01-22",
+  "dateYear": "2012",
+  "question": "Чем различаются приглашения участвовать самому и поддержать знакомого?",
+  "compare": "07.09",
+  "variable": "прямая связь призыва с целью",
+  "task": "Понять, кому адресован материал и где его ограничения.",
+  "experiment": "Проверить путь при увеличении текста до 200%. Записать, где теряется оговорка.",
+  "observation": "Под табличной навигацией на сером фоне показаны штамп и рукописная стрелка. Справа три горизонтальных действия, внизу полоса иллюстраций.",
+  "hypothesis": "Покажи адресата конкретной поддержки. Сопоставь с парой 07.09.",
+  "entry": {
+   "type": "H1",
+   "text": "Thank you for changing the face of men's health in 2026"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    8,
+    5
+   ],
+   "images": 42,
+   "alt": 39,
+   "forms": 1,
+   "links": 72,
+   "buttons": 27
+  },
+  "tonalGrid": [
+   198,
+   210,
+   191,
+   184,
+   163,
+   153,
+   178,
+   181,
+   179
+  ],
+  "transfer": "Покажи адресата конкретной поддержки",
+  "limit": "Сильная эмоция скрывает способ участия",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://httpster.net/website/movember-australia/",
+   "dimensions": [
+    600,
+    374
+   ]
+  }
+ },
+ {
+  "id": "07.19",
+  "section": "Здоровье и знания",
+  "module": "Уязвимый пользователь",
+  "cohort": "Контроль",
+  "name": "Daylight Health",
+  "domain": "daylight-health.com",
+  "url": "https://www.daylight-health.com/",
+  "source": "Lapa Ninja",
+  "sourceUrl": "https://www.lapa.ninja/post/daylight-health/",
+  "listing": "https://www.lapa.ninja/category/health-fitness/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "",
+  "dateYear": "",
+  "question": "Где человек может понять, кому адресована услуга и как обратиться?",
+  "compare": "07.20",
+  "variable": "доступ к личной поддержке",
+  "task": "Понять, кому адресован материал и где его ограничения.",
+  "experiment": "Проверить путь при увеличении текста до 200%. Записать, где теряется оговорка.",
+  "observation": "Горизонтальная лента семейных фотографий отделяет белое меню от названия Daylight и пояснения на жёлтом фоне.",
+  "hypothesis": "Отдели справку от пути к специалисту. Сопоставь с парой 07.20.",
+  "entry": {
+   "type": "H1",
+   "text": "Have More Good Days"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    6,
+    0
+   ],
+   "images": 56,
+   "alt": 6,
+   "forms": 1,
+   "links": 19,
+   "buttons": 0
+  },
+  "tonalGrid": [
+   198,
+   204,
+   199,
+   188,
+   192,
+   195,
+   197,
+   202,
+   212
+  ],
+  "transfer": "Отдели справку от пути к специалисту",
+  "limit": "Личная информация раскрывается зря",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.lapa.ninja/post/daylight-health/",
+   "dimensions": [
+    756,
+    1000
+   ]
+  }
+ },
+ {
+  "id": "07.20",
+  "section": "Здоровье и знания",
+  "module": "Уязвимый пользователь",
+  "cohort": "Контроль",
+  "name": "Swehl",
+  "domain": "swehl.com",
+  "url": "https://swehl.com/",
+  "source": "Lapa Ninja",
+  "sourceUrl": "https://www.lapa.ninja/post/swehl/",
+  "listing": "https://www.lapa.ninja/category/health-fitness/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "",
+  "dateYear": "",
+  "question": "Как чувствительная тема поддержана фотографиями и спокойной микрокопией?",
+  "compare": "07.19",
+  "variable": "доступ к личной поддержке",
+  "task": "Понять, кому адресован материал и где его ограничения.",
+  "experiment": "Проверить путь при увеличении текста до 200%. Записать, где теряется оговорка.",
+  "observation": "Молокоотсос показан в руках. Жёлтая строка на фотографии и две кнопки по центру сменяются розовым поясом над голубым разделом.",
+  "hypothesis": "Отдели справку от пути к специалисту. Сопоставь с парой 07.19.",
+  "entry": {
+   "type": "H1",
+   "text": "BREASTFEEDING TOOLS MADE FOR THIS CENTURY BREASTFEEDING TOOLS MADE FOR THIS CENTURY."
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    2,
+    3,
+    0
+   ],
+   "images": 43,
+   "alt": 43,
+   "forms": 0,
+   "links": 54,
+   "buttons": 12
+  },
+  "tonalGrid": [
+   161,
+   170,
+   166,
+   186,
+   189,
+   194,
+   190,
+   196,
+   197
+  ],
+  "transfer": "Отдели справку от пути к специалисту",
+  "limit": "Личная информация раскрывается зря",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.lapa.ninja/post/swehl/",
+   "dimensions": [
+    756,
+    1000
+   ]
+  }
+ },
+ {
+  "id": "07.29",
+  "section": "Здоровье и знания",
+  "module": "Учёба и знания",
+  "cohort": "Контроль",
+  "name": "Material Archiv",
+  "domain": "materialarchiv.ch",
+  "url": "https://materialarchiv.ch/",
+  "source": "Httpster",
+  "sourceUrl": "https://httpster.net/website/material-archive/",
+  "listing": "https://httpster.net/type/education/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2020-09-24",
+  "dateYear": "2020",
+  "question": "По каким признакам человек без специальной подготовки найдёт материал по фактуре?",
+  "compare": "07.30",
+  "variable": "поиск по признаку материала",
+  "task": "Понять, кому адресован материал и где его ограничения.",
+  "experiment": "Проверить путь при увеличении текста до 200%. Записать, где теряется оговорка.",
+  "observation": "Плотная сетка цветных образцов на чёрном поле. У каждой фактуры свой квадрат и маленькая строка под ним.",
+  "hypothesis": "Сделай материал отдельной точкой входа. Сопоставь с парой 07.30.",
+  "entry": {
+   "type": "title",
+   "text": "Material-Archiv"
+  },
+  "capture": {
+   "m1": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 793,
+    "overflow": 0,
+    "controls": 12,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       15,
+       8,
+       85,
+       38
+      ],
+      "kind": "IMG"
+     }
+    ]
+   },
+   "m2": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 793,
+    "overflow": 0,
+    "controls": 12,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       15,
+       8,
+       85,
+       38
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "A"
+   }
+  },
+  "filmstripDelta": {
+   "normal": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduced": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    0,
+    0,
+    0
+   ],
+   "images": 0,
+   "alt": 0,
+   "forms": 0,
+   "links": 1,
+   "buttons": 0
+  },
+  "tonalGrid": [
+   108,
+   123,
+   117,
+   71,
+   61,
+   93,
+   107,
+   99,
+   105
+  ],
+  "transfer": "Сделай материал отдельной точкой входа",
+  "limit": "Термин неизвестен начинающему",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://httpster.net/website/material-archive/",
+   "dimensions": [
+    600,
+    374
+   ]
+  }
+ },
+ {
+  "id": "07.30",
+  "section": "Здоровье и знания",
+  "module": "Учёба и знания",
+  "cohort": "Контроль",
+  "name": "RISD Museum",
+  "domain": "risdmuseum.org",
+  "url": "https://risdmuseum.org/",
+  "source": "Httpster",
+  "sourceUrl": "https://httpster.net/website/risd-museum/",
+  "listing": "https://httpster.net/type/education/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2020-04-06",
+  "dateYear": "2020",
+  "question": "Можно ли от экспоната перейти к способу его изготовления?",
+  "compare": "07.29",
+  "variable": "поиск по признаку материала",
+  "task": "Понять, кому адресован материал и где его ограничения.",
+  "experiment": "Проверить путь при увеличении текста до 200%. Записать, где теряется оговорка.",
+  "observation": "Фотография здания со двора на всю ширину. В левом нижнем углу крупная белая надпись, по низу идёт мелкое меню.",
+  "hypothesis": "Сделай материал отдельной точкой входа. Сопоставь с парой 07.29.",
+  "entry": {
+   "type": "H1",
+   "text": "Come curious, leave inspired."
+  },
+  "capture": {
+   "d0": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 360,
+    "controls": 11,
+    "headers": [
+     {
+      "box": [
+       48,
+       286,
+       1408,
+       338
+      ],
+      "px": 42
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       48,
+       66,
+       298,
+       158
+      ],
+      "kind": "IMG"
+     }
+    ]
+   },
+   "d1": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": 360,
+    "controls": 6,
+    "headers": [
+     {
+      "box": [
+       890,
+       749,
+       1213,
+       784
+      ],
+      "px": 28
+     },
+     {
+      "box": [
+       243,
+       517,
+       366,
+       542
+      ],
+      "px": 16
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       243,
+       622,
+       858,
+       900
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       1336,
+       14,
+       1392,
+       70
+      ],
+      "kind": "IMG"
+     }
+    ]
+   },
+   "d2": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 360,
+    "controls": 12,
+    "headers": [
+     {
+      "box": [
+       48,
+       310,
+       1408,
+       362
+      ],
+      "px": 42
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       48,
+       90,
+       298,
+       182
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       1336,
+       14,
+       1392,
+       70
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "A"
+   },
+   "m0": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 5,
+    "headers": [
+     {
+      "box": [
+       49,
+       699,
+       341,
+       727
+      ],
+      "px": 24
+     },
+     {
+      "box": [
+       49,
+       387,
+       172,
+       412
+      ],
+      "px": 16
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       24,
+       144,
+       239,
+       223
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "A"
+   },
+   "m1": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 793,
+    "overflow": 0,
+    "controls": 6,
+    "headers": [
+     {
+      "box": [
+       49,
+       341,
+       341,
+       370
+      ],
+      "px": 24
+     },
+     {
+      "box": [
+       49,
+       753,
+       341,
+       781
+      ],
+      "px": 24
+     }
+    ],
+    "media": [],
+    "focus": "A"
+   },
+   "m2": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 793,
+    "overflow": 0,
+    "controls": 6,
+    "headers": [
+     {
+      "box": [
+       49,
+       317,
+       341,
+       346
+      ],
+      "px": 24
+     },
+     {
+      "box": [
+       49,
+       729,
+       341,
+       757
+      ],
+      "px": 24
+     }
+    ],
+    "media": [],
+    "focus": "BUTTON"
+   },
+   "motion": {
+    "normal": [
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ]
+    ],
+    "reduced": [
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ]
+    ]
+   }
+  },
+  "filmstripDelta": {
+   "normal": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduced": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    10,
+    9
+   ],
+   "images": 47,
+   "alt": 37,
+   "forms": 2,
+   "links": 107,
+   "buttons": 38
+  },
+  "tonalGrid": [
+   156,
+   196,
+   166,
+   148,
+   131,
+   167,
+   114,
+   110,
+   133
+  ],
+  "transfer": "Сделай материал отдельной точкой входа",
+  "limit": "Термин неизвестен начинающему",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://httpster.net/website/risd-museum/",
+   "dimensions": [
+    600,
+    374
+   ]
+  }
+ },
+ {
+  "id": "08.09",
+  "section": "Места и еда",
+  "module": "Путь гостя",
+  "cohort": "Контроль",
+  "name": "Mason & Fifth",
+  "domain": "mason-fifth.com",
+  "url": "https://mason-fifth.com/",
+  "source": "Siteinspire",
+  "sourceUrl": "https://www.siteinspire.com/website/13328-mason-and-fifth",
+  "listing": "https://www.siteinspire.com/websites/category/travel",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2025-10-06",
+  "dateYear": "2025",
+  "question": "Как срок проживания влияет на предложенный тип жилья?",
+  "compare": "08.10",
+  "variable": "маркировка цели сайта",
+  "task": "Представить место и сделать практический выбор.",
+  "experiment": "Поменять порядок общего и крупного плана. Зафиксировать, меняется ли понимание места.",
+  "observation": "На фоне кровати человек закрывает лицо журналом. Надпись поверх рук, а маленькое светлое действие внизу на ткани.",
+  "hypothesis": "Уточни роль владельца страницы до действия. Сопоставь с парой 08.10.",
+  "entry": {
+   "type": "H1",
+   "text": "Mason & Fifth"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    7,
+    0
+   ],
+   "images": 23,
+   "alt": 3,
+   "forms": 6,
+   "links": 52,
+   "buttons": 29
+  },
+  "tonalGrid": [
+   198,
+   140,
+   125,
+   161,
+   120,
+   122,
+   144,
+   130,
+   114
+  ],
+  "transfer": "Уточни роль владельца страницы до действия",
+  "limit": "Портфолио выглядит как бронирование",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.siteinspire.com/website/13328-mason-and-fifth",
+   "dimensions": [
+    384,
+    240
+   ]
+  }
+ },
+ {
+  "id": "08.10",
+  "section": "Места и еда",
+  "module": "Путь гостя",
+  "cohort": "Контроль",
+  "name": "Kobu",
+  "domain": "kobu.co",
+  "url": "https://kobu.co/",
+  "source": "Siteinspire",
+  "sourceUrl": "https://www.siteinspire.com/website/11307-kobu",
+  "listing": "https://www.siteinspire.com/websites/category/travel",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2022-12-21",
+  "dateYear": "2022",
+  "question": "Как отличить портфолио создателей гостиничного бренда от страницы бронирования?",
+  "compare": "08.09",
+  "variable": "маркировка цели сайта",
+  "task": "Представить место и сделать практический выбор.",
+  "experiment": "Поменять порядок общего и крупного плана. Зафиксировать, меняется ли понимание места.",
+  "observation": "Очень крупное имя KOBU над отделённым белой паузой панорамным кадром берега и бассейна. В верхней полосе повторён маленький знак.",
+  "hypothesis": "Уточни роль владельца страницы до действия. Сопоставь с парой 08.09.",
+  "entry": {
+   "type": "H1",
+   "text": "We are a creative studio specializing in commissioned photography for hospitality and hig…"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    6,
+    3
+   ],
+   "images": 19,
+   "alt": 19,
+   "forms": 0,
+   "links": 35,
+   "buttons": 3
+  },
+  "tonalGrid": [
+   145,
+   137,
+   169,
+   191,
+   174,
+   181,
+   126,
+   99,
+   95
+  ],
+  "transfer": "Уточни роль владельца страницы до действия",
+  "limit": "Портфолио выглядит как бронирование",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.siteinspire.com/website/11307-kobu",
+   "dimensions": [
+    384,
+    240
+   ]
+  }
+ },
+ {
+  "id": "08.19",
+  "section": "Места и еда",
+  "module": "Еда и движение рук",
+  "cohort": "Контроль",
+  "name": "Drink Mockly",
+  "domain": "drinkmockly.com",
+  "url": "https://drinkmockly.com/",
+  "source": "Siteinspire",
+  "sourceUrl": "https://www.siteinspire.com/website/13376-drink-mockly",
+  "listing": "https://www.siteinspire.com/websites/category/food-and-drink",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2026-03-29",
+  "dateYear": "2026",
+  "question": "Насколько однозначно понятен состав напитка по подаче упаковки?",
+  "compare": "08.20",
+  "variable": "читаемость этикетки",
+  "task": "Представить место и сделать практический выбор.",
+  "experiment": "Поменять порядок общего и крупного плана. Зафиксировать, меняется ли понимание места.",
+  "observation": "Две банки напитка и зубастая пасть показаны крупно. Фотография разделена на две части, текст помещён на размытую левую половину.",
+  "hypothesis": "Подбери ракурс с читаемой этикеткой. Сопоставь с парой 08.20.",
+  "entry": {
+   "type": "H1",
+   "text": "Non-alcoholic libations from new orleans."
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    2,
+    9,
+    12
+   ],
+   "images": 45,
+   "alt": 12,
+   "forms": 2,
+   "links": 70,
+   "buttons": 10
+  },
+  "tonalGrid": [
+   130,
+   134,
+   84,
+   123,
+   117,
+   114,
+   115,
+   93,
+   111
+  ],
+  "transfer": "Подбери ракурс с читаемой этикеткой",
+  "limit": "Блики закрывают состав",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.siteinspire.com/website/13376-drink-mockly",
+   "dimensions": [
+    384,
+    240
+   ]
+  }
+ },
+ {
+  "id": "08.20",
+  "section": "Места и еда",
+  "module": "Еда и движение рук",
+  "cohort": "Контроль",
+  "name": "The Balvenie",
+  "domain": "thebalvenie.com",
+  "url": "https://www.thebalvenie.com/",
+  "source": "Siteinspire",
+  "sourceUrl": "https://www.siteinspire.com/website/13215-the-balvenie",
+  "listing": "https://www.siteinspire.com/websites/category/food-and-drink",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2025-05-23",
+  "dateYear": "2025",
+  "question": "Где история производства помогает отличить два выпуска?",
+  "compare": "08.19",
+  "variable": "читаемость этикетки",
+  "task": "Представить место и сделать практический выбор.",
+  "experiment": "Поменять порядок общего и крупного плана. Зафиксировать, меняется ли понимание места.",
+  "observation": "Верхнюю часть выделяет светлая плашка с названием и тонким меню. Под ней рисованная долина, внизу заголовок про историю бренда.",
+  "hypothesis": "Подбери ракурс с читаемой этикеткой. Сопоставь с парой 08.19.",
+  "entry": {
+   "type": "title",
+   "text": "Single Malt Scotch Whisky Crafted in Speyside | The Balvenie"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    0,
+    0,
+    0
+   ],
+   "images": 0,
+   "alt": 0,
+   "forms": 1,
+   "links": 4,
+   "buttons": 1
+  },
+  "tonalGrid": [
+   233,
+   218,
+   233,
+   116,
+   129,
+   143,
+   104,
+   87,
+   97
+  ],
+  "transfer": "Подбери ракурс с читаемой этикеткой",
+  "limit": "Блики закрывают состав",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.siteinspire.com/website/13215-the-balvenie",
+   "dimensions": [
+    384,
+    240
+   ]
+  }
+ },
+ {
+  "id": "08.29",
+  "section": "Места и еда",
+  "module": "Архитектура и пространство",
+  "cohort": "Контроль",
+  "name": "DDA Architectes",
+  "domain": "dda-architectes.com",
+  "url": "https://dda-architectes.com/fr",
+  "source": "Siteinspire",
+  "sourceUrl": "https://www.siteinspire.com/website/13727-dda-architectes",
+  "listing": "https://www.siteinspire.com/websites/category/architecture",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2026-12-27",
+  "dateYear": "2026",
+  "question": "Что остаётся от системы подписей при просмотре альбомного фото на телефоне?",
+  "compare": "08.30",
+  "variable": "подпись на узком экране",
+  "task": "Представить место и сделать практический выбор.",
+  "experiment": "Поменять порядок общего и крупного плана. Зафиксировать, меняется ли понимание места.",
+  "observation": "Между наклонными чёрными заголовками в сетке текстов и малых снимков стоит большое плоское жёлтое поле.",
+  "hypothesis": "Привяжи подпись к нижней кромке. Сопоставь с парой 08.30.",
+  "entry": {
+   "type": "title",
+   "text": "Agence DDA - devaux.devaux architectes – Accueil"
+  },
+  "capture": {
+   "d0": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 4,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       14,
+       14,
+       1426,
+       841
+      ],
+      "kind": "VIDEO"
+     }
+    ]
+   },
+   "d1": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 4,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       14,
+       14,
+       1426,
+       841
+      ],
+      "kind": "VIDEO"
+     }
+    ]
+   },
+   "d2": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 4,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       14,
+       14,
+       1426,
+       841
+      ],
+      "kind": "VIDEO"
+     }
+    ],
+    "focus": "A"
+   },
+   "m0": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 7,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       13,
+       13,
+       377,
+       794
+      ],
+      "kind": "VIDEO"
+     }
+    ],
+    "focus": "A"
+   },
+   "m1": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 7,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       13,
+       13,
+       377,
+       794
+      ],
+      "kind": "VIDEO"
+     }
+    ],
+    "focus": "A"
+   },
+   "m2": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 7,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       13,
+       13,
+       377,
+       794
+      ],
+      "kind": "VIDEO"
+     }
+    ],
+    "focus": "BUTTON"
+   },
+   "motion": {
+    "normal": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "reduced": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "filmstripDelta": {
+   "normal": [
+    89.97,
+    15.76,
+    4.17
+   ],
+   "reduced": [
+    20.76,
+    5.14,
+    0.0
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    0,
+    0,
+    26
+   ],
+   "images": 24,
+   "alt": 24,
+   "forms": 2,
+   "links": 42,
+   "buttons": 2
+  },
+  "tonalGrid": [
+   230,
+   246,
+   243,
+   208,
+   232,
+   146,
+   193,
+   228,
+   193
+  ],
+  "transfer": "Привяжи подпись к нижней кромке",
+  "limit": "На телефоне её принимают за подпись следующего снимка",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.siteinspire.com/website/13727-dda-architectes",
+   "dimensions": [
+    384,
+    240
+   ]
+  }
+ },
+ {
+  "id": "08.30",
+  "section": "Места и еда",
+  "module": "Архитектура и пространство",
+  "cohort": "Контроль",
+  "name": "Reed Hilderbrand",
+  "domain": "reedhilderbrand.com",
+  "url": "https://www.reedhilderbrand.com/",
+  "source": "Siteinspire",
+  "sourceUrl": "https://www.siteinspire.com/website/13496-reed-hilderbrand",
+  "listing": "https://www.siteinspire.com/websites/category/architecture",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2026-08-17",
+  "dateYear": "2026",
+  "question": "По каким деталям видны сезон и масштаб ландшафтного проекта?",
+  "compare": "08.29",
+  "variable": "подпись на узком экране",
+  "task": "Представить место и сделать практический выбор.",
+  "experiment": "Поменять порядок общего и крупного плана. Зафиксировать, меняется ли понимание места.",
+  "observation": "В тёмном крупном плане зелени вырезана круглая область с другим масштабом листьев. Линия окружности переходит в тонкую выноску.",
+  "hypothesis": "Привяжи подпись к нижней кромке. Сопоставь с парой 08.29.",
+  "entry": {
+   "type": "H1",
+   "text": "Scenic Hudson’s Long Dock Park American Museum of Natural History’s Theodore Roosevelt Pa…"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    11,
+    11,
+    0
+   ],
+   "images": 11,
+   "alt": 11,
+   "forms": 0,
+   "links": 32,
+   "buttons": 1
+  },
+  "tonalGrid": [
+   33,
+   59,
+   28,
+   18,
+   39,
+   41,
+   46,
+   27,
+   26
+  ],
+  "transfer": "Привяжи подпись к нижней кромке",
+  "limit": "На телефоне её принимают за подпись следующего снимка",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.siteinspire.com/website/13496-reed-hilderbrand",
+   "dimensions": [
+    384,
+    240
+   ]
+  }
+ },
+ {
+  "id": "09.09",
+  "section": "Кириллица",
+  "module": "Русский язык в продукте",
+  "cohort": "Контроль",
+  "name": "Jume",
+  "domain": "jumeplatform.ru",
+  "url": "https://jumeplatform.ru/",
+  "source": "Tagline Awards",
+  "sourceUrl": "https://tagline.ru/spectr/cases/jume--ibp-platforma-novogo-pokoleniya/",
+  "listing": "https://tagline.ru/awards/winners/",
+  "basis": "Премия",
+  "label": "Лучший импортозамещающий сайт · Бронза",
+  "date": "2025",
+  "dateYear": "2025",
+  "question": "Какая экранная деталь помогает понять термин IBP русскоязычному руководителю?",
+  "compare": "09.10",
+  "variable": "объяснение профессионального термина",
+  "task": "Прочитать длинную русскую фразу и найти действие.",
+  "experiment": "Подставить более длинное реальное название, цену с единицей и дату. Проверить разрывы и ритм.",
+  "hypothesis": "Дай рядом с термином фрагмент интерфейса. Сопоставь с парой 09.10.",
+  "observation": "Две команды расположены над изображением панели с графиком. На телефоне команды занимают по строке, уведомление перекрывает часть панели.",
+  "entry": {
+   "type": "H1",
+   "text": "Jume IBP Platform"
+  },
+  "capture": {},
+  "filmstripDelta": {
+   "normal": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduced": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    12,
+    0
+   ],
+   "images": 47,
+   "alt": 0,
+   "forms": 1,
+   "links": 44,
+   "buttons": 2
+  },
+  "region": {
+   "kind": "снимок страницы",
+   "url": "https://jumeplatform.ru/",
+   "dimensions": [
+    1440,
+    900
+   ],
+   "widths": [
+    1440,
+    390
+   ],
+   "notice": "Есть снимок предыдущего открытия. При повторной загрузке нет данных.",
+   "case": "https://tagline.ru/spectr/cases/jume--ibp-platforma-novogo-pokoleniya/"
+  },
+  "tonalGrid": [
+   249,
+   238,
+   250,
+   237,
+   228,
+   240,
+   237,
+   251,
+   236
+  ],
+  "transfer": "Дай рядом с термином фрагмент интерфейса",
+  "limit": "Английское сокращение осталось без расшифровки",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "09.10",
+  "section": "Кириллица",
+  "module": "Русский язык в продукте",
+  "cohort": "Контроль",
+  "name": "red_mad_robot AI",
+  "domain": "redmadrobot.ai",
+  "url": "https://redmadrobot.ai/",
+  "source": "Tagline Awards",
+  "sourceUrl": "https://tagline.ru/redmadrobot/cases/sayt-kompanii-red-mad-robot-ai--vitrina-ai-ekspertizy/",
+  "listing": "https://tagline.ru/awards/winners/",
+  "basis": "Премия",
+  "label": "Лучший собственный сайт / приложение агентства · Бронза",
+  "date": "2025",
+  "dateYear": "2025",
+  "question": "Где заканчивается общая формулировка об ИИ и начинается конкретный результат клиента?",
+  "compare": "09.09",
+  "variable": "объяснение профессионального термина",
+  "task": "Прочитать длинную русскую фразу и найти действие.",
+  "experiment": "Подставить более длинное реальное название, цену с единицей и дату. Проверить разрывы и ритм.",
+  "hypothesis": "Дай рядом с термином фрагмент интерфейса. Сопоставь с парой 09.09.",
+  "observation": "Слева узкое меню. В центре верхней части крупный тезис на белом поле. Состояние на телефоне не загрузилось.",
+  "entry": {
+   "type": "H1",
+   "text": "Помогаем в AI-трансформации, используя наработки собственной R&D-лаборатории и глубокое п…"
+  },
+  "capture": {
+   "d0": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 12,
+    "headers": [
+     {
+      "box": [
+       622,
+       29,
+       1150,
+       179
+      ],
+      "px": 34
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       40,
+       37,
+       223,
+       57
+      ],
+      "kind": "svg"
+     }
+    ]
+   }
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    2,
+    0
+   ],
+   "images": 0,
+   "alt": 0,
+   "forms": 0,
+   "links": 35,
+   "buttons": 8
+  },
+  "region": {
+   "kind": "снимок страницы",
+   "url": "https://redmadrobot.ai/",
+   "dimensions": [
+    1440,
+    900
+   ],
+   "widths": [
+    1440
+   ],
+   "case": "https://tagline.ru/redmadrobot/cases/sayt-kompanii-red-mad-robot-ai--vitrina-ai-ekspertizy/"
+  },
+  "tonalGrid": [
+   250,
+   239,
+   249,
+   254,
+   255,
+   255,
+   254,
+   255,
+   253
+  ],
+  "transfer": "Дай рядом с термином фрагмент интерфейса",
+  "limit": "Английское сокращение осталось без расшифровки",
+  "checked": "2027-01-01"
+ },
+ {
+  "id": "09.19",
+  "section": "Кириллица",
+  "module": "Чтение кириллицы",
+  "cohort": "Контроль",
+  "name": "Онко Вики",
+  "domain": "nenaprasno.ru",
+  "url": "https://nenaprasno.ru/wiki",
+  "source": "Tagline Awards",
+  "sourceUrl": "https://tagline.ru/klbr/cases/spravochnik-ob-onkologicheskih-zabolevaniyah--kotoriy-stanovitsya-oporoy-v-trudnye-vremena--proekt--onko-viki/",
+  "listing": "https://tagline.ru/awards/winners/",
+  "basis": "Премия",
+  "label": "Лучший образовательный сайт · Серебро",
+  "date": "2025",
+  "dateYear": "2025",
+  "question": "В какой момент сложный медицинский термин получает пояснение на простом языке?",
+  "compare": "09.20",
+  "variable": "перенос длинного термина",
+  "task": "Прочитать длинную русскую фразу и найти действие.",
+  "experiment": "Подставить более длинное реальное название, цену с единицей и дату. Проверить разрывы и ритм.",
+  "hypothesis": "Сохрани цельность термина при переносе. Сопоставь с парой 09.20.",
+  "observation": "",
+  "entry": {
+   "type": "H1",
+   "text": "ОНКО ВИКИ — справочник c ответами на большинство вопросов про рак"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    3,
+    1
+   ],
+   "images": 4,
+   "alt": 2,
+   "forms": 0,
+   "links": 74,
+   "buttons": 6
+  },
+  "transfer": "Сохрани цельность термина при переносе",
+  "limit": "Шрифт уменьшается до нечитаемого",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "текст страницы",
+   "url": "https://nenaprasno.ru/wiki",
+   "case": "https://tagline.ru/klbr/cases/spravochnik-ob-onkologicheskih-zabolevaniyah--kotoriy-stanovitsya-oporoy-v-trudnye-vremena--proekt--onko-viki/"
+  }
+ },
+ {
+  "id": "09.20",
+  "section": "Кириллица",
+  "module": "Чтение кириллицы",
+  "cohort": "Контроль",
+  "name": "Библиотека РУДН",
+  "domain": "rudn.ru",
+  "url": "https://lib.rudn.ru/",
+  "source": "Tagline Awards",
+  "sourceUrl": "https://tagline.ru/topovaya-studiya/cases/lichniy-kabinet-i-sayt-nauchnoy-biblioteki-rudn/",
+  "listing": "https://tagline.ru/awards/winners/",
+  "basis": "Премия",
+  "label": "Лучший государственный сайт · Бронза",
+  "date": "2025",
+  "dateYear": "2025",
+  "question": "Какие данные о книге помещаются в одну строку результата поиска?",
+  "compare": "09.19",
+  "variable": "перенос длинного термина",
+  "task": "Прочитать длинную русскую фразу и найти действие.",
+  "experiment": "Подставить более длинное реальное название, цену с единицей и дату. Проверить разрывы и ритм.",
+  "hypothesis": "Сохрани цельность термина при переносе. Сопоставь с парой 09.19.",
+  "observation": "",
+  "entry": {
+   "type": "H1",
+   "text": "Главная страница Научной библиотеки"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    3,
+    15
+   ],
+   "images": 20,
+   "alt": 17,
+   "forms": 1,
+   "links": 64,
+   "buttons": 8
+  },
+  "transfer": "Сохрани цельность термина при переносе",
+  "limit": "Шрифт уменьшается до нечитаемого",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "текст страницы",
+   "url": "https://lib.rudn.ru/",
+   "case": "https://tagline.ru/topovaya-studiya/cases/lichniy-kabinet-i-sayt-nauchnoy-biblioteki-rudn/"
+  }
+ },
+ {
+  "id": "09.29",
+  "section": "Кириллица",
+  "module": "Локальные сервисы и торговля",
+  "cohort": "Контроль",
+  "name": "Мать и дитя",
+  "domain": "mamadeti.ru",
+  "url": "https://mamadeti.ru/",
+  "source": "Tagline Awards",
+  "sourceUrl": "https://tagline.ru/amiga/cases/sayt-dlya-federaljnoy-seti-klinik/",
+  "listing": "https://tagline.ru/awards/winners/",
+  "basis": "Премия",
+  "label": "Лучший сайт об услугах · Серебро",
+  "date": "2025",
+  "dateYear": "2025",
+  "question": "Что определяет порядок выбора между городом, клиникой и врачом?",
+  "compare": "09.30",
+  "variable": "порядок уточнения географии",
+  "task": "Прочитать длинную русскую фразу и найти действие.",
+  "experiment": "Подставить более длинное реальное название, цену с единицей и дату. Проверить разрывы и ритм.",
+  "hypothesis": "Свяжи город с доступной точкой. Сопоставь с парой 09.30.",
+  "observation": "",
+  "entry": {
+   "type": "H1",
+   "text": "Добро пожаловать в Группу компаний «Мать и дитя»"
+  },
+  "capture": {
+   "d0": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 12,
+    "headers": [
+     {
+      "box": [
+       60,
+       853,
+       228,
+       879
+      ],
+      "px": 24
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       120,
+       37,
+       241,
+       54
+      ],
+      "kind": "svg"
+     }
+    ]
+   },
+   "d1": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": 0,
+    "controls": 12,
+    "headers": [
+     {
+      "box": [
+       60,
+       7,
+       228,
+       33
+      ],
+      "px": 24
+     },
+     {
+      "box": [
+       60,
+       441,
+       199,
+       467
+      ],
+      "px": 24
+     },
+     {
+      "box": [
+       60,
+       648,
+       1380,
+       674
+      ],
+      "px": 24
+     }
+    ],
+    "media": []
+   },
+   "d2": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 12,
+    "headers": [
+     {
+      "box": [
+       60,
+       853,
+       228,
+       879
+      ],
+      "px": 24
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       120,
+       37,
+       241,
+       54
+      ],
+      "kind": "svg"
+     }
+    ],
+    "focus": "A"
+   },
+   "m0": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 3,
+    "headers": [
+     {
+      "box": [
+       20,
+       764,
+       153,
+       785
+      ],
+      "px": 19
+     }
+    ],
+    "media": [],
+    "focus": "A"
+   },
+   "m1": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 793,
+    "overflow": 0,
+    "controls": 12,
+    "headers": [
+     {
+      "box": [
+       20,
+       296,
+       130,
+       317
+      ],
+      "px": 19
+     },
+     {
+      "box": [
+       20,
+       588,
+       370,
+       608
+      ],
+      "px": 18
+     }
+    ],
+    "media": [],
+    "focus": "A"
+   },
+   "m2": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 3,
+    "headers": [
+     {
+      "box": [
+       20,
+       764,
+       153,
+       785
+      ],
+      "px": 19
+     }
+    ],
+    "media": [],
+    "focus": "A"
+   },
+   "motion": {
+    "normal": [
+     [
+      480,
+      1
+     ],
+     [
+      480,
+      1
+     ],
+     [
+      480,
+      1
+     ],
+     [
+      480,
+      1
+     ]
+    ],
+    "reduced": [
+     [
+      480,
+      1
+     ],
+     [
+      480,
+      1
+     ],
+     [
+      480,
+      1
+     ],
+     [
+      480,
+      1
+     ]
+    ]
+   }
+  },
+  "filmstripDelta": {
+   "normal": [
+    1.08,
+    0.93,
+    1.12
+   ],
+   "reduced": [
+    0.14,
+    0.18,
+    1.11
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    6,
+    0
+   ],
+   "images": 37,
+   "alt": 33,
+   "forms": 4,
+   "links": 187,
+   "buttons": 14
+  },
+  "transfer": "Свяжи город с доступной точкой",
+  "limit": "Подставлен неверный город",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "текст страницы",
+   "url": "https://mamadeti.ru/",
+   "case": "https://tagline.ru/amiga/cases/sayt-dlya-federaljnoy-seti-klinik/"
+  }
+ },
+ {
+  "id": "09.30",
+  "section": "Кириллица",
+  "module": "Локальные сервисы и торговля",
+  "cohort": "Контроль",
+  "name": "FMG Group",
+  "domain": "fmgshipping.pro",
+  "url": "https://fmgshipping.pro/ru",
+  "source": "Tagline Awards",
+  "sourceUrl": "https://tagline.ru/jetstyle/cases/fmg-group--luch-sveta-v-logisticheskom-carstve--kinoshniy-3d-sayt-s-konceptami-na-ai/",
+  "listing": "https://tagline.ru/awards/winners/",
+  "basis": "Премия",
+  "label": "Лучший сайт об услугах · Бронза",
+  "date": "2025",
+  "dateYear": "2025",
+  "question": "Где сложный маршрут груза превращается в понятный запрос на расчёт?",
+  "compare": "09.29",
+  "variable": "порядок уточнения географии",
+  "task": "Прочитать длинную русскую фразу и найти действие.",
+  "experiment": "Подставить более длинное реальное название, цену с единицей и дату. Проверить разрывы и ритм.",
+  "hypothesis": "Свяжи город с доступной точкой. Сопоставь с парой 09.29.",
+  "observation": "",
+  "entry": {
+   "type": "H1",
+   "text": "FMG group"
+  },
+  "capture": {
+   "d1": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 2,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       615,
+       414,
+       826,
+       486
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       14,
+       12,
+       223,
+       59
+      ],
+      "kind": "svg"
+     }
+    ]
+   },
+   "m0": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 2,
+    "headers": [
+     {
+      "box": [
+       98,
+       0,
+       293,
+       844
+      ],
+      "px": 12
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       90,
+       386,
+       301,
+       458
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       14,
+       12,
+       132,
+       38
+      ],
+      "kind": "svg"
+     }
+    ],
+    "focus": "A"
+   },
+   "m1": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 2,
+    "headers": [
+     {
+      "box": [
+       98,
+       0,
+       293,
+       844
+      ],
+      "px": 12
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       90,
+       386,
+       301,
+       458
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       14,
+       12,
+       132,
+       38
+      ],
+      "kind": "svg"
+     }
+    ],
+    "focus": "A"
+   },
+   "m2": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 2,
+    "headers": [
+     {
+      "box": [
+       98,
+       0,
+       293,
+       844
+      ],
+      "px": 12
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       90,
+       386,
+       301,
+       458
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       14,
+       12,
+       132,
+       38
+      ],
+      "kind": "svg"
+     }
+    ],
+    "focus": "BUTTON"
+   },
+   "motion": {
+    "normal": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "reduced": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "filmstripDelta": {
+   "normal": [
+    0.31,
+    0.23,
+    0.29
+   ],
+   "reduced": [
+    0.49,
+    0.47,
+    0.23
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    0,
+    0
+   ],
+   "images": 2,
+   "alt": 1,
+   "forms": 2,
+   "links": 9,
+   "buttons": 22
+  },
+  "transfer": "Свяжи город с доступной точкой",
+  "limit": "Подставлен неверный город",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "текст страницы",
+   "url": "https://fmgshipping.pro/ru",
+   "case": "https://tagline.ru/jetstyle/cases/fmg-group--luch-sveta-v-logisticheskom-carstve--kinoshniy-3d-sayt-s-konceptami-na-ai/"
+  }
+ },
+ {
+  "id": "10.09",
+  "section": "Японские подборки",
+  "module": "Иероглифы, латиница и числа",
+  "cohort": "Контроль",
+  "name": "静岡市アリーナ",
+  "domain": "sca-shizuoka.jp",
+  "url": "https://sca-shizuoka.jp/",
+  "source": "Web Design Clip",
+  "sourceUrl": "https://webdesignclip.com/sca-shizuoka/",
+  "listing": "https://www.webdesignclip.com/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "Dec 30, 2026",
+  "dateYear": "2026",
+  "question": "Как в композиции отделена будущая дата открытия арены от текущих новостей?",
+  "compare": "10.10",
+  "variable": "заметность первого действия",
+  "task": "Отделить иерархию страницы от особенностей письменности.",
+  "experiment": "Проверить смысл у носителя языка. Набрать русский аналог и заново подобрать ширину, интерлиньяж и поля.",
+  "observation": "Белая строка на ярко-синем небе над рисунком гор и фасада арены. На фасаде выделена яркая цветная группа людей.",
+  "hypothesis": "Обозначь ближайшее доступное действие. Сопоставь с парой 10.10.",
+  "entry": {
+   "type": "H1",
+   "text": "静岡市アリーナ 2030年開業予定"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    8,
+    18
+   ],
+   "images": 93,
+   "alt": 27,
+   "forms": 0,
+   "links": 34,
+   "buttons": 8
+  },
+  "tonalGrid": [
+   133,
+   147,
+   146,
+   135,
+   137,
+   132,
+   131,
+   130,
+   130
+  ],
+  "transfer": "Обозначь ближайшее доступное действие",
+  "limit": "Посетитель принимает анонс за запуск",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://webdesignclip.com/sca-shizuoka/",
+   "dimensions": [
+    498,
+    328
+   ]
+  }
+ },
+ {
+  "id": "10.10",
+  "section": "Японские подборки",
+  "module": "Иероглифы, латиница и числа",
+  "cohort": "Контроль",
+  "name": "AMIX GAMES",
+  "domain": "amix-design.com",
+  "url": "https://amix-design.com/tl/web-g-games/",
+  "source": "Web Design Clip",
+  "sourceUrl": "https://webdesignclip.com/amix-design-web-g-games/",
+  "listing": "https://www.webdesignclip.com/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "Dec 28, 2026",
+  "dateYear": "2026",
+  "question": "Легко ли начать игру по одной только визуальной подсказке?",
+  "compare": "10.09",
+  "variable": "заметность первого действия",
+  "task": "Отделить иерархию страницы от особенностей письменности.",
+  "experiment": "Проверить смысл у носителя языка. Набрать русский аналог и заново подобрать ширину, интерлиньяж и поля.",
+  "observation": "Под очень тёмной шапкой соседствуют три различных игровых экрана, под ними отражения. Номер 01 стоит у нижней кромки.",
+  "hypothesis": "Обозначь ближайшее доступное действие. Сопоставь с парой 10.09.",
+  "entry": {
+   "type": "H1",
+   "text": "AMIX GAMES — 無料で遊べるブラウザゲーム・フリーゲーム82選"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    11,
+    8
+   ],
+   "images": 173,
+   "alt": 166,
+   "forms": 0,
+   "links": 300,
+   "buttons": 33
+  },
+  "tonalGrid": [
+   25,
+   41,
+   33,
+   115,
+   153,
+   69,
+   62,
+   55,
+   48
+  ],
+  "transfer": "Обозначь ближайшее доступное действие",
+  "limit": "Посетитель принимает анонс за запуск",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://webdesignclip.com/amix-design-web-g-games/",
+   "dimensions": [
+    498,
+    328
+   ]
+  }
+ },
+ {
+  "id": "10.19",
+  "section": "Японские подборки",
+  "module": "Характер через цвет и иллюстрацию",
+  "cohort": "Контроль",
+  "name": "Kesalan Patharan",
+  "domain": "kesalanpatharan.co.jp",
+  "url": "https://www.kesalanpatharan.co.jp/recruit/",
+  "source": "Web Design Clip",
+  "sourceUrl": "https://webdesignclip.com/kesalanpatharan-recruit/",
+  "listing": "https://www.webdesignclip.com/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "Dec 17, 2026",
+  "dateYear": "2026",
+  "question": "Что указывает на набор сотрудников ещё до чтения подробностей вакансии?",
+  "compare": "10.20",
+  "variable": "иерархия имени и занятия",
+  "task": "Отделить иерархию страницы от особенностей письменности.",
+  "experiment": "Проверить смысл у носителя языка. Набрать русский аналог и заново подобрать ширину, интерлиньяж и поля.",
+  "observation": "Две женщины в салоне показаны под дугой белого поля. Справа красная кнопка и вертикальные строки, слева маленький логотип.",
+  "hypothesis": "Отдели имя от приглашения присоединиться. Сопоставь с парой 10.20.",
+  "entry": {
+   "type": "title",
+   "text": "美容師免許を活かせる求人・採用情報｜ケサランパサラン"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    0,
+    11,
+    35
+   ],
+   "images": 35,
+   "alt": 14,
+   "forms": 0,
+   "links": 14,
+   "buttons": 11
+  },
+  "tonalGrid": [
+   217,
+   224,
+   241,
+   172,
+   147,
+   220,
+   159,
+   115,
+   199
+  ],
+  "transfer": "Отдели имя от приглашения присоединиться",
+  "limit": "Человек ищет товар вместо вакансии",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://webdesignclip.com/kesalanpatharan-recruit/",
+   "dimensions": [
+    498,
+    328
+   ]
+  }
+ },
+ {
+  "id": "10.20",
+  "section": "Японские подборки",
+  "module": "Характер через цвет и иллюстрацию",
+  "cohort": "Контроль",
+  "name": "Asaginyo",
+  "domain": "asaginyo.com",
+  "url": "https://asaginyo.com/",
+  "source": "Web Design Clip",
+  "sourceUrl": "https://webdesignclip.com/asaginyo-com/",
+  "listing": "https://www.webdesignclip.com/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "Dec 16, 2026",
+  "dateYear": "2026",
+  "question": "Как отделён авторский образ от списка последних публикаций?",
+  "compare": "10.19",
+  "variable": "иерархия имени и занятия",
+  "task": "Отделить иерархию страницы от особенностей письменности.",
+  "experiment": "Проверить смысл у носителя языка. Набрать русский аналог и заново подобрать ширину, интерлиньяж и поля.",
+  "observation": "Фигура в мастерской снята за столом между многочисленными предметами. Голубые подписи в верхнем левом и нижнем правом углах.",
+  "hypothesis": "Отдели имя от приглашения присоединиться. Сопоставь с парой 10.19.",
+  "entry": {
+   "type": "H1",
+   "text": "あさぎーにょ"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    6,
+    3
+   ],
+   "images": 384,
+   "alt": 0,
+   "forms": 0,
+   "links": 179,
+   "buttons": 13
+  },
+  "tonalGrid": [
+   167,
+   152,
+   157,
+   136,
+   130,
+   137,
+   118,
+   131,
+   139
+  ],
+  "transfer": "Отдели имя от приглашения присоединиться",
+  "limit": "Человек ищет товар вместо вакансии",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://webdesignclip.com/asaginyo-com/",
+   "dimensions": [
+    498,
+    328
+   ]
+  }
+ },
+ {
+  "id": "10.29",
+  "section": "Японские подборки",
+  "module": "Перенос между языками",
+  "cohort": "Контроль",
+  "name": "MIO DAIKANYAMA",
+  "domain": "miodaikanyama.com",
+  "url": "https://miodaikanyama.com/",
+  "source": "MUUUUU.ORG",
+  "sourceUrl": "https://muuuuu.org/industry/beauty/25418.html",
+  "listing": "https://muuuuu.org/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2026/12/1 ",
+  "dateYear": "2026",
+  "question": "Что в представлении пространства объясняет расположение объекта в районе?",
+  "compare": "10.30",
+  "variable": "размещение пояснений внутри фотографии",
+  "task": "Отделить иерархию страницы от особенностей письменности.",
+  "experiment": "Проверить смысл у носителя языка. Набрать русский аналог и заново подобрать ширину, интерлиньяж и поля.",
+  "observation": "Крупное светлое название на размытой охристой сцене. Вверху справа маленькая прямоугольная миниатюра с резким изображением.",
+  "hypothesis": "Проверь ориентацию без перевода. Сопоставь с парой 10.30.",
+  "entry": {
+   "type": "H1",
+   "text": "MIO DAIKANYAMA"
+  },
+  "capture": {
+   "d0": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 2,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       0,
+       0,
+       1440,
+       900
+      ],
+      "kind": "VIDEO"
+     },
+     {
+      "box": [
+       1300,
+       57,
+       1427,
+       226
+      ],
+      "kind": "IMG"
+     }
+    ]
+   },
+   "d1": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": 0,
+    "controls": 3,
+    "headers": [
+     {
+      "box": [
+       10,
+       65,
+       1430,
+       84
+      ],
+      "px": 16
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       0,
+       0,
+       1440,
+       54
+      ],
+      "kind": "VIDEO"
+     },
+     {
+      "box": [
+       1300,
+       60,
+       1427,
+       229
+      ],
+      "kind": "IMG"
+     }
+    ]
+   },
+   "d2": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": 0,
+    "controls": 3,
+    "headers": [
+     {
+      "box": [
+       10,
+       65,
+       1430,
+       84
+      ],
+      "px": 16
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       0,
+       0,
+       1440,
+       54
+      ],
+      "kind": "VIDEO"
+     },
+     {
+      "box": [
+       1300,
+       60,
+       1427,
+       229
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "A"
+   },
+   "m0": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 1,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       0,
+       0,
+       390,
+       844
+      ],
+      "kind": "VIDEO"
+     }
+    ],
+    "focus": "A"
+   },
+   "m1": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 793,
+    "overflow": 0,
+    "controls": 1,
+    "headers": [
+     {
+      "box": [
+       14,
+       66,
+       376,
+       84
+      ],
+      "px": 16
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       0,
+       0,
+       390,
+       51
+      ],
+      "kind": "VIDEO"
+     }
+    ],
+    "focus": "A"
+   },
+   "m2": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 793,
+    "overflow": 0,
+    "controls": 0,
+    "headers": [
+     {
+      "box": [
+       14,
+       66,
+       376,
+       84
+      ],
+      "px": 16
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       0,
+       0,
+       390,
+       51
+      ],
+      "kind": "VIDEO"
+     }
+    ],
+    "focus": "BUTTON"
+   },
+   "motion": {
+    "normal": [
+     [
+      433,
+      5
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ]
+    ],
+    "reduced": [
+     [
+      480,
+      34
+     ],
+     [
+      480,
+      29
+     ],
+     [
+      480,
+      29
+     ],
+     [
+      480,
+      29
+     ]
+    ]
+   }
+  },
+  "filmstripDelta": {
+   "normal": [
+    0.03,
+    0.01,
+    0.01
+   ],
+   "reduced": [
+    0.05,
+    0.01,
+    0.01
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    8,
+    12
+   ],
+   "images": 39,
+   "alt": 2,
+   "forms": 0,
+   "links": 28,
+   "buttons": 2
+  },
+  "tonalGrid": [
+   88,
+   51,
+   76,
+   147,
+   120,
+   111,
+   84,
+   87,
+   111
+  ],
+  "transfer": "Проверь ориентацию без перевода",
+  "limit": "Зритель угадывает район по чужой культуре",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://muuuuu.org/industry/beauty/25418.html",
+   "dimensions": [
+    768,
+    576
+   ]
+  }
+ },
+ {
+  "id": "10.30",
+  "section": "Японские подборки",
+  "module": "Перенос между языками",
+  "cohort": "Контроль",
+  "name": "Life Edit Renovation",
+  "domain": "major-scale.jp",
+  "url": "https://major-scale.jp/life-edit-renovation/",
+  "source": "Web Design Clip",
+  "sourceUrl": "https://webdesignclip.com/major-scale-life-edit-renovation/",
+  "listing": "https://www.webdesignclip.com/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "Dec 21, 2026",
+  "dateYear": "2026",
+  "question": "Как распределены подписи к этапам домашней реконструкции?",
+  "compare": "10.29",
+  "variable": "размещение пояснений внутри фотографии",
+  "task": "Отделить иерархию страницы от особенностей письменности.",
+  "experiment": "Проверить смысл у носителя языка. Набрать русский аналог и заново подобрать ширину, интерлиньяж и поля.",
+  "observation": "Широкая белая антиква лежит по низу кухонного интерьера. Подвесная лампа и ваза в середине оказываются на одной оси.",
+  "hypothesis": "Проверь ориентацию без перевода. Сопоставь с парой 10.29.",
+  "entry": {
+   "type": "title",
+   "text": "Life Edit Renovation｜MAJOR SCALE × PICNIC MOTEL"
+  },
+  "capture": {
+   "d0": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": -15,
+    "controls": 0,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       634,
+       767,
+       1379,
+       891
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       343,
+       759,
+       588,
+       882
+      ],
+      "kind": "IMG"
+     }
+    ]
+   },
+   "d1": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": -15,
+    "controls": 0,
+    "headers": [
+     {
+      "box": [
+       61,
+       745,
+       1379,
+       870
+      ],
+      "px": 20
+     },
+     {
+      "box": [
+       570,
+       389,
+       855,
+       511
+      ],
+      "px": 15
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       228,
+       139,
+       1197,
+       817
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       634,
+       746,
+       1379,
+       870
+      ],
+      "kind": "IMG"
+     }
+    ]
+   },
+   "d2": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": -15,
+    "controls": 0,
+    "headers": [
+     {
+      "box": [
+       61,
+       745,
+       1379,
+       870
+      ],
+      "px": 20
+     },
+     {
+      "box": [
+       570,
+       389,
+       855,
+       511
+      ],
+      "px": 15
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       4,
+       0,
+       1421,
+       900
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       634,
+       746,
+       1379,
+       870
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "A"
+   },
+   "m0": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 51,
+    "controls": 0,
+    "headers": [
+     {
+      "box": [
+       24,
+       678,
+       366,
+       808
+      ],
+      "px": 20
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       0,
+       0,
+       375,
+       844
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       24,
+       747,
+       366,
+       804
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "A"
+   },
+   "m1": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 793,
+    "overflow": -15,
+    "controls": 0,
+    "headers": [
+     {
+      "box": [
+       24,
+       678,
+       366,
+       808
+      ],
+      "px": 20
+     },
+     {
+      "box": [
+       113,
+       291,
+       262,
+       369
+      ],
+      "px": 15
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       0,
+       0,
+       375,
+       844
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       24,
+       747,
+       366,
+       804
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "A"
+   },
+   "m2": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 2632,
+    "overflow": -15,
+    "controls": 0,
+    "headers": [
+     {
+      "box": [
+       24,
+       678,
+       366,
+       808
+      ],
+      "px": 20
+     },
+     {
+      "box": [
+       24,
+       0,
+       351,
+       60
+      ],
+      "px": 15
+     }
+    ],
+    "media": [
+     {
+      "box": [
+       0,
+       0,
+       375,
+       844
+      ],
+      "kind": "IMG"
+     },
+     {
+      "box": [
+       24,
+       747,
+       366,
+       804
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "A"
+   },
+   "motion": {
+    "normal": [
+     [
+      475,
+      11
+     ],
+     [
+      480,
+      5
+     ],
+     [
+      480,
+      3
+     ],
+     [
+      480,
+      1
+     ]
+    ],
+    "reduced": [
+     [
+      335,
+      5
+     ],
+     [
+      480,
+      3
+     ],
+     [
+      480,
+      3
+     ],
+     [
+      480,
+      1
+     ]
+    ]
+   }
+  },
+  "filmstripDelta": {
+   "normal": [
+    2.07,
+    0.02,
+    0.0
+   ],
+   "reduced": [
+    10.25,
+    0.04,
+    0.02
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    0,
+    6,
+    17
+   ],
+   "images": 67,
+   "alt": 9,
+   "forms": 0,
+   "links": 21,
+   "buttons": 7
+  },
+  "tonalGrid": [
+   64,
+   92,
+   75,
+   58,
+   84,
+   72,
+   79,
+   106,
+   102
+  ],
+  "transfer": "Проверь ориентацию без перевода",
+  "limit": "Зритель угадывает район по чужой культуре",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://webdesignclip.com/major-scale-life-edit-renovation/",
+   "dimensions": [
+    498,
+    328
+   ]
+  }
+ },
+ {
+  "id": "11.09",
+  "section": "Студии и шрифт",
+  "module": "Студия как редактор",
+  "cohort": "Контроль",
+  "name": "Studio Freight",
+  "domain": "studiofreight.com",
+  "url": "https://studiofreight.com/",
+  "source": "Официальный сайт",
+  "sourceUrl": "",
+  "listing": "",
+  "basis": "Продукт",
+  "label": "Прямой выбор для практики",
+  "date": "",
+  "dateYear": "",
+  "question": "Каким способом разделены характер студии и характер её заказчика?",
+  "compare": "11.10",
+  "variable": "плотность работ на старте",
+  "task": "Опознать автора по одной работе и найти связанную серию.",
+  "experiment": "Скрыть логотип. Сравнить кадрирование, порядок и подпись на широкой и узкой версиях.",
+  "hypothesis": "Прореди сетку до опознания одной работы. Сопоставь с парой 11.10.",
+  "observation": "",
+  "entry": {
+   "type": "H1",
+   "text": "Moving Missions Forward"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    0,
+    0
+   ],
+   "images": 1,
+   "alt": 0,
+   "forms": 0,
+   "links": 16,
+   "buttons": 0
+  },
+  "transfer": "Прореди сетку до опознания одной работы",
+  "limit": "Исчезает представление об объёме",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "текст страницы",
+   "url": "https://studiofreight.com/"
+  }
+ },
+ {
+  "id": "11.10",
+  "section": "Студии и шрифт",
+  "module": "Студия как редактор",
+  "cohort": "Контроль",
+  "name": "DIA Studio",
+  "domain": "dia.studio",
+  "url": "https://www.dia.studio/",
+  "source": "Siteinspire",
+  "sourceUrl": "https://www.siteinspire.com/website/13608-dia-studio",
+  "listing": "https://www.siteinspire.com/websites/category/grid-layout",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2026-09-05",
+  "dateYear": "2026",
+  "question": "При какой плотности монтаж работ перестаёт позволять выбрать одну?",
+  "compare": "11.09",
+  "variable": "плотность работ на старте",
+  "task": "Опознать автора по одной работе и найти связанную серию.",
+  "experiment": "Скрыть логотип. Сравнить кадрирование, порядок и подпись на широкой и узкой версиях.",
+  "observation": "Чёрно-белые миниатюры собраны в плотную мозаику почти без отступов. Плакатные слова чередуются с фото и графикой.",
+  "hypothesis": "Прореди сетку до опознания одной работы. Сопоставь с парой 11.09.",
+  "entry": {
+   "type": "title",
+   "text": "DIA Studio"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    0,
+    0,
+    0
+   ],
+   "images": 0,
+   "alt": 0,
+   "forms": 0,
+   "links": 6,
+   "buttons": 3
+  },
+  "tonalGrid": [
+   168,
+   148,
+   173,
+   155,
+   162,
+   153,
+   176,
+   167,
+   177
+  ],
+  "transfer": "Прореди сетку до опознания одной работы",
+  "limit": "Исчезает представление об объёме",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.siteinspire.com/website/13608-dia-studio",
+   "dimensions": [
+    384,
+    240
+   ]
+  }
+ },
+ {
+  "id": "11.19",
+  "section": "Студии и шрифт",
+  "module": "Авторская интонация",
+  "cohort": "Контроль",
+  "name": "Olivia Plender",
+  "domain": "oliviaplender.org",
+  "url": "https://oliviaplender.org/",
+  "source": "Siteinspire",
+  "sourceUrl": "https://www.siteinspire.com/website/13670-olivia-plender",
+  "listing": "https://www.siteinspire.com/websites/category/art",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2026-11-10",
+  "dateYear": "2026",
+  "question": "Как совмещены документация произведения и текст о его контексте?",
+  "compare": "11.20",
+  "variable": "вес авторской подписи",
+  "task": "Опознать автора по одной работе и найти связанную серию.",
+  "experiment": "Скрыть логотип. Сравнить кадрирование, порядок и подпись на широкой и узкой версиях.",
+  "observation": "Названия проектов белыми строками в середине экрана. На фоне плотный коллаж из повторяющихся фигур и жестов одного человека.",
+  "hypothesis": "Убери подпись и проверь авторский мотив. Сопоставь с парой 11.20.",
+  "entry": {
+   "type": "H1",
+   "text": "Many Maids Make Much Noise What is School? Rise Early, Be Industrious Information, Educat…"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    14,
+    0,
+    0
+   ],
+   "images": 1,
+   "alt": 0,
+   "forms": 0,
+   "links": 18,
+   "buttons": 2
+  },
+  "tonalGrid": [
+   68,
+   80,
+   56,
+   51,
+   63,
+   48,
+   54,
+   51,
+   41
+  ],
+  "transfer": "Убери подпись и проверь авторский мотив",
+  "limit": "Характер строится лишь на позе",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.siteinspire.com/website/13670-olivia-plender",
+   "dimensions": [
+    384,
+    240
+   ]
+  }
+ },
+ {
+  "id": "11.20",
+  "section": "Студии и шрифт",
+  "module": "Авторская интонация",
+  "cohort": "Контроль",
+  "name": "Leo Natsume",
+  "domain": "leonatsume.com",
+  "url": "https://www.leonatsume.com/",
+  "source": "Siteinspire",
+  "sourceUrl": "https://www.siteinspire.com/website/13752-leo-natsume",
+  "listing": "https://www.siteinspire.com/websites/category/art",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2027-01-01",
+  "dateYear": "2027",
+  "question": "Как сопоставлены выразительный автопортрет или персонаж и имя автора?",
+  "compare": "11.19",
+  "variable": "вес авторской подписи",
+  "task": "Опознать автора по одной работе и найти связанную серию.",
+  "experiment": "Скрыть логотип. Сравнить кадрирование, порядок и подпись на широкой и узкой версиях.",
+  "observation": "Фигура в красной шапке обвита тонкими цветными линиями на сером фоне. Имя крупной белой строкой проходит поверх туловища.",
+  "hypothesis": "Убери подпись и проверь авторский мотив. Сопоставь с парой 11.19.",
+  "entry": {
+   "type": "title",
+   "text": "Leo Natsume — 3D Designer"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    3,
+    0
+   ],
+   "images": 18,
+   "alt": 9,
+   "forms": 0,
+   "links": 54,
+   "buttons": 3
+  },
+  "tonalGrid": [
+   170,
+   153,
+   170,
+   172,
+   156,
+   172,
+   186,
+   172,
+   185
+  ],
+  "transfer": "Убери подпись и проверь авторский мотив",
+  "limit": "Характер строится лишь на позе",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.siteinspire.com/website/13752-leo-natsume",
+   "dimensions": [
+    384,
+    240
+   ]
+  }
+ },
+ {
+  "id": "11.29",
+  "section": "Студии и шрифт",
+  "module": "Шрифт, сетка и отбор",
+  "cohort": "Контроль",
+  "name": "DVTK →↓↑←",
+  "domain": "dvtk.us",
+  "url": "https://dvtk.us/",
+  "source": "Siteinspire",
+  "sourceUrl": "https://www.siteinspire.com/website/13381-dvtk",
+  "listing": "https://www.siteinspire.com/websites/category/web-and-interactive-design",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2026-03-28",
+  "dateYear": "2026",
+  "question": "Где необычный указатель помогает ориентироваться и где требует расшифровки?",
+  "compare": "11.30",
+  "variable": "сигнал интерактивности",
+  "task": "Опознать автора по одной работе и найти связанную серию.",
+  "experiment": "Скрыть логотип. Сравнить кадрирование, порядок и подпись на широкой и узкой версиях.",
+  "observation": "Чёрные точки на светлом поле меняют плотность, формируя крупный силуэт. Меню вверху гораздо мельче сетки.",
+  "hypothesis": "Продублируй визуальный код словом. Сопоставь с парой 11.30.",
+  "entry": {
+   "type": "title",
+   "text": "DVTK →↓↑←"
+  },
+  "capture": {
+   "d0": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 2,
+    "headers": [],
+    "media": []
+   },
+   "d1": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": 0,
+    "controls": 3,
+    "headers": [],
+    "media": []
+   },
+   "d2": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 839,
+    "overflow": 0,
+    "controls": 3,
+    "headers": [],
+    "media": [],
+    "focus": "A"
+   },
+   "m0": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 2,
+    "headers": [],
+    "media": [],
+    "focus": "A"
+   },
+   "m1": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 1441,
+    "overflow": 0,
+    "controls": 1,
+    "headers": [],
+    "media": [],
+    "focus": "A"
+   },
+   "m2": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 2,
+    "headers": [],
+    "media": [],
+    "focus": "A"
+   },
+   "motion": {
+    "normal": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "reduced": [
+     [
+      480,
+      0
+     ],
+     [
+      594,
+      0
+     ],
+     [
+      758,
+      0
+     ],
+     [
+      761,
+      0
+     ]
+    ]
+   }
+  },
+  "filmstripDelta": {
+   "normal": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduced": [
+    6.42,
+    5.28,
+    0.86
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    0,
+    0,
+    5
+   ],
+   "images": 18,
+   "alt": 9,
+   "forms": 0,
+   "links": 47,
+   "buttons": 0
+  },
+  "tonalGrid": [
+   226,
+   226,
+   224,
+   222,
+   221,
+   228,
+   234,
+   231,
+   229
+  ],
+  "transfer": "Продублируй визуальный код словом",
+  "limit": "Рисунок выглядит недоступной кнопкой",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.siteinspire.com/website/13381-dvtk",
+   "dimensions": [
+    384,
+    240
+   ]
+  }
+ },
+ {
+  "id": "11.30",
+  "section": "Студии и шрифт",
+  "module": "Шрифт, сетка и отбор",
+  "cohort": "Контроль",
+  "name": "SAATU",
+  "domain": "saatu.co.uk",
+  "url": "https://saatu.co.uk/",
+  "source": "Siteinspire",
+  "sourceUrl": "https://www.siteinspire.com/website/13743-saatu",
+  "listing": "https://www.siteinspire.com/websites/category/grid-layout",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2026-12-30",
+  "dateYear": "2026",
+  "question": "Насколько работает кодирование разделов, если убрать насыщенный цвет?",
+  "compare": "11.29",
+  "variable": "сигнал интерактивности",
+  "task": "Опознать автора по одной работе и найти связанную серию.",
+  "experiment": "Скрыть логотип. Сравнить кадрирование, порядок и подпись на широкой и узкой версиях.",
+  "observation": "Четыре поля из цветных геометрических пикселей перекрывают фотографии. Сверху чёрная строка с редкими белыми подписями.",
+  "hypothesis": "Продублируй визуальный код словом. Сопоставь с парой 11.29.",
+  "entry": {
+   "type": "title",
+   "text": "Sound Advice & Advanced Transmissions Union"
+  },
+  "capture": {
+   "d0": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 6,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       0,
+       152,
+       720,
+       557
+      ],
+      "kind": "VIDEO"
+     },
+     {
+      "box": [
+       720,
+       152,
+       1440,
+       557
+      ],
+      "kind": "VIDEO"
+     }
+    ]
+   },
+   "d1": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": 0,
+    "controls": 4,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       0,
+       116,
+       720,
+       521
+      ],
+      "kind": "VIDEO"
+     },
+     {
+      "box": [
+       720,
+       116,
+       1440,
+       521
+      ],
+      "kind": "VIDEO"
+     }
+    ]
+   },
+   "d2": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": 0,
+    "controls": 4,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       0,
+       116,
+       720,
+       521
+      ],
+      "kind": "VIDEO"
+     },
+     {
+      "box": [
+       720,
+       116,
+       1440,
+       521
+      ],
+      "kind": "VIDEO"
+     }
+    ],
+    "focus": "A"
+   },
+   "m0": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 0,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       0,
+       48,
+       390,
+       844
+      ],
+      "kind": "VIDEO"
+     },
+     {
+      "box": [
+       202,
+       14,
+       378,
+       32
+      ],
+      "kind": "IMG"
+     }
+    ]
+   },
+   "m1": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 0,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       0,
+       48,
+       390,
+       844
+      ],
+      "kind": "VIDEO"
+     },
+     {
+      "box": [
+       202,
+       14,
+       378,
+       32
+      ],
+      "kind": "IMG"
+     }
+    ]
+   },
+   "m2": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 0,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       0,
+       48,
+       390,
+       844
+      ],
+      "kind": "VIDEO"
+     },
+     {
+      "box": [
+       202,
+       14,
+       378,
+       32
+      ],
+      "kind": "IMG"
+     }
+    ],
+    "focus": "A"
+   },
+   "motion": {
+    "normal": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    "reduced": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  "filmstripDelta": {
+   "normal": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduced": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    0,
+    0,
+    0
+   ],
+   "images": 12,
+   "alt": 0,
+   "forms": 0,
+   "links": 37,
+   "buttons": 0
+  },
+  "tonalGrid": [
+   49,
+   52,
+   55,
+   97,
+   101,
+   115,
+   87,
+   104,
+   119
+  ],
+  "transfer": "Продублируй визуальный код словом",
+  "limit": "Рисунок выглядит недоступной кнопкой",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.siteinspire.com/website/13743-saatu",
+   "dimensions": [
+    384,
+    240
+   ]
+  }
+ },
+ {
+  "id": "12.09",
+  "section": "Интерактив",
+  "module": "Пространственный рассказ",
+  "cohort": "Контроль",
+  "name": "Bad Santa",
+  "domain": "blacklead-bad-santa.webflow.io",
+  "url": "https://blacklead-bad-santa.webflow.io/",
+  "source": "CSS Winner",
+  "sourceUrl": "https://www.csswinner.com/details/bad-santa/19675",
+  "listing": "https://www.csswinner.com/winners",
+  "basis": "Премия",
+  "label": "Сайт дня",
+  "date": "31 Dec 2026",
+  "dateYear": "2026",
+  "question": "Как сигнализировать шутку, сохраняя ясный способ продолжить?",
+  "compare": "12.10",
+  "variable": "простота пропуска вступления",
+  "task": "Понять результат жеста и уметь прервать переход.",
+  "experiment": "Повторить мышью, касанием и клавиатурой. Сравнить с режимом уменьшенного движения.",
+  "observation": "Тонкое слово Welcome и цифры 2027 пересечены небольшим полосатым объектом. Слева круглая разметка на зелёном фоне.",
+  "hypothesis": "Спроси, что осталось понятно после пропуска. Сопоставь с парой 12.10.",
+  "entry": {
+   "type": "title",
+   "text": "Bad Santa — A Holiday Experience Gone Wrong"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    0,
+    0,
+    0
+   ],
+   "images": 54,
+   "alt": 0,
+   "forms": 1,
+   "links": 11,
+   "buttons": 1
+  },
+  "tonalGrid": [
+   66,
+   64,
+   65,
+   82,
+   98,
+   86,
+   78,
+   67,
+   63
+  ],
+  "transfer": "Спроси, что осталось понятно после пропуска",
+  "limit": "Вводная несла обязательное условие",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.csswinner.com/details/bad-santa/19675",
+   "dimensions": [
+    1100,
+    770
+   ]
+  }
+ },
+ {
+  "id": "12.10",
+  "section": "Интерактив",
+  "module": "Пространственный рассказ",
+  "cohort": "Контроль",
+  "name": "ARCANA Tarot Worlds",
+  "domain": "xsrv.jp",
+  "url": "https://obake.xsrv.jp/arcana/en.html",
+  "source": "CSS Winner",
+  "sourceUrl": "https://www.csswinner.com/details/arcana-tarot-worlds/19552",
+  "listing": "https://www.csswinner.com/winners/3",
+  "basis": "Премия",
+  "label": "Сайт дня",
+  "date": "11 Nov 2026",
+  "dateYear": "2026",
+  "question": "Где заканчивается выбор карты и начинается самостоятельная история?",
+  "compare": "12.09",
+  "variable": "простота пропуска вступления",
+  "task": "Понять результат жеста и уметь прервать переход.",
+  "experiment": "Повторить мышью, касанием и клавиатурой. Сравнить с режимом уменьшенного движения.",
+  "observation": "Множество фиолетовых карт окружает одну яркую вертикальную карту с полумесяцем в центре. Свет отражается внизу.",
+  "hypothesis": "Спроси, что осталось понятно после пропуска. Сопоставь с парой 12.09.",
+  "entry": {
+   "type": "H1",
+   "text": "Trust YOUR OWN INTUITION"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    1,
+    12,
+    0
+   ],
+   "images": 10,
+   "alt": 0,
+   "forms": 0,
+   "links": 23,
+   "buttons": 4
+  },
+  "tonalGrid": [
+   87,
+   47,
+   35,
+   57,
+   100,
+   63,
+   50,
+   76,
+   49
+  ],
+  "transfer": "Спроси, что осталось понятно после пропуска",
+  "limit": "Вводная несла обязательное условие",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.csswinner.com/details/arcana-tarot-worlds/19552",
+   "dimensions": [
+    1100,
+    770
+   ]
+  }
+ },
+ {
+  "id": "12.19",
+  "section": "Интерактив",
+  "module": "Движение и обратная связь",
+  "cohort": "Контроль",
+  "name": "SHAKY",
+  "domain": "myshaky.com",
+  "url": "https://myshaky.com/",
+  "source": "CSS Winner",
+  "sourceUrl": "https://www.csswinner.com/details/shaky/19544",
+  "listing": "https://www.csswinner.com/winners/3",
+  "basis": "Премия",
+  "label": "Сайт дня",
+  "date": "19 Nov 2026",
+  "dateYear": "2026",
+  "question": "Можно ли понять доступные действия с персонажем на сенсорном экране?",
+  "compare": "12.20",
+  "variable": "подсказка о следующем жесте",
+  "task": "Понять результат жеста и уметь прервать переход.",
+  "experiment": "Повторить мышью, касанием и клавиатурой. Сравнить с режимом уменьшенного движения.",
+  "observation": "Небольшая фигура со спины стоит в середине тёмно-синей сцены. Под ней слабое отражение. Вверху ряд маленьких ссылок.",
+  "hypothesis": "Добавь альтернативу жесту. Сопоставь с парой 12.20.",
+  "entry": {
+   "type": "title",
+   "text": "Meta Shaky – A Creative Playground of Characters and Art"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    0,
+    3,
+    0
+   ],
+   "images": 16,
+   "alt": 1,
+   "forms": 1,
+   "links": 4,
+   "buttons": 1
+  },
+  "tonalGrid": [
+   32,
+   37,
+   33,
+   33,
+   56,
+   33,
+   33,
+   43,
+   33
+  ],
+  "transfer": "Добавь альтернативу жесту",
+  "limit": "Клавиатурой нельзя вернуться",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.csswinner.com/details/shaky/19544",
+   "dimensions": [
+    1100,
+    770
+   ]
+  }
+ },
+ {
+  "id": "12.20",
+  "section": "Интерактив",
+  "module": "Движение и обратная связь",
+  "cohort": "Контроль",
+  "name": "Cybear World",
+  "domain": "cybear.it",
+  "url": "https://www.cybear.it/world/",
+  "source": "CSS Winner",
+  "sourceUrl": "https://www.csswinner.com/details/cybear-world/19559",
+  "listing": "https://www.csswinner.com/winners/3",
+  "basis": "Премия",
+  "label": "Сайт дня",
+  "date": "13 Nov 2026",
+  "dateYear": "2026",
+  "question": "Что подсказывает способ вернуться из пространства к обычному списку?",
+  "compare": "12.19",
+  "variable": "подсказка о следующем жесте",
+  "task": "Понять результат жеста и уметь прервать переход.",
+  "experiment": "Повторить мышью, касанием и клавиатурой. Сравнить с режимом уменьшенного движения.",
+  "observation": "В центре яркой нарисованной долины остров и объёмное название. Вокруг видны дороги и кольцо из деревьев.",
+  "hypothesis": "Добавь альтернативу жесту. Сопоставь с парой 12.19.",
+  "entry": {
+   "type": "title",
+   "text": "Cybear World"
+  },
+  "capture": {},
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    0,
+    1,
+    0
+   ],
+   "images": 3,
+   "alt": 1,
+   "forms": 0,
+   "links": 4,
+   "buttons": 26
+  },
+  "tonalGrid": [
+   223,
+   222,
+   225,
+   190,
+   152,
+   185,
+   109,
+   130,
+   145
+  ],
+  "transfer": "Добавь альтернативу жесту",
+  "limit": "Клавиатурой нельзя вернуться",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://www.csswinner.com/details/cybear-world/19559",
+   "dimensions": [
+    1100,
+    770
+   ]
+  }
+ },
+ {
+  "id": "12.29",
+  "section": "Интерактив",
+  "module": "Интерактив как содержание",
+  "cohort": "Контроль",
+  "name": "Optical Arts",
+  "domain": "opticalarts.studio",
+  "url": "https://opticalarts.studio/",
+  "source": "Httpster",
+  "sourceUrl": "https://httpster.net/website/optical-arts-studio/",
+  "listing": "https://httpster.net/type/motion/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2020-07-03",
+  "dateYear": "2020",
+  "question": "По каким деталям посетитель замечает переход от съёмки к визуальному эффекту?",
+  "compare": "12.30",
+  "variable": "момент появления видеоматериала",
+  "task": "Понять результат жеста и уметь прервать переход.",
+  "experiment": "Повторить мышью, касанием и клавиатурой. Сравнить с режимом уменьшенного движения.",
+  "observation": "Лучи белого света падают на тёмные объёмные буквы слева сверху. Тени от букв тянутся по диагонали к низу.",
+  "hypothesis": "Проверь первый кадр при отключённом автозапуске. Сопоставь с парой 12.30.",
+  "entry": {
+   "type": "title",
+   "text": "Optical Arts"
+  },
+  "capture": {
+   "d0": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 4,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       120,
+       148,
+       1320,
+       823
+      ],
+      "kind": "VIDEO"
+     },
+     {
+      "box": [
+       40,
+       32,
+       184,
+       56
+      ],
+      "kind": "svg"
+     }
+    ]
+   },
+   "d1": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": 0,
+    "controls": 5,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       120,
+       551,
+       1320,
+       900
+      ],
+      "kind": "VIDEO"
+     },
+     {
+      "box": [
+       40,
+       32,
+       184,
+       56
+      ],
+      "kind": "svg"
+     }
+    ]
+   },
+   "d2": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": 0,
+    "controls": 5,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       120,
+       551,
+       1320,
+       900
+      ],
+      "kind": "VIDEO"
+     },
+     {
+      "box": [
+       40,
+       32,
+       184,
+       56
+      ],
+      "kind": "svg"
+     }
+    ],
+    "focus": "A"
+   },
+   "m0": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 2,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       16,
+       88,
+       374,
+       289
+      ],
+      "kind": "VIDEO"
+     },
+     {
+      "box": [
+       16,
+       606,
+       374,
+       807
+      ],
+      "kind": "VIDEO"
+     }
+    ],
+    "focus": "A"
+   },
+   "m1": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 793,
+    "overflow": 0,
+    "controls": 5,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       16,
+       279,
+       374,
+       481
+      ],
+      "kind": "VIDEO"
+     },
+     {
+      "box": [
+       16,
+       46,
+       374,
+       247
+      ],
+      "kind": "VIDEO"
+     }
+    ],
+    "focus": "A"
+   },
+   "m2": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 793,
+    "overflow": 0,
+    "controls": 5,
+    "headers": [],
+    "media": [
+     {
+      "box": [
+       16,
+       279,
+       374,
+       481
+      ],
+      "kind": "VIDEO"
+     },
+     {
+      "box": [
+       16,
+       46,
+       374,
+       247
+      ],
+      "kind": "VIDEO"
+     }
+    ],
+    "focus": "BUTTON"
+   },
+   "motion": {
+    "normal": [
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ]
+    ],
+    "reduced": [
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ]
+    ]
+   }
+  },
+  "filmstripDelta": {
+   "normal": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduced": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    0,
+    0,
+    0
+   ],
+   "images": 4,
+   "alt": 0,
+   "forms": 0,
+   "links": 27,
+   "buttons": 2
+  },
+  "tonalGrid": [
+   140,
+   94,
+   21,
+   41,
+   89,
+   26,
+   27,
+   111,
+   52
+  ],
+  "transfer": "Проверь первый кадр при отключённом автозапуске",
+  "limit": "Чёрное поле выглядит ошибкой",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://httpster.net/website/optical-arts-studio/",
+   "dimensions": [
+    600,
+    374
+   ]
+  }
+ },
+ {
+  "id": "12.30",
+  "section": "Интерактив",
+  "module": "Интерактив как содержание",
+  "cohort": "Контроль",
+  "name": "Builders Club",
+  "domain": "builders-club.com",
+  "url": "https://builders-club.com/",
+  "source": "Httpster",
+  "sourceUrl": "https://httpster.net/website/builders-club/",
+  "listing": "https://httpster.net/type/motion/",
+  "basis": "Галерея",
+  "label": "Из подборки",
+  "date": "2021-03-10",
+  "dateYear": "2021",
+  "question": "Каким способом показать разницу работ при медленном подключении?",
+  "compare": "12.29",
+  "variable": "момент появления видеоматериала",
+  "task": "Понять результат жеста и уметь прервать переход.",
+  "experiment": "Повторить мышью, касанием и клавиатурой. Сравнить с режимом уменьшенного движения.",
+  "observation": "Белые линии поверх крупного кадра лица очерчивают форму забрала. Под глазами проходит одна строка тонких букв.",
+  "hypothesis": "Проверь первый кадр при отключённом автозапуске. Сопоставь с парой 12.29.",
+  "entry": {
+   "type": "title",
+   "text": "Builders Club — Global Creative Studio"
+  },
+  "capture": {
+   "d0": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 7,
+    "headers": [],
+    "media": []
+   },
+   "d1": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": 0,
+    "controls": 9,
+    "headers": [],
+    "media": []
+   },
+   "d2": {
+    "size": [
+     1440,
+     900
+    ],
+    "scroll": 846,
+    "overflow": 0,
+    "controls": 9,
+    "headers": [],
+    "media": [],
+    "focus": "A"
+   },
+   "m0": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 0,
+    "overflow": 0,
+    "controls": 2,
+    "headers": [],
+    "media": [],
+    "focus": "A"
+   },
+   "m1": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 793,
+    "overflow": 0,
+    "controls": 3,
+    "headers": [],
+    "media": [],
+    "focus": "A"
+   },
+   "m2": {
+    "size": [
+     390,
+     844
+    ],
+    "scroll": 422,
+    "overflow": 0,
+    "controls": 3,
+    "headers": [],
+    "media": [],
+    "focus": "A"
+   },
+   "motion": {
+    "normal": [
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ]
+    ],
+    "reduced": [
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ],
+     [
+      480,
+      0
+     ]
+    ]
+   }
+  },
+  "filmstripDelta": {
+   "normal": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduced": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "schema": "smotri-field-7",
+  "html": {
+   "levels": [
+    0,
+    0,
+    0
+   ],
+   "images": 8,
+   "alt": 8,
+   "forms": 0,
+   "links": 16,
+   "buttons": 0
+  },
+  "tonalGrid": [
+   14,
+   98,
+   30,
+   18,
+   97,
+   45,
+   20,
+   76,
+   53
+  ],
+  "transfer": "Проверь первый кадр при отключённом автозапуске",
+  "limit": "Чёрное поле выглядит ошибкой",
+  "checked": "2027-01-01",
+  "region": {
+   "kind": "превью публикации",
+   "url": "https://httpster.net/website/builders-club/",
+   "dimensions": [
+    600,
+    374
+   ]
+  }
+ }
+]
