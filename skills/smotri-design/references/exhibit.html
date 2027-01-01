@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Смотри дизайн · Мастерская 2.5</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#212421;--line:#cecdc5;--red:#b1391c;--paper:#faf9f5}
+body{margin:0 auto;max-width:1480px;padding:0 4vw 54px;background:var(--paper);color:var(--ink);font:16px/1.44 Arial,sans-serif}
+h1,h2,p{margin:0}h1{font:normal clamp(36px,4.1vw,71px)/1 Georgia,serif;letter-spacing:-.045em;text-wrap:balance}
+h2{font-size:1.4rem;letter-spacing:-.03em;line-height:1.12}button,select{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;padding:10px 15px;cursor:pointer}
+button:hover,select:hover{border-color:#666}button:focus-visible,select:focus-visible{outline:3px solid #2573c8;outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+header,.row,.control,.tag,.tabs,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row,.control,footer{justify-content:space-between}header{padding:21px 0;border-bottom:1px solid var(--line)}
+header strong{font-size:25px;letter-spacing:-1px}.tag svg{width:38px;color:var(--red)}
+.tabs{gap:5px}.tabs button{font-size:15px;flex:auto}header button{border-color:transparent}
+.row{margin:30px 0 23px}.label,small{font:12px/1.4 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+.label{color:var(--red);display:block;margin-bottom:8px;font-weight:bold}
+select{max-width:100%;background:white}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,29%);gap:3vw}
+section,aside{min-width:0}aside{border-top:2px solid;padding-top:18px}aside p{margin:8px 0 18px;max-width:52ch}
+#stage{container-type:inline-size;margin:14px 0 0;background:#e8e6df;border-radius:5px;overflow:hidden}
+.sheet{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(375px,54cqw,530px);padding:4cqw;gap:3cqw;font-size:clamp(14px,2.1cqw,19px);font-variant-numeric:tabular-nums}
+.sheet b{font-size:1.12em}.sheet .head,.sheet .line,.sheet .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sheet .line,.sheet .foot{border-top:1px solid currentColor;padding:10px 0}
+.sheet .foot{padding:14px 0 0;font-size:.95em}
+.sheet .big{font-size:clamp(35px,8cqw,88px);letter-spacing:-.06em;line-height:1.04}
+.sheet .center{display:flex;align-items:center;justify-content:space-around;gap:3cqw;flex:1;text-align:center}
+.sheet .center>*{flex:1;min-width:0}.sheet .muted{opacity:.8;font-size:.9em}
+.clay{background:linear-gradient(115deg,#ebe4d4,#e4d7c4 63%,#c6b9a5);color:#19293d;font-family:Georgia,serif}
+.clay .head b{font:italic 1.8em Georgia}.clay .center{align-items:end}
+.cup{width:100%;display:block;max-height:31cqw;margin:auto}.cup.small{width:77%}
+.clay .shelf{border-top:1px solid #706558;padding:10px 0}
+.macro{border-radius:50%;overflow:hidden;aspect-ratio:1;align-self:center;background:#e9e2cd}
+.macro .cup{transform:scale(2.7) translateY(21%)}
+.sound{background:#292925;color:#fff7e3}.swatch{border:6px solid #10110c44;box-shadow:4px 6px 12px #0003;height:26cqw;margin-bottom:12px;background:radial-gradient(circle,#3d3022 17%,#fff4 21%,transparent 25%) 0 0 / 2.1cqw 2.1cqw,var(--wood)}
+.swatch.empty{background:none;border:1px dashed;display:grid;place-items:center}.sound .cut{padding:0 8%}.sound .cut .swatch{height:10cqw;margin:3px 0;transform:skewX(-25deg)}
+.wall{display:flex;align-items:flex-end;gap:3px}.wall .swatch{flex:1;min-width:0;overflow-wrap:anywhere;margin:0;height:34cqw}.wall .door{border:1px solid;padding:8px;height:25cqw}
+.queue{background:#e4ebf1;color:#152946}.queue .center{align-items:stretch}.tile{background:white;border-radius:8px;padding:2.5cqw;text-align:left}.tile .line{margin-top:12px;border-color:#bbc6d1}
+.field{background:#143731;color:#f4f4e8}.field .big,.field b{color:#d2f676}.field .big{font:600 10cqw/1 monospace;letter-spacing:.02em}.field .map{background:linear-gradient(35deg,transparent 45%,#a1d49050 45% 49%,transparent 49%),repeating-linear-gradient(90deg,#ffffff10 0 1px,transparent 1px 10%);padding:4cqw;border:1px solid #9da}
+.zero{background:#f3e8cd}.plot{display:flex;align-items:end;justify-content:center;gap:2cqw;height:30cqw;border-bottom:1px solid}
+.bar{width:38%;height:var(--size);position:relative;background:#254dbc;min-height:2px}.bar:last-child{background:#a23a21}.bar span{position:absolute;bottom:100%;left:0;right:0}
+.print{background:#eccfea;align-items:center}.poster{background:#201462;color:#ffd94c;aspect-ratio:1;width:min(88cqw,430px);padding:5%;display:flex;flex-direction:column;justify-content:space-between;font-weight:bold;line-height:1;gap:10px}
+.poster strong{font-size:min(14cqw,76px);letter-spacing:-.045em}.poster.long strong{font-size:min(7.6cqw,41px)}.poster .date{font-size:min(9cqw,45px)}
+.poster .hall{border:3px solid currentColor;padding:3%;width:max-content;align-self:end}
+.control{margin:14px 0}.control label{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600}.control input{accent-color:var(--red);width:20px;height:20px}
+#event{border-left:3px solid var(--red);padding-left:14px;margin-top:20px}
+footer{margin-top:35px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:#565952}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0}
+.sample{background:#e5eee5;padding:clamp(16px,3vw,44px);border-radius:6px;font-size:18px}.sample+.sample{background:#f1ded3}
+.sample h2{font-size:16px}.picture{min-height:220px;display:flex;justify-content:center;align-items:center;gap:15px;font-size:clamp(20px,3vw,43px);font-weight:bold;line-height:1.1;text-align:center;letter-spacing:-.04em}
+.picture svg{width:38%;max-height:130px}.picture svg.small{width:27%}.picture .swatch{height:150px;flex:0 0 32%}.picture span{flex:1}.picture .block{padding:14px;border:2px solid currentColor}.red{color:#892506}
+@container(max-width:485px){.sheet{gap:20px;padding:18px}.sheet .center{gap:10px}.sheet .head,.sheet .foot{gap:6px}.sheet small{font-size:10px}.cup{max-height:none}.queue .center{flex-direction:column}.tile{padding:12px}.sound .swatch{min-height:85px}.plot{height:44cqw}.sheet .big{font-size:36px}}
+@media(max-width:850px){main,.pair{grid-template-columns:1fr}header{padding:14px 0}header strong{font-size:22px}.row{margin:24px 0 16px}aside{margin-top:16px}.tabs button{font-size:14px;padding:9px}.picture{min-height:150px}.sample{font-size:16px}.control{gap:18px}select{width:100%}}
+#board{margin-top:32px;border-top:1px solid var(--line);padding-top:8px}
+#triptych{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#triptych>article{container-type:inline-size}#triptych .sheet{border-radius:6px;margin:10px 0}
+#triptych h2{font-size:19px}#triptych p{font-size:15px}
+#triptych.mono .sheet{filter:grayscale(1)}
+@media(max-width:1040px){#triptych{grid-template-columns:1fr;gap:28px}}
+.poster.calendar{justify-content:start;gap:4%;background:#ff7448;color:#19104d}
+.calendar .day{font:bold min(38cqw,190px)/.84 Georgia;letter-spacing:-.1em}
+.calendar .month{text-transform:uppercase;font-size:min(5.5cqw,28px);padding:2% 0;border-block:2px solid;display:flex;justify-content:space-between}
+.calendar strong{font-size:min(8cqw,46px);margin-top:auto}
+.calendar.long strong{font-size:min(5.6cqw,30px)}
+.poster.venue{background:#ffd94c;color:#201462;position:relative}
+.venue strong{font-size:min(8.8cqw,44px);line-height:1.04}
+.venue.long strong{font-size:min(5.7cqw,31px)}
+.venue svg{width:100%;min-height:0;flex:1}.venue .date{text-align:right;font-size:min(6cqw,32px)}
+.field .map{position:relative;display:block;height:clamp(185px,34cqw,300px);background:repeating-linear-gradient(90deg,#ffffff0c 0 1px,transparent 1px 8%),repeating-linear-gradient(#ffffff0c 0 1px,transparent 1px 8%)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}.map div{position:absolute;background:#143731;padding:4px 8px;border-left:3px solid white}
+.map .m17{top:6%;left:6%;border-color:#d2f676}.map .m71{right:6%;bottom:6%}
+.queue .bays{display:grid;grid-template-columns:1fr 1fr;gap:4%;text-align:left}
+.bays article{border-top:3px solid #8493a8;padding-top:10px}.bays article:last-child{border-color:#1e4fc2}
+.bays p{padding:10px;margin-top:9px;background:white;border-radius:5px}.bays p.slot{background:none;border:1px dashed #466898}
+.bays p.closed{text-decoration:line-through;color:#646e7b}
+.zero .legend{display:flex;gap:14px;font-size:.9em}.legend span:before{content:'';display:inline-block;background:#254dbc;width:.75em;height:.75em;margin-right:6px}.legend span+span:before{background:#a23a21}
+</style>
+<header><strong class="tag"><svg viewBox="0 0 46 30" aria-hidden="true"><path d="M2 15Q23 -10 44 15Q23 40 2 15Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="23" cy="15" r="9" fill="currentColor"/><circle cx="26" cy="12" r="2.5" fill="#fff"/></svg>Смотри дизайн</strong>
+<nav class="tabs" aria-label="Разделы"><button id="cases">Мастерская</button><button id="pairs">Контрпримеры</button></nav></header>
+<div class="row"><div><small id="index" class="label"></small><h1 id="title"></h1></div><select id="pick" aria-label="Выбрать разбор"></select></div>
+<div id="work">
+<main><section><div id="ideas" class="tabs" role="group" aria-label="Эскизы"></div>
+<div id="stage" aria-live="polite"></div>
+<div class="control"><label><input id="changed" type="checkbox">Изменить условие</label><button id="compare" aria-expanded="false" aria-controls="board">Сравнить три эскиза</button><small id="source"></small></div>
+<div id="event" aria-live="polite"></div>
+</section><aside id="notes"></aside></main>
+<section id="board" hidden>
+<div class="control"><h2>Одни данные, три решения</h2>
+<label><input id="mono" type="checkbox">Без цвета</label>
+<button id="stress" aria-pressed="false">Изменить условие</button>
+<button id="back">К разбору</button></div>
+<div id="triptych" aria-live="polite"></div>
+</section>
+</div>
+<div id="contrast" hidden></div>
+<footer><span>2.5 · Авторские учебные эскизы. Данные и иллюстрации условные.</span><span>Работает без сети</span></footer>
+<script>
+'use strict';
+// Only bundled editorial data is interpolated. No file input, storage or network.
+const works=/*workshop*/[], pairs=/*contrasts*/[];
+const $=id=>document.getElementById(id);
+let pair=false, index=0, idea=0, serial=0;
+function cup(size=''){
+  const id='c'+serial++;
+  return `<svg aria-hidden="true" class="cup ${size}" viewBox="0 0 260 208">
+  <defs><linearGradient id="${id}"><stop stop-color="#162b61"/><stop offset=".18" stop-color="#426cb8"/><stop offset=".42" stop-color="#254d9d"/><stop offset=".87" stop-color="#0e2457"/><stop offset="1" stop-color="#172e63"/></linearGradient>
+  <radialGradient id="${id}s"><stop stop-color="#35280d" stop-opacity=".38"/><stop offset="1" stop-color="#332410" stop-opacity="0"/></radialGradient>
+  <pattern id="${id}g" width="31" height="27" patternUnits="userSpaceOnUse"><circle cx="5" cy="21" r="1.1" fill="white" opacity=".32"/><circle cx="17" cy="6" r="1.2" fill="#091d4c"/><circle cx="29" cy="17" r=".7" fill="#fff"/></pattern></defs>
+  <ellipse cx="132" cy="182" rx="125" ry="23" fill="url(#${id}s)"/>
+  <path d="M177 62 C263 17 266 151 167 141" fill="none" stroke="#182e68" stroke-width="19"/>
+  <path d="M193 56 C247 36 252 110 205 130" fill="none" stroke="#5d83c5" stroke-width="3"/>
+  <path d="M54 157 L57 178 Q112 197 165 178 L166 157Z" fill="#c48a5b"/>
+  <path d="M21 36 Q24 134 53 168 Q108 188 167 168 Q194 129 198 36Z" fill="url(#${id})"/>
+  <path d="M21 36 Q24 134 53 168 Q108 188 167 168 Q194 129 198 36Z" fill="url(#${id}g)"/>
+  <ellipse cx="109.5" cy="36" rx="88" ry="25" fill="#10254b" stroke="#8aa5cc" stroke-width="4"/>
+  <path d="M29 40 Q103 73 182 49 M43 68 Q44 98 55 121" fill="none" stroke="#bbdafa" stroke-width="3" opacity=".45"/>
+  </svg>`;
+}
+const line=(a,b)=>`<div class="line"><span>${a}</span><b>${b}</b></div>`;
+const center=(...v)=>'<div class="center">'+v.map(x=>'<div>'+x+'</div>').join('')+'</div>';
+const panel=(a,b,mid,c,d)=>`<div class="head"><b>${a}</b><small>${b}</small></div>${mid}<div class="foot"><span>${c}</span><b>${d}</b></div>`;
+function scene(id,i,x){
+  if(id==='clay'){
+    const shape=(n,t)=>cup(n)+'<div class="shelf">'+t+'</div>';
+    const mid=i===0?center(shape('small','220 мл · 890 ₽'),shape('','350 мл · 1 190 ₽')):
+      i===1?center('<div class="macro">'+cup()+'</div>',shape('','350 мл · 1 190 ₽')):
+      '<div class="big">Сервиз на '+(x?'двоих':'троих')+'</div>'+center(...Array(x?2:3).fill('').map(()=>cup()));
+    return panel('Лён','Синяя глазурь · 350 мл',mid,x?'Запросили 3, осталось 2':'3 чашки по 1 190 ₽',x?'Можно 2 за 2 380 ₽':'3 570 ₽');
+  }
+  if(id==='sound'){
+    const samples=['#e2be88','#b97c47','#decdac'].map((c,j)=>x&&j===1?
+      '<div class="swatch empty">Нет фото</div>':'<div class="swatch" style="--wood:'+c+'"></div>');
+    const mid=i===0?center(...samples.map((s,j)=>s+['Ясень','Дуб','Клён'][j])):
+      i===1?'<div class="cut">'+samples.join('')+'</div>Срез · отделка и основание':
+      '<div class="wall">'+samples[0]+samples[1]+'<div class="door">Вход</div>'+samples[2]+'</div>';
+    return panel('Слой','Бюро акустики · 03',mid,'А12 / Д04 / К17',x?'Д04 · уточнить отделку':'Три образца');
+  }
+  if(id==='queue'){
+    const tile=(title,a,b)=>'<div class="tile"><b>'+title+'</b>'+line(a,b)+'</div>';
+    const ids=x?'№41':'№41, №43';
+    const mid=i===0?'<div class="big">'+(x?'1 дело':'2 дела')+'</div><div>'+line('Передать Лене',ids)+line('Доставка','№42')+line('Уже закрыты',x?'№43, №44':'№44')+'</div>':
+      i===1?center(tile('Очередь',ids,'Открыто'),tile('№41 · возврат','Назначить','Лена')):
+      '<div class="bays"><article>Входящие<p>№41 · возврат</p><p class="'+(x?'closed':'')+'">№43 · '+(x?'закрыто':'возврат')+'</p></article><article>Стол Лены<p class="slot">К передаче<br><b>'+ids+'</b></p></article></div>';
+    return panel('Возвраты','Назначение · 04',mid,x?'№43 закрыто коллегой':'Только открытые',ids);
+  }
+  if(id==='field'){
+    const value=x?'1 303':'1 302';
+    const mid=i===0?'<div><div class="big">'+value+'</div>кВт·ч</div>'+line('Было 1 270',x?'+33':'+32'):
+      i===1?'<div>'+line('М17 · исправить',value)+line('М71 · не пройден','940')+'</div>':
+      `<div class="map"><svg viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 90H95V0M300 72H190V160M0 145H150V18H300" stroke="#437064" fill="none" stroke-width="10"/>
+        <path d="M57 61H150V102H238" fill="none" stroke="#cff482" stroke-width="2" stroke-dasharray="4 4"/>
+        <circle cx="57" cy="61" r="6" fill="#cff482"/><circle cx="238" cy="102" r="6" fill="white"/>
+        </svg><div class="m17"><b>М17</b> · ${value}</div><div class="m71">М71 · 940</div></div>`;
+    return panel('Прибор М17',x?'Нет сети':'На связи',mid,'Обход · 01 / 02',x?'На устройстве · ждёт отправки':'Ввод показания');
+  }
+  if(id==='zero'){
+    const vals=[[42,20],[x?0:18,30],[36,25]],day=['Пн','Вт','Ср'];
+    const mid=i===0?center(...vals.map((v,j)=>'<div class="plot">'+v.map(z=>'<div class="bar" style="--size:'+z*1.85+'%"><span>'+z+'</span></div>').join('')+'</div>'+day[j])):
+      i===1?'<div>Минимум · вторник</div>'+center(...vals[1].map(v=>'<div class="big">'+v+'</div>')):
+      '<div>'+vals.map((v,j)=>line(day[j],v.join('  /  '))).join('')+'</div>';
+    return panel('Порции','Север / Юг',i===0?'<div class="legend"><span>Север</span><span>Юг</span></div>'+mid:mid,x?'Вт · ноль подтверждён':'Вт · минимум Севера',vals[1].join(' / '));
+  }
+  const name='<strong>'+(x?'До того как на набережной зажгутся фонари':'Пауза')+'</strong>';
+  const date='<div class="date">20 апреля</div>', hall='<div class="hall">ЗАЛ №7</div>';
+  const calendar='<div class="day">20</div><div class="month"><span>Апреля</span><span>Зал №7</span></div>'+name;
+  const venue=name+`<svg aria-label="Схема зала номер семь" viewBox="0 0 230 115">
+    <path d="M20 103V12H210V103H137M97 103H20M69 12V52M166 103V70M167 44H210" stroke="currentColor" stroke-width="6" fill="none"/>
+    <text x="115" y="75" font-size="64" text-anchor="middle" fill="currentColor">7</text>
+    <text x="34" y="86" font-size="17" fill="currentColor">ЗАЛ</text>
+  </svg>`+date;
+  return '<div class="poster '+['type','calendar','venue'][i]+(x?' long':'')+'">'+[hall+name+date,calendar,venue][i]+'</div>';
+}
+function illustration(id,bad){
+  if(id==='scale')return cup(bad?'':'small')+cup();
+  const samples={
+    surface:['<span class="swatch" style="--wood:#d4aa73"></span>Шаг 8 мм','Фактура<br>гарантирует<br>тишину'],
+    batch:['№41 · Лене<br>№43 · закрыто','Назначить оба'],
+    sync:['На устройстве<br>Ждёт сети','Отправлено'],
+    zero:['0, 30, нет данных','0, 30, 0'],
+    title:['Пауза<br>20 апреля','До того как на набереж…'],
+    receipt:['1 800 ₽ в месяц<br>21 600 ₽ в год','Итого 1 800 ₽'],
+    motion:['Выбран синий','Идёт переход…'],
+    layers:['<span>Дом</span><span class="block">Дома</span>','Заменить всё'],
+    path:['17 мин<br>Без ступеней','12 мин<br>Лестница'],
+    glyph:['<span class="block">II</span><span class="block">▶</span>','<span class="block">II</span><span class="block">Ⅱ</span>'],
+    focus:['Глава 2 [1]<br>К примечанию','Глава [1. Текст на полстраницы] 2']
+  };
+  return samples[id][Number(bad)];
+}
+function draw(){
+  const d=(pair?pairs:works)[index];
+  $('index').textContent=(pair?'Пара ':'Работа ')+String(index+1).padStart(2,'0')+' / '+(pair?'12':'06');
+  $('title').textContent=d.title;
+  $('work').hidden=pair;$('contrast').hidden=!pair;
+  if(pair){
+    $('contrast').innerHTML='<div class="pair">'+[false,true].map(bad=>
+      `<article class="sample"><h2>${bad?'Где ломается':'Когда уместно'}</h2><div class="picture">${illustration(d.id,bad)}</div><p>${bad?d.bad:d.good}</p></article>`).join('')+'</div><h2>'+d.factor+'</h2><p style="margin:12px 0">'+d.test+'</p>';
+    return;
+  }
+  const current=d.ideas[idea], x=$('changed').checked;
+  [...$('ideas').children].forEach((btn,j)=>btn.setAttribute('aria-pressed',String(idea===j)));
+  $('source').textContent=d.basis;
+  $('stage').innerHTML='<div class="sheet '+d.id+'">'+scene(d.id,idea,x)+'</div>';
+  $('stress').setAttribute('aria-pressed',String(x));
+  $('triptych').innerHTML=$('board').hidden?'':d.ideas.map((v,j)=>
+    `<article><h2>0${j+1} · ${v.title}</h2><div class="sheet ${d.id}">${scene(d.id,j,x)}</div><p>${v.risk}</p></article>`).join('');
+  $('event').innerHTML=x?'<b>Условие изменилось</b><p>'+d.change+'</p><p><b>Исправление.</b> '+d.fix+'</p>':'<b>Задача</b><p>'+d.brief+'</p>';
+  $('notes').innerHTML='<small class="label">Эскиз 0'+(idea+1)+'</small><h2>'+current.title+'</h2><p>'+current.scene+'</p><b>На телефоне</b><p>'+current.mobile+'</p><b>Где проиграет</b><p>'+current.risk+'</p><b>Проверка</b><p>'+current.test+'</p><b>Выбор автора · '+d.ideas[0].title+'</b><p>'+d.choice+'</p>';
+  const link=document.createElement('button');link.textContent='Посмотреть контрпример';
+  link.onclick=()=>{switchTo(true,pairs.findIndex(p=>p.id===d.pair));$('pick').focus()};
+  $('notes').append(link);
+}
+function choose(n){
+  index=n;idea=0;$('changed').checked=false;$('pick').selectedIndex=n;
+  if(!pair)$('ideas').replaceChildren(...works[n].ideas.map((v,j)=>{
+    const b=document.createElement('button');b.textContent=v.title;b.onclick=()=>{idea=j;draw()};return b;
+  }));
+  draw();
+}
+function switchTo(mode,n=0){
+  pair=mode;
+  $('cases').setAttribute('aria-pressed',String(!mode));
+  $('pairs').setAttribute('aria-pressed',String(mode));
+  $('pick').replaceChildren(...(mode?pairs:works).map((d,j)=>new Option(String(j+1).padStart(2,'0')+'  /  '+d.title,d.id)));
+  choose(n);
+}
+$('pick').onchange=e=>choose(e.target.selectedIndex);$('changed').onchange=draw;
+$('cases').onclick=()=>switchTo(false);$('pairs').onclick=()=>switchTo(true);
+$('compare').onclick=()=>{
+  $('board').hidden=!$('board').hidden;
+  $('compare').setAttribute('aria-expanded',String(!$('board').hidden));
+  draw();
+  if(!$('board').hidden){$('mono').focus({preventScroll:true});$('board').scrollIntoView({block:'start'})}
+};
+$('back').onclick=()=>{
+  $('board').hidden=true;$('compare').setAttribute('aria-expanded','false');
+  $('compare').focus({preventScroll:true});$('title').scrollIntoView();
+};
+$('stress').onclick=()=>{$('changed').checked=!$('changed').checked;draw()};
+$('mono').onchange=()=>$('triptych').classList.toggle('mono',$('mono').checked);
+if(works.length)switchTo(false);
+else $('title').textContent='Собери мастерскую командой studio.py exhibit workshop.html';
+</script></html>

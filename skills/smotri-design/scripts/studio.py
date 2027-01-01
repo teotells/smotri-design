@@ -133,8 +133,8 @@ def answers(args, db):
         if "probe" in q:
             record["follow_up"] = q["probe"]
         out.append(record)
-    emit({"observations": out, "unknown_ids": unknown,
-          "note": "Ответы пользователя — наблюдения в заданном контексте. Пропуск не означает отказ."})
+    return {"observations": out, "unknown_ids": unknown,
+          "note": "Ответы пользователя — наблюдения в заданном контексте. Пропуск не означает отказ."}
 
 
 def main():
@@ -152,6 +152,26 @@ def main():
     b.add_argument("--change", action="store_true")
     c = commands.add_parser("review", help="Ожидаемый результат и риски")
     c.add_argument("id")
+    profile = commands.add_parser("profile", help="Собрать черновик правила из переданных ответов")
+    profile.add_argument("file", type=Path)
+    profile.add_argument("--only", nargs="+", required=True, help="Коды исходных ответов")
+    profile.add_argument("--kit", required=True)
+    profile.add_argument("--style", required=True)
+    profile.add_argument("--route", help="Предпочтение среди подходящих композиций")
+    profile.add_argument("--reason", required=True)
+    profile.add_argument("--effect", choices=("prefer", "avoid"), default="prefer")
+    profile.add_argument("--when", action="append", default=[])
+    profile.add_argument("--except", dest="exceptions", action="append", default=[])
+    candidate = commands.add_parser("candidate", help="Превратить выбранную идею из JSON плана в метки для сверки")
+    candidate.add_argument("file", type=Path)
+    candidate.add_argument("route")
+    candidate.add_argument("--project", required=True)
+    candidate.add_argument("--context", required=True)
+    for name in ("cases", "contrasts"):
+        cmd = commands.add_parser(name, help="Список или один разбор по ID")
+        cmd.add_argument("id", nargs="?")
+    exhibit = commands.add_parser("exhibit", help="Собрать автономную мастерскую")
+    exhibit.add_argument("output", type=Path)
     commands.add_parser("list", help="Индекс контрольных заданий")
     args = p.parse_args()
     try:
@@ -159,7 +179,51 @@ def main():
             return design(args)
         db = json.loads(text(ATLAS))
         if args.cmd == "answers":
-            return answers(args, db)
+            return emit(answers(args, db))
+        if args.cmd == "profile":
+            items = answers(args, db)["observations"]
+            if set(args.only) != {item["id"] for item in items}:
+                raise ValueError("Проверь коды и наличие непустых ответов.")
+            styles = json.loads(text(ATLAS.with_name("styles.json")))
+            if not any(s["id"] == args.style and args.kit in s["fits"] for s in styles):
+                raise ValueError("Выбери совместимые стиль и набор.")
+            rule = dict(status="draft", sources=args.only, kit=args.kit, style=args.style,
+                        reason=clean(args.reason,400), effect=args.effect, when=[clean(v) for v in args.when])
+            if args.route:
+                kits = json.loads(text(ATLAS.with_name("kits.json")))
+                if not any(r["id"]==args.route for k in kits if k["id"]==args.kit for r in k["routes"]):
+                    raise ValueError("Композиция из другого набора.")
+                rule["route"] = args.route
+            rule["except"] = [clean(v) for v in args.exceptions]
+            return emit(dict(format="smotri-profile-1", rules=[rule]))
+        if args.cmd == "candidate":
+            plan = json.loads(text(args.file))
+            if isinstance(plan,dict) and "art" in plan:
+                plan = plan["art"]
+            if isinstance(plan,dict) and isinstance(plan.get("ideas"),list):
+                for x in plan["ideas"]:
+                    if isinstance(x,dict) and x.get("route") == args.route and isinstance(x.get("axes"),dict):
+                        return emit(signature(dict(x["axes"], project=args.project, context=args.context)))
+            raise ValueError("Такой идеи нет в плане.")
+        if args.cmd in ("cases","contrasts","exhibit"):
+            from direction import data
+            if args.cmd == "exhibit":
+                if args.output.suffix.lower() != ".html":
+                    raise ValueError("Выбери новый файл .html.")
+                page = text(ATLAS.with_name("exhibit.html"))
+                for key in ("workshop","contrasts"):
+                    blob = json.dumps(data(key), ensure_ascii=False).replace("<", r"\u003c")
+                    page = page.replace("/*"+key+"*/[]", blob)
+                with args.output.open("x", encoding="utf-8") as f:
+                    f.write(page)
+                return emit(dict(file=str(args.output)))
+            rows = data("workshop" if args.cmd=="cases" else "contrasts")
+            if not args.id:
+                return emit({x["id"]:x["title"] for x in rows})
+            for row in rows:
+                if row["id"] == args.id:
+                    return emit(row)
+            raise ValueError("Код разбора не найден.")
         if args.cmd == "list":
             return emit({x["id"]:x["product"] for x in db["tests"]})
         test = next((x for x in db["tests"] if x["id"] == args.id.upper()), None)

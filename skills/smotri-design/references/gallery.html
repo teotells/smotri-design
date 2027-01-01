@@ -196,6 +196,15 @@ h2{font-size:31px}
 @media(max-width:460px){.brand{font-size:clamp(22px,6.35vw,29px);gap:7px}.brand svg{width:34px}#about span{display:none}}
 #movement{display:flex;gap:.65rem 1.6rem;flex-wrap:wrap;margin:-.25rem 0 1.4rem;font-size:.95rem}
 #movement a{color:var(--red);padding-block:.625rem}
+#board{background:#edece5;padding:16px;margin-bottom:20px;overflow-wrap:anywhere}
+#board>div{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 0;border-top:1px solid #bcbab1}
+#board span{flex:1;min-width:140px}
+button.pin,#content button.pin{background:var(--ink);color:var(--paper);border-radius:6px;padding:10px 14px;font-size:15px;margin:4px 0}
+#board>button{margin-left:16px}
+#content .pinform{padding:12px 0;margin:8px 0}
+#content .pinform summary{cursor:pointer;font-size:17px}
+.pinform label,.pinform output{display:block;font:16px/1.4 system-ui;margin-top:10px}
+.pinform input,.pinform textarea,.pinform select{display:block;width:100%;min-width:0;box-sizing:border-box;border:1px solid #797971;background:white;color:#202020;font:inherit;padding:10px;margin-top:4px}
 </style>
 </head>
 <body>
@@ -210,6 +219,7 @@ h2{font-size:31px}
 <label class="search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8.5" cy="8.5" r="6.7"/><path d="M13.5 13.5L19 19"/></svg><input type="search" id="query" autocomplete="off" aria-label="Поиск" aria-keyshortcuts="/"><kbd>/</kbd></label>
 </div>
 <aside id="movement" hidden><a href="motion.html">Альбом движения</a><a href="motion-lab/index.html">Демо на React</a></aside>
+<section id="board" hidden aria-label="Мои опоры"></section>
 <section class="tools" aria-label="Фильтры">
 <div class="finder">
 <select id="source" aria-label="Источник"></select>
@@ -487,6 +497,55 @@ function start({works,kits,styles,facets,studies,books,screens={},catalogNotes={
     try{const u=new URL(url);if(u.protocol==='https:')a.href=u.href}catch{}
     return a;
   }
+  // Local session only. Export includes identifiers and notes, never image bytes.
+  const pins=new Map();
+  const box=by('board');
+  const exportPins=button('Скачать подборку',()=>{
+    const payload={format:'smotri-board-2.5',items:[...pins.values()]};
+    const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+    const a=el('a');a.href=url;a.download='smotri-board.json';a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),3000);
+  },'pin');
+  function drawPins(){
+    box.replaceChildren();
+    box.hidden=!pins.size;
+    if(!pins.size)return;
+    const head=el('strong','Мои опоры · '+pins.size+' из 3');
+    box.append(head,exportPins,el('p','До закрытия страницы. В файл войдут ссылки и ваши заметки.','hint'));
+    for(const [k,p] of pins){
+      const row=el('div');
+      const show=button(p.id+(p.frame?' · '+p.frame:''),()=>openKey(k),'pin');
+      const remove=button('Убрать',()=>{pins.delete(k);drawPins();box.querySelector('button:not(:disabled)')?.focus()},'pin');
+      remove.setAttribute('aria-label','Убрать '+k);
+      row.append(show,el('span',p.role+' · '+p.region+' · '+p.note),remove);
+      box.append(row);
+    }
+  }
+  function pinForm(w,n,source){
+    const k=w.id+(n?'@'+n:'');
+    const old=pins.get(k);
+    const details=el('details','','pinform');
+    const title=el('summary',old?'Изменить опору':'Взять в подборку');
+    const role=el('select');
+    for(const label of ['приём','действие','граница'])role.add(new Option(label,label));
+    role.value=old?.role||'приём';
+    const region=el('input'),note=el('textarea'),status=el('output');
+    region.maxLength=120;region.placeholder='Например, линия под чашками';
+    region.value=old?.region||'';note.maxLength=320;note.rows=3;note.value=old?.note||'';
+    details.append(title);
+    for(const [name,input] of [['Роль',role],['Область кадра',region],['Что взять или где приём помешает',note]]){
+      const label=el('label',name);label.append(input);details.append(label);
+    }
+    const save=button('Сохранить опору',()=>{
+      if(!region.value.trim() || !note.value.trim()){status.textContent='Заполни область и заметку.';return}
+      if(pins.size>=3&&!pins.has(k)){status.textContent='В подборке три опоры. Убери одну в списке над фильтрами.';return}
+      pins.set(k,{id:w.id,frame:n,source,role:role.value,region:region.value.trim(),note:note.value.trim()});
+      title.textContent='Изменить опору';status.textContent='Сохранено · '+pins.size+' из 3. Скачать можно над фильтрами.';
+      drawPins();
+    },'pin');
+    details.append(save,status);
+    return details;
+  }
   function showExtra(w,article){
     const group=extras.get(w.id),note=notes.get(w.id);
     if(note){
@@ -516,7 +575,7 @@ function start({works,kits,styles,facets,studies,books,screens={},catalogNotes={
       anchor.setAttribute('aria-label','Ссылка на кадр '+(i+1));
       links.append(anchor,linkTo(pic.source,'К публикации'));
       if(pic.url!==pic.source)links.append(linkTo(pic.url,Number.isFinite(pic.at)?'Ролик':'Исходное изображение'));
-      f.append(links);
+      f.append(links,pinForm(w,i+1,pic.source));
       article.append(f);
     });
     article.append(list(group,{mind:'Гипотеза о восприятии',transfer:'Как перенести в проект',test:'Как проверить'}));
@@ -543,6 +602,7 @@ function start({works,kits,styles,facets,studies,books,screens={},catalogNotes={
       }
     }catch{}
     if(window.SMOTR.mode&&w.image)article.append(linkTo(w.image,'Кадр у автора','original'));
+    if(w.image)article.append(pinForm(w,0,w.url));
     if(w.credit)article.append(el("p",w.credit,"hint"));
     const study=studyIndex.get(w.id);
     if(study){
@@ -686,7 +746,7 @@ function start({works,kits,styles,facets,studies,books,screens={},catalogNotes={
   };
   window.addEventListener('hashchange',()=>{clearTimeout(pendingWrite);sync()});
   window.addEventListener('keydown',e=>{
-    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.('input,select,textarea'))return;
     if(panel.open){
       if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
     }else if(e.key==='/'&&document.activeElement!==query){e.preventDefault();query.focus()}

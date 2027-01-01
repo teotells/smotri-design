@@ -9,3 +9,7 @@ atlas-offline.html
 .env
 .env.*
 *.tar.gz
+smotri-profile*.json
+smotri-board*.json
+smotri-plan*.json
+workshop.html
