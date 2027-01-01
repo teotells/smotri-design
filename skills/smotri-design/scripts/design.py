@@ -333,7 +333,7 @@ def proposals(args, q, kit, styles, blocked):
             continue
         if row["id"] in blocked:
             continue
-        if row["id"]!=args.route and row["id"] not in authored and not cues(row) and (row.get("needsCue") or
+        if row["id"] not in (args.route,getattr(args,"editorial_route",None)) and row["id"] not in authored and not cues(row) and (row.get("needsCue") or
                 (kit["id"]=="landing" and overlap(negative,terms(row["cues"])))):
             continue
         r = dict(row,styles=[s for s in row["styles"] if s not in blocked])
@@ -345,6 +345,10 @@ def proposals(args, q, kit, styles, blocked):
     by_fit = sorted(routes,key=lambda r:(-fit(r),tie(r)))
     if args.route and args.route not in {r["id"] for r in routes}:
         raise ValueError("Проверь ID композиции, выбранный кит и исключения.")
+    requested=getattr(args,"editorial_route",None)
+    if requested and not args.route and args.variant==1 and not authored:
+        relevant=next((r for r in routes if r["id"]==requested and r.get("alternatives")),None)
+        if relevant:subject=relevant
     if kit["id"]=="landing" and authored:
         alternatives={}
         routes=rotate(by_fit,args.variant-1)
@@ -668,8 +672,13 @@ def main():
         if name=="plan":
             c.set_defaults(art=True)
             c.add_argument("--brief",type=Path,help="Локальный структурированный бриф JSON")
+            c.add_argument("--page-only",action="store_true",help="Только содержание и карта блоков")
+            c.add_argument("--material",type=Path,action="append",default=[],help="Локальный текст или HTML для поиска оснований")
             c.add_argument("--explain",action="store_true",help="Объяснить выбор и показать ограничения")
             c.add_argument("--compact",action="store_true",help="Задача, три идеи, опоры и риск")
+            c.add_argument("--focus",help="Приоритет содержания первого экрана")
+            c.add_argument("--actor",help="Кто принимает решение")
+            c.add_argument("--doubt",help="Главное сомнение посетителя")
             c.add_argument("--fact", help="Проверенное свойство материала")
             c.add_argument("--detail", help="Видимая деталь, определяющая композицию")
             c.add_argument("--goal", help="Главное действие или впечатление")
@@ -709,8 +718,10 @@ def main():
         if not 1<=a.limit<=250:p.error("Выбери от 1 до 250 правил.")
         result=books(a.query,a.kit,a.group)[:a.limit]
     else:
-        db=load("collection")
-        studies=load("studies")
+        page_only=bool(a.cmd=="plan" and a.page_only)
+        if not page_only:
+            db=load("collection")
+            studies=load("studies")
         if a.cmd=="stats":result=counters(db,studies)
         elif a.cmd=="show":
             index={w["id"]:w for w in db["works"]}
@@ -747,18 +758,50 @@ def main():
                     return
         else:
             try:
-                a.views=motion.layouts()
-                a.motion_ids=motion.catalog().keys()
+                a.views=motion.layouts() if a.route or not page_only else {}
+                a.motion_ids=motion.catalog().keys() if not page_only else ()
                 a.view=a.route if a.route in a.views else None
                 if a.view:
                     if a.kit and a.kit!="motion":p.error("Компоновка взаимодействия относится к набору motion.")
                     a.kit,a.route="motion",None
                 import brief
-                if a.compact and a.art_only:p.error("Выбери один формат вывода.")
+                if sum((a.compact,a.art_only,a.page_only))>1:p.error("Выбери один формат вывода.")
+                if a.page_only and a.explain:p.error("Для --page-only смотри reason в JSON. --explain относится к композиции.")
+                if a.art_only and (a.material or a.explain):p.error("Для источников и разбора убери --art-only.")
                 data=brief.prepare(a,kits,motion)
+                import editorial
+                page=None
+                predicted=a.kit or next((k["id"] for k in kits if any(r["id"]==a.route for r in k["routes"])),None)
+                if not predicted:
+                    ranked=shortlist(norm(a.query),kits,True)
+                    if ranked:predicted=ranked[0][1]["id"]
+                if "editorial" in data and not isinstance(data["editorial"],dict):p.error("Проверь объект editorial.")
+                if a.page_only or a.material or "editorial" in data or predicted in ("landing","corporate","commerce","portfolio","media","service","education","health","culture"):
+                    page=editorial.render(a.intake,data.get("editorial",{}),a.fact)
+                    if a.material:
+                        import research
+                        if len(a.material)>12:p.error("Передай не больше 12 файлов за раз.")
+                        page["research"]=[research.scan(path,page["reason"]["phrase"]) for path in a.material]
+                    if a.page_only:
+                        if a.json:print(json.dumps(page,ensure_ascii=False,indent=2))
+                        else:editorial.show(page)
+                        return
+                    if predicted=="landing" and (page["reason"]["field"]!="inferred" or "editorial" in data):
+                        a.editorial_route=editorial.ROUTES.get(page["focus"]) if page["blocks"][0]["claims"] else None
+                    if page["blocks"][0]["body"] and not a.fact:
+                        a.fact=page["blocks"][0]["body"][0]
+                    if not a.goal and page["reason"]["field"]=="focus":a.goal=page["reason"]["phrase"]
                 result=directions(a,kits,styles,db,studies)
                 apply_motion(result,a,motion)
                 a.director.finish(result)
+                if page:
+                    result["page"]=page
+                    editorial.bind(page,result)
+                    for idea in result["art"]["ideas"]:
+                        idea["content"]=dict(first=page["blocks"][0]["title"],basis=page["blocks"][0]["claims"],
+                            next=page["blocks"][0]["transition"],question=page["reason"]["question"])
+                    if page["blocks"][0]["body"] and page["reason"]["field"]!="inferred":
+                        result["art"]["rationale"]=page["reason"]["phrase"]+" · "+page["reason"]["question"]
                 result["brief"]=dict(a.intake,surface=result["kit"]["id"])
                 if a.explain:
                     result["explain"]=brief.explain(a,result,kits,shortlist(norm(a.query),kits,True))
@@ -767,6 +810,7 @@ def main():
                     if a.json:print(json.dumps(compact,ensure_ascii=False,indent=2))
                     else:
                         print(compact["kit"],"·",compact["goal"])
+                        if "content" in compact:print("Первый экран —",compact["content"]["first"])
                         print("Проверить —",compact["doubt"])
                         for row in compact["directions"]:print(row["id"],"·",row["title"])
                         print("Основание —",compact["why"])
@@ -798,6 +842,7 @@ def main():
         for b in result:print_book(b)
     elif a.cmd=="plan":
         from direction import show
+        if "page" in result:editorial.show(result["page"])
         show(result["art"])
         if a.explain:print(json.dumps(result["explain"],ensure_ascii=False,indent=2))
         print(result["workflow"],"\n")

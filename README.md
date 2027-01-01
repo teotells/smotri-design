@@ -4,6 +4,31 @@
 
 [Установка](#установка-на-mac) / [Анимация и React](#анимация-и-react) / [Как поставить задачу](#дай-ему-задачу) / [Проверка](#проверки-и-сравнение-версий)
 
+## Версия 4.0 · От запроса до текста страницы
+
+> $smotri-design Переделай страницу школы фотографии. Люди приходят после работы. Главное — успеть на занятие и понять, нужна ли своя камера. По вторникам и четвергам начинаем в 19:30 по Москве, можно прийти со смартфоном. Занятие стоит 2 400 ₽, свет и реквизит включены. Запись в календаре. Сначала дай наполнение.
+
+**Вечерняя съёмка по вторникам и четвергам**
+
+Начинаем в 19:30 по Москве. Можно снимать на смартфон. Занятие стоит 2 400 ₽, свет и реквизит входят в стоимость.
+
+**Выбрать занятие** открывает календарь, если его адрес и работа подтверждены. Если заказчик меняет главный вопрос на стоимость, первым ответом станет цена и то, что в неё входит. Те же факты приводят к другой последовательности блоков.
+
+[План и результаты](PLAN-3-4.md) / [Редакторский проход](skills/smotri-design/references/content.md) / [Примеры](skills/smotri-design/references/content-examples.md) / [Формат и команды](skills/smotri-design/references/content-tools.md) / [Установка](#установка-на-mac)
+
+Для вызова скилла достаточно обычного сообщения. Агент изучает предоставленные материалы, проверяет первичные источники доступными инструментами, отделяет факты от пожеланий и пишет текст по блокам. У отдельных команд локальная задача — извлечь отрывки, подсветить разногласия, предложить порядок и проверить переданные результаты. Они работают без сети и не подтверждают правдивость объявления.
+
+### Посмотреть до установки
+
+Из корня репозитория на Python 3.9+ запусти две команды. Они читают одни и те же учебные сведения, включая старый тариф и данные чужой школы, которые не должны попасть в текст.
+
+```sh
+python3 -B skills/smotri-design/scripts/design.py plan --brief skills/smotri-design/references/sample-brief.json --page-only
+python3 -B skills/smotri-design/scripts/design.py plan --brief skills/smotri-design/references/sample-brief.json --page-only --focus "Цена"
+```
+
+В JSON поле page содержит блоки, источники, пропуски и проверки. Для чистого текста есть `content.py copy`, для сравнения со снимком текста из макетов — `content.py check`. Для состояний в подборке есть [30 учебных сценариев](skills/smotri-design/references/situations.json) с исходными данными, сбоем и восстановлением. Короткий запуск — `python3 -B skills/smotri-design/scripts/content.py cases admin`.
+
 ## Версия 3 · Что именно просит человек
 
 [План 3 и 4](PLAN-3-4.md) / [Бриф и источники](skills/smotri-design/references/brief.md)
@@ -226,6 +251,9 @@ bash install.sh && bash install.sh --check
 bash mac-test.sh
 python3 -B test-smotri.py
 python3 -B test-direction.py
+python3 -B test-brief.py
+python3 -B test-content.py
+python3 -B smotri_bench.py . --strict
 python3 skills/smotri-design/scripts/atlas.py search "таблица массовая правка" --limit 3
 python3 skills/smotri-design/scripts/atlas.py search "типографика" --visual
 python3 skills/smotri-design/scripts/studio.py list

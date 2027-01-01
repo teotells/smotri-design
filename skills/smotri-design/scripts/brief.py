@@ -28,7 +28,14 @@ NEG = re.compile(
     r"(?:(?:онлайн|платн\w*|встроенн\w*|сам\w*|нов\w*|лишн\w*|отдельн\w*|блок\w*|анимации|перехода|"
     r"онлайн[- ]оплат\w*|new|online|a|the)\s+){0,2}"
     r"(?:график\w*|диаграмм\w*|оплат\w*|плат[её]ж\w*|корзин\w*|каталог\w*|логотип\w*|брендинг\w*|"
-    r"икон\w*|чарт\w*|отзыв\w*|тариф\w*|форм\w*|charts?|graphs?|checkout|payment\w*|cart|logo|catalog\w*)\b", re.I)
+    r"икон\w*|чарт\w*|отзыв\w*|цен[уаые]?|стоимост\w*|форм\w*|charts?|graphs?|checkout|payment\w*|cart|logo|catalog\w*)\b", re.I)
+# A restriction on the first screen is local to that screen.
+LATER = re.compile(r"\b(?:на перв(?:ом экране|ый экран)|в перв(?:ом блоке|ый блок)|в начале|на обложке|ниже|после выбора|во втором блоке|внизу|в конце|below the fold)\b",re.I)
+WORK_ORDER = re.compile(r"\b(?:сначала|в первую очередь)\s+(?:дай|подготовь|сделай|покажи|пришли|согласуем|напиши|обсудим)\s+(?:мне |только |пока |общ\w* |чернов\w* )*(?:наполнение|текст[ыа]?|копирайт|структуру|макет\w*|прототип\w*|идеи|варианты дизайна|концепци\w*|план|бриф|эскиз\w*|контент)\b",re.I)
+DENY_AFTER = re.compile(r"\b(?:цен[ауые]?|тариф\w*|отзыв\w*|график\w*|логотип\w*|оплат\w*|каталог\w*)\s+"
+                        r"не (?:нуж\w*|показыва\w*|вывод\w*|добавля\w*|публику\w*)\b",re.I)
+FOCUS = re.compile(r"(?:(?:сдела\w* |главный )?акцент\b|на первом экране|в первую очередь|сначала (?:расскажи|покажи|дай)|главное\b|в приоритете|важнее всего|primary focus)",re.I)
+PROTECTED = re.compile(r"внутренн\w+ (?:заметк|информац|данн|цифр)|не (?:публиковать|для (?:сайта|публикации))|конфиденц|только для команды|private|confidential",re.I)
 ASSET = re.compile(
     r"\b(?:(?:логотип\w*|лого|айдентик\w*|брендбук\w*|фотографи\w*|фото|каталог\w*|logo|photos?)\s+"
     r"(?:(?:уже|already)\s+)?(?:есть|готов\w*|предоставлен\w*|сохраняем|имеется|exists?|ready)|"
@@ -61,7 +68,7 @@ def read(path):
     if not Path(path).is_file() or Path(path).stat().st_size>2_000_000:
         raise ValueError("Нужен локальный бриф до 2 МБ.")
     row=load(path)
-    fields(row,FIELDS+LISTS+["motion"],"брифа")
+    fields(row,FIELDS+LISTS+["motion","editorial"],"брифа")
     for k in FIELDS:
         if k in row:row[k]=string(row[k],k,32000 if k=="query" else 2000)
     for k in LISTS:row[k]=strings(row,k)
@@ -85,6 +92,7 @@ def projection(text):
             return " "
         return remove
     clean=ASSET.sub(remember(assets),text)
+    clean=DENY_AFTER.sub(remember(limits),clean)
     clean=NEG.sub(remember(limits),clean)
     clean=re.sub(r"\b(?:авторск\w*|оригинальн\w*|печатн\w*) график[уаеи]\b|\bо графике\b",
                  "иллюстрация",clean,flags=re.I)
@@ -114,17 +122,32 @@ def prepare(a,kits,motion):
     a.detail=a.detail or data.get("detail")
     a.fact=a.fact or data.get("fact")
     query=raw or goal or data["surface"]
-    parts=sentences(query)
+    # An instruction to move the price below the fold can share a sentence with the main priority.
+    parts=[p.strip() for s in sentences(query) for p in re.split(
+        r"[,;]\s+(?=(?:а |но )?(?:цен[уыа]|стоимост\w*|тариф\w*|отзыв\w*)\s+(?:не |ниже|после|вниз|в конц|[—–-] |пока|публику|покаж|вынос))",s,flags=re.I) if p.strip()]
+    def labelled(names):
+        rx=re.compile(r"^(?:"+names+r")\s*(?:[:—–]| - )\s*(.+)",re.I)
+        return next((m[1].strip().rstrip(".") for s in reversed(parts)
+                     if not PROTECTED.search(s) and (m:=rx.search(s))),None)
+    actor=a.actor or labelled("аудитория|целевая аудитория|кто читает|для кого|читатель|audience") or data.get("actor")
+    doubt=a.doubt or labelled("сомнение|главный вопрос|возражение|опасение|doubt") or data.get("doubt")
+    parts=[s for s in parts if not PROTECTED.search(s) and not (WORK_ORDER.search(s) and not re.search(r"на первом экране|главное|акцент",s,re.I))]
+    must=[s for s in parts if re.match(r"^(?:обязательно|не забудь|требуется|must include)\b",s,re.I)]
     # Extraction preserves wording, without promoting a source or a change of state to a directive.
     if not goal:
         goal=next((s for s in reversed(parts) if re.match(
             r'^(?:цель\b|главное\b|важнее всего\b|помоги\w* |человек\w* (?:нужно|должен)|задача\b|в первую очередь\b|основная цель\b|акцент\b|goal\b)',s,re.I)),None)
-    focus=data.get("focus") or next((s for s in reversed(parts) if re.search(
-        r'(?:сдела\w* акцент|главный акцент|акцент на|на первом экране|в первую очередь|сначала покажи|главное\b|в приоритете|primary focus)',s,re.I)),None)
+    def local(s):
+        later=re.search(r"\b(?:ниже|во втором блоке|в конце|внизу|после выбора|below the fold)\b",s,re.I)
+        return LATER.search(s) and (DENY_AFTER.search(s) or NEG.search(s) or re.search(r"не (?:выноси|вынес|помеща|став|ставь|размеща|публику|выставля)",s,re.I) or
+                later and re.search(r"покаж|постав|вынес|перенес|цен[уыа]|стоимост|отзыв|тариф",s,re.I))
+    focus=a.focus or next((s for s in reversed(parts) if FOCUS.search(s) and not local(s)),None)
+    focus=focus or data.get("focus")
+    deferred=[s for s in parts if local(s)]
     checks=[s for s in parts if re.match(r'^(?:проверь|проверить|предусмотри|протестируй|test |verify )',s,re.I)]
-    tasks=[s for s in parts if s not in checks]
+    tasks=[s for s in parts if s not in checks and s not in deferred and not PROTECTED.search(s)]
     # Keep interaction and safety tests when the test itself is the whole request.
-    base=" ".join(tasks) or query
+    base=" ".join(tasks) or " ".join(checks) or ("сайт" if raw else query)
     if goal and goal not in base:base+=" "+goal
     if focus and focus not in base:base+=" "+focus
     clean,assets,limits=projection(base)
@@ -161,9 +184,11 @@ def prepare(a,kits,motion):
     a.query=clean
     a.goal=goal
     a.exclusions=" ".join(limits).casefold()
-    a.intake=dict(query=raw,positive=clean,actor=data.get("actor"),focus=focus,goal=goal,
-                  doubt=data.get("doubt"),given=data.get("given",[])+assets,avoid=limits,
-                  requires=data.get("requires",[]),checks=data.get("checks",[])+checks,
+    if any(re.fullmatch(r"(?:фото|макро|photos|images)",v,re.I) for v in avoid):
+        a.exclusions+=" без фото"
+    a.intake=dict(query=raw,positive=clean,deferred=deferred,actor=actor,focus=focus,goal=goal,
+                  doubt=doubt,given=data.get("given",[])+assets,avoid=limits,
+                  requires=data.get("requires",[])+must,checks=data.get("checks",[])+checks,
                   change=data.get("change"),motion=dict(data.get("motion",{}),mode=mode),
                   action=action,origin=reason)
     return data
@@ -178,6 +203,10 @@ def summary(result):
                mode=m.get("mode"),directions=[dict(id=i["route"],title=i["title"]) for i in art["ideas"]],
                why=art["rationale"],references=[r["id"] for r in result["references"]],
                risk=art["ideas"][0]["risk"],avoid=b["avoid"],checks=b["checks"])
+    if "page" in result:
+        page=result["page"]
+        small["content"]=dict(focus=page["focus"],first=page["blocks"][0]["title"],
+                              order=[r["id"] for r in page["blocks"]],review=len(page["issues"]))
     if "explain" in result:small["explain"]=result["explain"]
     return small
 
