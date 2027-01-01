@@ -39,16 +39,31 @@ def audit(obs):
     return findings
 
 
-def compare(obs,old=None):
+def compare(obs,old=None,notes=None):
     now=audit(obs)
     result=dict(schema="smotri-review-1",viewport=[obs["width"],obs["height"]],state=obs.get("state"),
                 findings=list(now.values()),manual=ROLES,
                 status="Сигналы измерения. Проверь глазами. Участие людей не предполагается.")
+    if notes is not None:
+        required="id role frame at source evidence impact tryChange test priority".split()
+        if not isinstance(notes.get("items"),list) or any(notes.get(k)!=obs.get(k) for k in ("state","width","height")):
+            raise ValueError("Привяжи замечания к текущему состоянию и размеру.")
+        ids=set()
+        for item in notes["items"]:
+            if not isinstance(item,dict) or set(item)!=set(required) or not all(isinstance(v,str) and v.strip() for v in item.values()):
+                raise ValueError("Проверь поля замечания "+", ".join(required))
+            if item["role"] not in ROLES or item["source"] not in ("model","human") or item["priority"] not in ("P0","P1","P2"):
+                raise ValueError("Проверь роль, источник или приоритет.")
+            if item["id"] in ids or item["id"] in now:raise ValueError("Повтор ID замечания.")
+            ids.add(item["id"])
+        result["notes"]=sorted(notes["items"],key=lambda row:row["priority"])
+        result["unchecked"]=[name for name in ROLES if not any(r["role"]==name for r in notes["items"])]
     if old is not None:
         before=audit(old)
         if any(obs.get(k)!=old.get(k) for k in ("state","width","height")):
             raise ValueError("Повтори на той же ширине, высоте и в том же состоянии.")
-        if set(obs.get("measured",{}))!=set(old.get("measured",{})):
+        if set(obs.get("measured",{}))!=set(old.get("measured",{})) or any(
+            len(old["measured"][k])!=len(v) and len(v)<len(old["measured"][k]) for k,v in obs.get("measured",{}).items()):
             raise ValueError("Состав проверяемых ролей изменился.")
         result.update(cleared=sorted(before.keys()-now.keys()),remaining=sorted(now.keys()&before.keys()),
                       new=sorted(now.keys()-before.keys()))
@@ -59,9 +74,10 @@ def main():
     ap=argparse.ArgumentParser(description="Сверка перед правкой и после неё")
     ap.add_argument("snapshot",type=Path)
     ap.add_argument("--before",type=Path)
+    ap.add_argument("--notes",type=Path)
     a=ap.parse_args()
-    try:print(json.dumps(compare(read(a.snapshot),read(a.before) if a.before else None),ensure_ascii=False,indent=2))
-    except (ValueError,TypeError,OSError,RecursionError) as exc:ap.error(str(exc))
+    try:print(json.dumps(compare(read(a.snapshot),read(a.before) if a.before else None,read(a.notes) if a.notes else None),ensure_ascii=False,indent=2))
+    except (ValueError,TypeError,KeyError,AttributeError,OSError,RecursionError) as exc:ap.error(str(exc))
 
 
 if __name__=="__main__":main()

@@ -1,0 +1,58 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Смотри дизайн · Независимый разбор</title>
+<style>
+*{box-sizing:border-box}body{max-width:1220px;margin:auto;padding:30px clamp(14px,4vw,52px) 80px;background:#f3f1e9;color:#232921;font:17px/1.48 system-ui,sans-serif}
+header,nav,.vote{display:flex;align-items:center;flex-wrap:wrap;gap:8px}header{justify-content:space-between;border-bottom:1px solid #999e93;padding-bottom:16px}
+#brief{max-width:76ch}h1{font:normal clamp(28px,4.2vw,53px)/1.07 Georgia;margin:.7em 0;max-width:25em}h2{font-size:21px;margin:0}
+#choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:28px 0}article{background:white;padding:clamp(16px,2.3vw,28px);border-radius:12px;overflow-wrap:anywhere}
+article span{display:block;font-size:14px;margin-top:16px;color:#565b51}img{display:block;max-width:100%;margin:auto}
+button,select{font:inherit;font-size:15px;min-height:44px;border:1px solid #b8bdaf;padding:8px 14px;border-radius:8px;cursor:pointer;background:transparent;color:inherit}
+button:hover{border-color:#244b39}button[aria-pressed=true],#save{background:#214a38;color:white}button:focus-visible,select:focus-visible{outline:3px solid #bb4517}
+.vote{border-top:1px solid #cccfc7;padding:10px 0}.vote strong{min-width:240px;flex-grow:1}small{display:block;color:#495748}nav{margin:24px auto 12px}#save{margin-left:auto}
+@media(max-width:760px){#choices{grid-template-columns:1fr}.vote strong{width:100%}.vote button{padding:7px 10px}.vote{gap:5px}#save{margin-left:0}}
+</style>
+<header><strong>Смотри дизайн / Оценка</strong><select id="nav" aria-label="Задача"></select></header>
+<main><p id="mode"></p><h1 id="question" tabindex="-1"></h1><div id="brief"></div><section id="choices"></section>
+<h2>Какой вариант сильнее по каждому признаку?</h2><p>Оставьте пустыми критерии, о которых пока рано судить. Повторный клик снимает выбор.</p>
+<div id="ballot"></div><nav><button id="prev">Назад</button><button id="next">Дальше</button><button id="save">Скачать ответы</button></nav>
+<small id="count" aria-live="polite"></small><small>Ответы остаются в этой вкладке до закрытия. Чтобы сохранить их, скачайте файл. Ничего не отправляется.</small></main>
+<script>
+const data=/*SET*/{}, el=id=>document.getElementById(id), nodes=(container,tag,text)=>{const n=document.createElement(tag);n.textContent=text;container.append(n);return n}
+let current=0
+const record={schema:'smotri-ballot-1',session:data.session,anonymous:Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-'),answers:{}}
+function vote(){
+ const item=data.items[current], answers=record.answers[item.id]??={}
+ el('ballot').replaceChildren()
+ for(const [key,label] of Object.entries(data.categories)){
+  const line=nodes(el('ballot'),'div','');line.className='vote';line.setAttribute('role','group');line.setAttribute('aria-label',label)
+  nodes(line,'strong',label)
+  for(const [v,t] of Object.entries({A:'А',B:'Б',tie:'Равны',neither:'Ни один'})){
+   const b=nodes(line,'button',t)
+   b.setAttribute('aria-pressed',answers[key]===v)
+   b.onclick=()=>{if(answers[key]===v)delete answers[key];else answers[key]=v
+    const idx=Array.from(el('ballot').querySelectorAll('button')).indexOf(b)
+    vote();el('ballot').querySelectorAll('button')[idx].focus()}
+  }
+ }
+ el('count').textContent='Задач с оценками — '+Object.values(record.answers).filter(r=>Object.keys(r).length).length+' из '+data.items.length
+}
+function show(index){
+ current=(index+data.items.length)%data.items.length;el('nav').selectedIndex=current
+ const item=data.items[current];el('question').textContent=item.task;el('brief').textContent=item.brief
+ el('choices').replaceChildren()
+ item.options.forEach((option,i)=>{
+  const col=nodes(el('choices'),'article',''),id=['А','Б'][i]
+  if(data.mode==='plans'){nodes(col,'h2',id+' / '+option[0]);nodes(col,'p',option[1])
+   for(let j=2;j<=4;j++){nodes(col,'span',['Узкий формат','Продолжение','Риск'][j-2]);col.append(document.createTextNode(option[j]))}
+  }else{nodes(col,'h2',id);const im=nodes(col,'img','');im.src=option.src;im.alt='Вариант '+id}
+ });vote()
+}
+if(data.items){
+ el('mode').textContent=data.mode==='plans'?'Два плана первого направления. Визуальную реализацию здесь оценить нельзя.':'Два экрана. Сначала попробуйте решить задачу самостоятельно.'
+ data.items.forEach((d,i)=>el('nav').add(new Option('Задача '+(i+1)+' из '+data.items.length,i)))
+ function step(i){show(i);el('question').focus();window.scrollTo(0,0)}
+ el('prev').onclick=()=>step(current-1);el('next').onclick=()=>step(current+1);el('nav').onchange=e=>step(+e.target.value)
+ el('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(record)],{type:'application/json'}));a.download='smotri-vote-'+record.anonymous+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+ show(0)
+}
+</script></html>

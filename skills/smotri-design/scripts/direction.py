@@ -9,7 +9,7 @@ import re
 import studio
 
 ROOT = Path(__file__).resolve().parents[1] / "references"
-VERSION = "2.5"
+VERSION = "6.5"
 AXES = studio.AXES
 ALIASES = {
     "табличная сетка": "таблица", "табличный вид": "таблица", "реестр": "таблица",
@@ -65,7 +65,7 @@ def read(path, schema, field, limit):
 def board(path, db, frames, blocked):
     if not path:
         return []
-    rows = read(path, "smotri-board-" + VERSION, "items", 3)
+    rows = read(path, "smotri-board-2.5", "items", 3)
     works = {w["id"]: w for w in db["works"]}
     chosen = {}
     for row in rows:

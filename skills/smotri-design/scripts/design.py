@@ -192,7 +192,7 @@ def counters(db, studies):
     return {"extra_projects":len(extras),"extra_frames":sum(types.values()),"extra_types":dict(types),
             "catalog_notes":len(load("catalog-notes")),"works":len(w),"frames":sum(bool(x["image"]) for x in w),"studies":len(studies),
             "motion":load("motion")["summary"],
-            "art_direction":{"version":"2.5","cases":len(load("workshop")),
+            "art_direction":{"version":"6.5","cases":len(load("workshop")),
                              "sketches":sum(len(c["ideas"]) for c in load("workshop")),
                              "contrasts":len(load("contrasts"))},
             "sources":dict(Counter(x["source"] for x in w)), "kits":len(load("kits")),
@@ -687,6 +687,10 @@ def main():
             c.add_argument("--series", action="store_true", help="Сохранить сходство экранов одной серии")
             c.add_argument("--layouts", type=Path, help="Сравнить геометрию фреймов из layouts.json")
             c.add_argument("--idea",type=Path,help="Дополнительная авторская композиция JSON")
+            c.add_argument("--owner-id",help="Чей явно переданный профиль учитывать")
+            c.add_argument("--project-id",help="Область проекта")
+            c.add_argument("--brand-id",help="Область бренда")
+            c.add_argument("--memory",type=Path,help="Разрешённый журнал решений, только чтение")
             c.add_argument("--vision",type=Path,help="Выдача vision.py search для просмотра локальных кадров")
             c.add_argument("--board", type=Path, help="Подборка кадров из gallery.py")
             c.add_argument("--art-only", action="store_true", help="Только арт-дирекция без полных карточек")
@@ -811,10 +815,18 @@ def main():
                 curation.related_material(result,a,topic)
                 import craft
                 craft.attach(result,a,topic)
+                if a.memory:
+                    import memory
+                    memory.attach(result,a)
                 if a.explain:
                     result["explain"]=brief.explain(a,result,kits,shortlist(norm(a.query),kits,True))
                 if a.compact:
                     compact=brief.summary(result)
+                    art=result["art"]
+                    compact.update(version=art["version"],anchors=art["anchors"],
+                        research=art["research"],series=[r["name"] for r in art["seriesPlan"]["shots"]])
+                    for key in ("brand","memory","independent"):
+                        if key in art:compact[key]=art[key]
                     if a.json:print(json.dumps(compact,ensure_ascii=False,indent=2))
                     else:
                         print(compact["kit"],"·",compact["goal"])
@@ -824,6 +836,7 @@ def main():
                         print("Основание —",compact["why"])
                         print("Опоры —",*compact["references"])
                         print("Риск —",compact["risk"])
+                        craft.extras(art)
                         if a.explain:print(json.dumps(result["explain"],ensure_ascii=False,indent=2))
                     return
                 if a.art_only:
@@ -832,6 +845,7 @@ def main():
                     else:
                         from direction import show
                         show(result["art"])
+                        craft.show(result["art"])
                     return
             except (ValueError, OSError, RecursionError) as error:p.error(str(error))
     if a.json or a.cmd=="stats":print(json.dumps(result,ensure_ascii=False,indent=2))
