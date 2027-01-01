@@ -686,6 +686,7 @@ def main():
             c.add_argument("--history", type=Path, help="Журнал принятых решений, только чтение")
             c.add_argument("--series", action="store_true", help="Сохранить сходство экранов одной серии")
             c.add_argument("--layouts", type=Path, help="Сравнить геометрию фреймов из layouts.json")
+            c.add_argument("--idea",type=Path,help="Дополнительная авторская композиция JSON")
             c.add_argument("--vision",type=Path,help="Выдача vision.py search для просмотра локальных кадров")
             c.add_argument("--board", type=Path, help="Подборка кадров из gallery.py")
             c.add_argument("--art-only", action="store_true", help="Только арт-дирекция без полных карточек")
@@ -808,6 +809,8 @@ def main():
                 import curation
                 topic=curation.assign(result,a,db,studies,load("screens"),card,norm)
                 curation.related_material(result,a,topic)
+                import craft
+                craft.attach(result,a,topic)
                 if a.explain:
                     result["explain"]=brief.explain(a,result,kits,shortlist(norm(a.query),kits,True))
                 if a.compact:
@@ -849,6 +852,7 @@ def main():
         from direction import show
         if "page" in result:editorial.show(result["page"])
         show(result["art"])
+        craft.show(result["art"])
         if a.explain:print(json.dumps(result["explain"],ensure_ascii=False,indent=2))
         print(result["workflow"],"\n")
         print(result["actions"],"\n")
