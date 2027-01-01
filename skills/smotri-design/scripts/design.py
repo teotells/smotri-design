@@ -450,7 +450,7 @@ def directions(args,kits,styles,db,studies):
         include(by_id[route["sample"]],"Композиция «"+route["name"]+"». "+route["look"])
 
     # A transfer suggestion mentioning a checkout does not make a picture of a box a checkout.
-    words_q=terms(q)
+    words_q=terms(q)-set("за кому какой какую когда уже это или если каждого для чего подойдёт подойдет каждой какой кто чтобы можно так также еще только между первой двух".split())
     samples={r["sample"] for r in primary["routes"]}
     subject=words_q-terms(primary["name"]+" "+primary["tags"])
     matches=[]
@@ -732,6 +732,7 @@ def main():
             if not 1<=a.limit<=100:p.error("Выбери от 1 до 100 работ.")
             if a.detail and a.detail not in db["facets"]:p.error("Допустимые детали — "+", ".join(db["facets"]))
             by_frame={}
+            nearby=[]
             if a.evidence:
                 if not a.query.strip():p.error("Для --evidence укажи задачу.")
                 a.frame_type=a.frame_type or "screen"
@@ -740,7 +741,7 @@ def main():
                       a.extra,a.frame_type,a.pair)
             if frame_search:
                 import frames
-                items=frames.match(hits,load("screens"),a.query,FRAME_TYPES[a.frame_type],norm,terms)
+                items=frames.match(hits,load("screens"),a.query,FRAME_TYPES[a.frame_type],norm,terms,nearby)
                 by_frame={w["id"]:f for w,f in items}
                 hits=[w for w,f in items]
             expanded=a.studied or a.extra or a.frame_type or a.pair
@@ -749,9 +750,9 @@ def main():
             for x in result:
                 if x["id"] in by_frame:x["match"]=by_frame[x["id"]]
             if a.evidence:
-                result=frames.evidence(a.query,load("atlas"),[dict(id=x["id"],**x["match"]) for x in result],a.limit,norm)
+                result=frames.evidence(a.query,load("atlas"),[dict(id=x["id"],**x["match"]) for x in result],a.limit,norm,nearby)
                 if not a.json:
-                    for k,n in (("visible","Видно в кадре"),("documentation","Документация"),("analogies","Аналогии")):
+                    for k,n in (("visible","Видно в кадре"),("related","Близкий предмет без подтверждения операции"),("documentation","Документация"),("analogies","Аналогии")):
                         print(n)
                         for x in result[k]:print(x["id"],x.get("number",""),x.get("seen") or x["observation"])
                     print(result["gap"] or result["note"])
@@ -803,6 +804,8 @@ def main():
                     if page["blocks"][0]["body"] and page["reason"]["field"]!="inferred":
                         result["art"]["rationale"]=page["reason"]["phrase"]+" · "+page["reason"]["question"]
                 result["brief"]=dict(a.intake,surface=result["kit"]["id"])
+                import curation
+                curation.assign(result,a,db,studies,load("screens"),card,norm)
                 if a.explain:
                     result["explain"]=brief.explain(a,result,kits,shortlist(norm(a.query),kits,True))
                 if a.compact:
