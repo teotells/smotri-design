@@ -831,7 +831,7 @@ def main():
                 if a.compact:
                     compact=brief.summary(result)
                     art=result["art"]
-                    compact.update(version=art["version"],anchors=art["anchors"],
+                    compact.update(version=art["version"],anchors=art["anchors"],fit=art["fit"],
                         research=art["research"],series=[r["name"] for r in art["seriesPlan"]["shots"]])
                     for key in ("brand","memory","independent"):
                         if key in art:compact[key]=art[key]

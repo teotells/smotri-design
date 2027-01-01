@@ -75,6 +75,13 @@ class Release(unittest.TestCase):
         self.assertTrue(all(len(i["direction"]["motion"]["phases"])==1 for i in d["ideas"]))
         self.assertFalse(any("цены" in i["mobile"] or "стоимост" in i["title"].lower() for i in d["ideas"]))
 
+    def test_task_before_style(self):
+        q="Админка. Массовая печать пропусков из партии сотрудников с исключениями"
+        d=self.cli("plan",q,"--kit","admin","--compact")
+        self.assertEqual(d["fit"].get("alternative",d["fit"]["first"]),"admin-batch")
+        pinned=self.cli("plan",q,"--route","admin-live","--compact")
+        self.assertEqual(pinned["fit"]["inspect"],"admin-live")
+
     def test_custom(self):
         path=self.base/"own.json"
         path.write_text('{"title":"abc"}')
@@ -107,6 +114,14 @@ class Release(unittest.TestCase):
         self.assertFalse(chosen({"brand":"another"}))
         self.assertFalse(chosen(c,"сайт афиша"))
         self.assertFalse(chosen(c,avoid="без света"))
+
+    def test_case_recall(self):
+        item=dict(self.pref,example=dict(source="task",rejected="1.png",accepted="2.png",limit="Не для пиктограмм"))
+        f=self.base/"study.jsonl"
+        memory.edit(f,True,item)
+        saved=memory.records(f)
+        self.assertEqual(memory.choose(saved,"landing",{"brand":"volna-demo"},"сайт","")["example"]["accepted"],"2.png")
+        self.assertIsNone(memory.choose(saved,"icons",{"brand":"volna-demo"},"сайт","")["example"])
 
     def test_integration(self):
         f=self.base/"choices.jsonl";memory.edit(f,True,self.pref)
@@ -163,6 +178,7 @@ class Release(unittest.TestCase):
                 row={k:"</script> "+folder for k in ("title","scene","mobile","continuation","risk")}
                 (f/(key+".json")).write_text(json.dumps(dict(proposals=[row])))
         page,key=blind.make(self.base/"a",self.base/"b","plans")
+        self.assertEqual(len(blind.tasks("transfer")),12)
         self.assertEqual(page.count("</script>"),1)
         self.assertEqual(list(key["order"].values()).count("B"),6)
         self.assertNotIn('"expected"',page)

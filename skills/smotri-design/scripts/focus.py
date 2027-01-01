@@ -83,3 +83,38 @@ def compose(result,args,profile,lens):
         opt.update(composition=entry,mobile=narrow)
     art["rationale"]=name+" · "+subject
     art["lens"]=name
+
+
+INTENT_TESTS=[
+    ("admin-batch",r"массов|пакетн|партии|несколько запис|выбранн.{0,6}строк|для остальных|bulk",
+     "Назови область операции, исключения и число затронутых записей. Повтори только ошибки."),
+    ("admin-desk",r"очеред|входящ|разобрать обращ","Открой запись, вернись в очередь и проверь положение."),
+    ("checkout-return",r"плат[её]ж|ошибк.{0,10}оплат|отклон|возврат.{0,6}банк","Отличи отказ от ожидания и проверь возможность повтора без повторного списания."),
+    ("finance-trace",r"истори.{0,8}операц|непонятн.{0,5}списан|оспорить","Назови получателя, источник денег и состояние операции."),
+    ("signage-fork",r"развил|поворот|налево|направо|перекр[её]ст","Определи направление до принятия решения и найди подтверждение после."),
+    ("map-path",r"маршрут|обход|дорога до|путь до","Найди следующий поворот при изменении масштаба."),
+    ("health-family",r"семейн|профил.{0,6}реб[её]нк","Проверь, для кого действует запись после смены профиля."),
+    ("service-address",r"выезд мастера|доставка на дом|по адресу","Проверь зону обслуживания до оформления."),
+    ("commerce-repeat",r"как в прошлый|заказать снова|повторн.{0,6}закуп","Сравни старый и новый состав, цену и остаток."),
+    ("data-multiples",r"нескольк.{0,8}период|сравн.{0,15}регио","Убедись, что шкала и период у всех групп сопоставимы."),
+    ("landing-cut",r"крупн.{0,6}план|сечени|показать.{0,45}(?:соединени|материал|фактур)","Покажи свойство на самом предмете и сверь масштаб целого.")
+]
+
+
+def verify_fit(result,args,custom):
+    art=result["art"]
+    first=art["ideas"][0]["route"]
+    query=result["brief"]["positive"].casefold()
+    result_fit=dict(first=first,inspect=first,why="Перескажи задачу, затем проверь, отвечает ли ей первый кадр.",
+                    input=result["brief"].get("focus") or result["brief"].get("goal") or result["brief"]["query"])
+    if not custom:
+        for key,rule,test in INTENT_TESTS:
+            if not key.startswith(art["kit"]+"-") or not re.search(rule,query):continue
+            result_fit["why"]=test
+            if key!=first and key not in result["excluded"]:
+                result_fit["alternative"]=key
+                if (not args.route and not args.view and not args.action and not args.series and not args.director.case
+                    and any(i["route"]==key for i in art["ideas"])):
+                    result_fit["inspect"]=key
+            break
+    art["fit"]=result_fit

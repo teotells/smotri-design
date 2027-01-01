@@ -177,6 +177,7 @@ def attach(result,args,topic):
          "контактный лист и оба кадрирования","старт, изменение, прерывание и статика","источник и точная строка","неподписанный экран и вопрос из брифа"])]
     art["review"]=dict(roles=ROLES,order=["снимок без пояснений","сверка с брифом","одна правка","новый снимок"],
         voice="Модельный разбор. Опрос людей учитывается отдельно.")
+    focus.verify_fit(result,args,card_concepts or lens)
     art["release"]="6.5"
 
 
@@ -191,6 +192,7 @@ def show(art):
 
 
 def extras(art):
+    if art["fit"]["inspect"]!=art["fit"]["first"]:print("Сначала проверь",art["fit"]["inspect"],"·",art["fit"]["why"])
     for shot in art["research"].get("local",[]):print("Сверить локально",shot["file"],shot["region"])
     for r in art.get("memory",{}).get("use",[]):print("Выбор",r["after"],"·",r["reason"])
     if art.get("brand"):print("Бренд",art["brand"]["id"],"·",art["brand"]["signature"])
