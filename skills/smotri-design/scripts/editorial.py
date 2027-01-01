@@ -179,13 +179,15 @@ def date_field(row,k):
 def sources(e,b,extra):
     src={"task":dict(kind="client",where="Вводные",text="\n".join([b["query"],*b["given"],extra or ""]))}
     for row in objects(e,"sources",30):
-        brief.fields(row,["id","kind","where","text","asOf","until"],"источника")
+        brief.fields(row,["id","kind","where","text","asOf","until","country","product"],"источника")
         i=key(row.get("id"))
         if i in src:raise ValueError("Повтор источника "+i)
         if row.get("kind") not in ("client","product","official","reference","private"):
             raise ValueError("kind — client, product, official, reference или private.")
         brief.string(row.get("text"),"text",65000)
         brief.string(row.get("where"),"where")
+        for field in ("country","product"):
+            if field in row:brief.string(row[field],field,120)
         since=date_field(row,"asOf")
         end=date_field(row,"until")
         if end and since and since>end:raise ValueError("Проверь период документа "+i)
@@ -223,9 +225,18 @@ def eligibility(e,src,claims,b):
         if origin["kind"] in ("private","reference"):reasons[i]="Внутренний материал или аналогия"
         elif c.get("state","confirmed")!="confirmed" or PRIV.search(quote):reasons[i]="Нет разрешённого подтверждения"
         elif end and end<today or since and since>today:reasons[i]="Вне срока действия источника"
+        elif any(e.get(k) and origin.get(k) and norm(e[k])!=norm(origin[k]) for k in ("country","product")):
+            reasons[i]="Источник для другой страны или продукта"
         elif priority=="omit":reasons[i]="Убрано редактором"
         elif any(excluded(term,c) for term in b["avoid"]):reasons[i]="Запрет из задания"
         elif c.get("key"):groups[c["key"]].append(i)
+    current=e.get("current",{})
+    if not isinstance(current,dict):raise ValueError("В current укажи пары ключ и актуальный ID.")
+    for k,i in current.items():
+        if i not in groups.get(k,[]):raise ValueError("Нет пригодного тезиса для уточнения "+k)
+        for old in groups[k]:
+            if old!=i:reasons[old]="Заменено явным уточнением "+i
+        groups[k]=[i]
     conflicts=[]
     for k,ids in groups.items():
         if len({norm(pool[i]["quote"]) for i in ids})>1:
@@ -309,7 +320,9 @@ def choose_action(e,pool,omit,issues):
 
 def render(b,e=None,extra=None):
     e=e if e is not None else {}
-    brief.fields(e,["subject","sources","claims","action","headings","asOf"],"editorial")
+    brief.fields(e,["subject","sources","claims","action","headings","asOf","country","product","current"],"editorial")
+    for key_name in ("country","product"):
+        if key_name in e:brief.string(e[key_name],key_name,120)
     manual="claims" in e
     if e.get("sources") and not manual:
         raise ValueError("Выбери цитаты из источников в editorial.claims.")
@@ -500,3 +513,20 @@ def bind(page,result):
         idea.update(title=title,scene=scene,mobile=head["mobile"],continuation=next_question,
                     test=page["checks"][0] if page["checks"] else "Скрой оформление. "+head["question"])
         route.update(name=title,scene=scene,narrow=head["mobile"],verify=idea["test"])
+
+
+def evidence_log(page,b,e):
+    """Research metadata is never concatenated into the public copy."""
+    by_id={r["id"]:r for r in e.get("sources",[])}
+    for ref in page["sources"].values():
+        source=by_id.get(ref["source"],{})
+        for key in ("until","country","product"):
+            if key in source:ref[key]=source[key]
+    page["auditTrail"]=dict(request=page["reason"],updated=b.get("change"),current=e.get("current",{}),
+        withheld=page["omitted"],conflicts=page["conflicts"],
+        decisions=[dict(block=r["id"],question=r["question"],sources=r["claims"],
+            transition=r.get("transition"),priority="решение" if i==0 else "действие" if r.get("action") else "проверка",
+            task="Сопоставь с вводными и убедись, что без этого раздела потеряется ответ.")
+            for i,r in enumerate(page["blocks"])],
+        review=["Сверь последнее уточнение с заголовком, статусом, иллюстрациями и всеми действиями.",
+                "Назови страну, продукт и дату применимости каждого условия. Не распространяй его на другие варианты."])

@@ -193,9 +193,9 @@ def counters(db, studies):
     return {"extra_projects":len(extras),"extra_frames":sum(types.values()),"extra_types":dict(types),
             "catalog_notes":len(load("catalog-notes")),"works":len(w),"frames":sum(bool(x["image"]) for x in w),"studies":len(studies),
             "motion":load("motion")["summary"],
-            "art_direction":{"version":"6.5","cases":len(load("workshop")),
+            "art_direction":{"version":"7.0","fieldwork":len(load("fieldwork")),"pilot":sum(w["cohort"]=="Пилот" for w in load("fieldwork")),"cases":len(load("workshop")),
                              "sketches":sum(len(c["ideas"]) for c in load("workshop")),
-                             "practice":len(lab.cases()),"external":len(lab.rows("sources")),
+                             "practice":len(lab.cases()),"practice7":120,"controls7":24,"observations":sum(bool(r["observation"]) for r in load("fieldwork")),"external":len(lab.rows("sources")),
                              "paired_studies":len(lab.rows("sequences")),"contrasts":len(load("contrasts"))},
             "sources":dict(Counter(x["source"] for x in w)), "kits":len(load("kits")),
             "routes":sum(len(x["routes"]) for x in load("kits")), "styles":len(load("styles")), "elements":len(db["facets"]), "reading_rules":len(load("books"))}
@@ -429,6 +429,9 @@ def directions(args,kits,styles,db,studies):
     valid={v["id"] for v in styles} | {r["id"] for k in kits for r in k["routes"]}
     images=getattr(args,"motion_ids",set())
     blocked={value.upper() if value.upper() in by_id or value.upper() in images else value.lower() for value in args.avoid}
+    if any(k.startswith("wf") for k in blocked):
+        import fieldwork
+        valid.update(fieldwork.cards())
     unknown=blocked-valid-set(by_id)-images-set(getattr(args,"views",()))
     if unknown:
         raise ValueError("Неизвестные исключения — "+", ".join(sorted(unknown)))
@@ -673,6 +676,15 @@ def main():
             c.add_argument("--limit",type=int,default=4)
         if name=="plan":
             c.set_defaults(art=True)
+            c.add_argument("--engine",choices=["6.5","7.0"],default="7.0",help="Сравнение с прежним планировщиком")
+            c.add_argument("--quick",action="store_true",help="Короткая правка без нового поиска")
+            c.add_argument("--no-diverge",action="store_true",help="Оставить генерацию 6.5")
+            c.add_argument("--no-rerank",action="store_true",help="Оставить исходный подбор")
+            c.add_argument("--taste",type=Path,help="Локальные сравнения одного проекта")
+            c.add_argument("--sketch",type=Path,help="Записать лист композиций в новый HTML")
+        if name in ("plan","find"):
+            c.add_argument("--pool",choices=["archive","pilot","all"],default="all")
+        if name=="plan":
             c.add_argument("--brief",type=Path,help="Локальный структурированный бриф JSON")
             c.add_argument("--page-only",action="store_true",help="Только содержание и карта блоков")
             c.add_argument("--material",type=Path,action="append",default=[],help="Локальный текст или HTML для поиска оснований")
@@ -705,6 +717,7 @@ def main():
             c.add_argument("--route",help="Первой показать конкретную композицию выбранного кита")
             c.add_argument("--variant",type=int,choices=range(1,10),default=1)
         if name=="find":
+            c.add_argument("--decision",action="store_true",help="Подбор по признакам действия в одном кадре")
             c.add_argument("--evidence",action="store_true",help="Кадры, документация, аналогии и пробелы")
             c.add_argument("--source",default="")
             c.add_argument("--limit",type=int,default=5)
@@ -718,6 +731,26 @@ def main():
             ft.add_argument("--screen",dest="frame_type",action="store_const",const="screen",help="В дополнительных кадрах есть макет интерфейса")
         if name=="show":c.add_argument("id",nargs="+")
     a=p.parse_args()
+    if a.cmd=="find" and a.decision:
+        if not a.query.strip() or not 1<=a.limit<=100:p.error("Нужны вопрос и предел от 1 до 100.")
+        if a.evidence or a.frame_type or a.source or a.visual or a.studied or a.detail or a.extra or a.pair or a.kit:
+            p.error("К --decision добавляй только --pool, --limit или --json.")
+        import fieldwork
+        response=fieldwork.search(a.query,a.pool,a.limit)
+        if a.json:print(json.dumps(response,ensure_ascii=False,indent=2))
+        else:
+            if response["gap"]:print(response["gap"])
+            for x in response["results"]:
+                print(x["id"],x["number"],"кандидат" if x["candidate"] else "аналогия",x["seen"],x["source"])
+        return
+    if a.cmd=="show" and any(key.lower().startswith("wf") for key in a.id):
+        import fieldwork
+        if not all(k.lower() in fieldwork.cards() for k in a.id):p.error("Укажи ID из рабочего набора wf.")
+        rows=[fieldwork.cards()[k.lower()] for k in a.id]
+        if a.json:print(json.dumps(rows,ensure_ascii=False,indent=2))
+        else:
+            for r in rows:print(r["name"],r["url"],r["observation"] or r["entry"]["text"]+"\n"+r["editorialTest"],r["transfer"],r["limit"],sep="\n")
+        return
     if a.cmd in ("kits","styles"):
         options=kits if a.cmd=="kits" else styles
         if a.id:
@@ -779,6 +812,8 @@ def main():
                 if sum((a.compact,a.art_only,a.page_only))>1:p.error("Выбери один формат вывода.")
                 if a.page_only and a.explain:p.error("Для --page-only смотри reason в JSON. --explain относится к композиции.")
                 if a.art_only and (a.material or a.explain):p.error("Для источников и разбора убери --art-only.")
+                if a.page_only and (a.sketch or a.taste):p.error("Для эскизов или разбора вкуса убери --page-only.")
+                if a.engine=="6.5" and (a.taste or a.sketch):p.error("Для новых инструментов включи --engine 7.0.")
                 data=brief.prepare(a,kits,motion)
                 import editorial
                 page=None
@@ -789,6 +824,8 @@ def main():
                 if "editorial" in data and not isinstance(data["editorial"],dict):p.error("Проверь объект editorial.")
                 if a.page_only or a.material or "editorial" in data or predicted in ("landing","corporate","commerce","portfolio","media","service","education","health","culture"):
                     page=editorial.render(a.intake,data.get("editorial",{}),a.fact)
+                    if a.engine=="7.0":
+                        editorial.evidence_log(page,a.intake,data.get("editorial",{}))
                     if a.material:
                         import research
                         if len(a.material)>12:p.error("Передай не больше 12 файлов за раз.")
@@ -819,6 +856,20 @@ def main():
                 curation.related_material(result,a,topic)
                 import craft
                 craft.attach(result,a,topic)
+                if a.engine=="7.0":
+                    import decide,fieldwork
+                    art=result["art"]
+                    art.update(release="7.0",version="7.0")
+                    d,trace=decide.identify(result["brief"],a.detail)
+                    if a.quick or a.no_diverge:
+                        art["decision"]=dict(intent=d and d["id"],trace=trace,locked=True,trials=[],
+                            choice="Точечная правка." if a.quick else "Отключена смена композиции.")
+                    else:decide.compose(result,a,d,trace)
+                    if not a.quick and not a.no_rerank:
+                        fieldwork.attach(result,a,d,db,studies,card)
+                    if a.taste:
+                        import taste
+                        taste.apply(art,a)
                 if a.brand:
                     import brand
                     brand.attach(result,a)
@@ -826,6 +877,9 @@ def main():
                 if a.memory:
                     import memory
                     memory.attach(result,a)
+                if a.sketch:
+                    import sketch
+                    sketch.write(result,a.sketch)
                 if a.explain:
                     result["explain"]=brief.explain(a,result,kits,shortlist(norm(a.query),kits,True))
                 if a.compact:
@@ -833,7 +887,10 @@ def main():
                     art=result["art"]
                     compact.update(version=art["version"],anchors=art["anchors"],fit=art["fit"],
                         research=art["research"],series=[r["name"] for r in art["seriesPlan"]["shots"]])
-                    for key in ("brand","memory","independent"):
+                    if "decision" in art:
+                        compact["decision"]={k:v for k,v in art["decision"].items() if k!="trials"}
+                        compact["gap"]=art.get("retrieval",{}).get("reason")
+                    for key in ("brand","memory","independent","taste"):
                         if key in art:compact[key]=art[key]
                     if a.json:print(json.dumps(compact,ensure_ascii=False,indent=2))
                     else:

@@ -23,3 +23,12 @@ private-key.json
 visual-index.json
 clip-index.json
 *.onnx
+# Local study data
+private.json
+assignments.json
+review1.json
+review2.json
+answers.json
+answer-*.json
+people.json
+release.json

@@ -13,11 +13,54 @@ function observe({critical={},groups={},state="initial"}={}) {
     return Object.fromEntries(['top','left','right','bottom'].map(k=>[k,Math.round(visible[k])]))
   }
   const measured={}
+  if(document.documentElement.scrollWidth>width+1)mark('overflow','document',{excess:document.documentElement.scrollWidth-width})
+  if(state==='focus'){
+    const el=document.activeElement
+    if(!el||el===document.body||!shown(el))mark('tab','first')
+    else{
+      const r=el.getBoundingClientRect()
+      const node=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)
+      if(!node||!el.contains(node))mark('focus-cover','first')
+    }
+  }
+  list('input,select,textarea').filter(shown).forEach((el,i)=>{
+    if(!el.labels?.length&&!el.getAttribute('aria-label')&&!el.getAttribute('aria-labelledby')&&!el.title&&!['submit','reset','button','image'].includes(el.type))mark('label','control['+i+']')
+  })
+  const luminance=rgb=>rgb.reduce((a,x,i)=>{
+    const c=x/255
+    return a+(.04045>=c?c/12.92:((c+.055)/1.055)**2.4)*[.2126,.7152,.0722][i]
+  },0)
+  const solid=x=>x.startsWith('rgb(')?luminance(x.match(/[0-9.]+/g).map(Number)):null
+  function contrast(el,at){
+    const st=getComputedStyle(el)
+    if(!Array.from(el.childNodes).some(n=>n.nodeType===3&&n.textContent.trim()))return
+    const ink=solid(st.color)
+    let bg=null
+    for(let n=el;n;n=n.parentElement){
+      const s=getComputedStyle(n)
+      if(s.opacity!=='1'||s.filter!=='none'||s.mixBlendMode!=='normal')return
+      if(bg!==null)continue
+      if(s.backgroundImage!=='none')return
+      if(s.backgroundColor!=='rgba(0, 0, 0, 0)'){
+        bg=solid(s.backgroundColor)
+        if(bg===null)return
+      }
+    }
+    if(ink===null||bg===null)return
+    const ratio=(Math.max(ink,bg)+.05)/(Math.min(ink,bg)+.05)
+    const px=parseFloat(st.fontSize), threshold=px>=24||px>=18.667&&+st.fontWeight>=700?3:4.5
+    if(ratio<threshold)mark('contrast',at,{ratio:+ratio.toFixed(2),threshold})
+  }
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){
+    const moving=document.getAnimations().filter(a=>a.playState==='running'&&a.effect?.getComputedTiming().activeDuration>1000)
+    if(moving.length)mark('reduced','document',{count:moving.length})
+  }
   for (const [key,sel] of Object.entries(critical)) {
     const elements=list(sel).filter(shown)
     measured[key]=elements.map(pixels)
     if(!elements.length)mark('missing',key)
     measured[key].forEach((r,i)=>{
+      contrast(elements[i],key+'['+i+']')
       if(r.bottom>height||r.top<0||r.left<0||r.right>width)mark('fold',key+'['+i+']',r)
       else {
         const node=document.elementFromPoint((r.left+r.right)/2,(r.top+r.bottom)/2)

@@ -1,0 +1,21 @@
+{
+  "query": "Лендинг ToPay. Две виртуальные карты. Карты уже можно выпустить.",
+  "surface": "landing",
+  "actor": "Человек, который выбирает свою первую карту",
+  "focus": "Выбрать карту для зарубежной подписки или поездки",
+  "doubt": "Для какой задачи подходит каждая карта?",
+  "change": "Выпуск доступен. Удалить ожидание запуска.",
+  "editorial": {
+    "subject":"ToPay",
+    "headings":{"compare":"Какая карта вам подойдёт","availability":"Обе карты уже доступны"},
+    "sources":[
+      {"id":"owner","kind":"client","where":"Вводные владельца ToPay о запуске и назначении карт","product":"ToPay","text":"Фиолетовая карта для оплаты зарубежных подписок. Серебристая Visa Platinum для поездок и покупок в интернете. Обе карты уже можно выпустить."}
+    ],
+    "claims":[
+      {"id":"violet","source":"owner","topic":"compare","priority":"must","quote":"Фиолетовая карта для оплаты зарубежных подписок."},
+      {"id":"silver","source":"owner","topic":"compare","priority":"must","quote":"Серебристая Visa Platinum для поездок и покупок в интернете."},
+      {"id":"live","key":"issue","source":"owner","topic":"availability","priority":"must","quote":"Обе карты уже можно выпустить."}
+    ],
+    "current":{"issue":"live"}
+  }
+}

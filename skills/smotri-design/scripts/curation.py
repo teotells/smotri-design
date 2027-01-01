@@ -137,8 +137,20 @@ def related_material(result, args, topic):
             raise ValueError("Проверь формат локальной выдачи visual search.")
         from pathlib import Path
         refs["local"]=[]
+        grid=data.get("tonalGrid")
+        if grid is not None:
+            if not isinstance(grid,list) or len(grid)!=9 or not all(type(v) is int and 0<=v<=255 for v in grid):
+                raise ValueError("Нужна сетка тонов 3 × 3.")
+            refs["tonalGrid"]=grid
         for row in data["results"][:3]:
             if not isinstance(row,dict) or not isinstance(row.get("file"),str) or Path(row["file"]).name!=row["file"] or row.get("region") not in ("full","left","right","top","bottom"):
                 raise ValueError("Укажи локальное имя и область снимка.")
-            refs["local"].append(dict(file=row["file"],region=row["region"],state="проверить глазами"))
+            if row.get("checked"):
+                from datetime import date
+                date.fromisoformat(row["checked"])
+            if row.get("box") is not None:
+                box=row["box"]
+                if not isinstance(box,list) or len(box)!=4 or not all(type(x) in (int,float) and 0<=x<=1 for x in box) or box[0]>=box[2] or box[1]>=box[3]:
+                    raise ValueError("Проверь границы области.")
+            refs["local"].append(dict(file=row["file"],region=row["region"],checked=row.get("checked"),box=row.get("box"),state="проверить глазами"))
     result["art"]["research"]=refs

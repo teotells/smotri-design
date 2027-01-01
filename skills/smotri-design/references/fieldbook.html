@@ -1,0 +1,83 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Смотри дизайн · Пары для разбора</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 4vw 60px;max-width:1530px;font:17px/1.48 system-ui;color:#1c282a;background:#f9f7f0}header,nav,.line{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}header{padding:20px 0;border-bottom:1px solid}h1,h2{font:normal clamp(34px,4vw,64px)/1.02 Georgia;letter-spacing:-.045em;margin:18px 0;overflow-wrap:anywhere}h2{font-size:clamp(28px,3vw,48px);margin:10px 0}h3,small,summary,header{font:600 12px/1.45 monospace;text-transform:uppercase;letter-spacing:.07em}h3{margin:24px 0 4px;color:#38645d}p{margin:6px 0 17px;max-width:68ch}nav{margin:30px 0 22px;justify-content:start}select,input,button{border:1px solid #83918b;color:inherit;padding:12px 14px;font:inherit;background:transparent;border-radius:4px;max-width:100%;cursor:pointer}button:hover{background:#183d34;color:white}input{cursor:text;flex:1}a{color:#0b6059;text-underline-offset:4px}small{color:#a13a16}main{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{overflow-wrap:anywhere;background:white;padding:clamp(18px,2.6vw,48px);min-width:0;border-top:3px solid #21443f}article+article{border-color:#c04a29}aside{background:#183d34;color:#f4f0dd;padding:clamp(22px,3vw,44px);margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:30px}aside h3{color:#a8d7c1;margin:0}aside p{font:normal clamp(23px,2.5vw,34px)/1.2 Georgia;letter-spacing:-.025em;max-width:34ch}.t{display:flex;gap:20px;align-items:center;margin:24px 0;min-height:98px}.tones{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;width:90px;height:90px;flex:none;border:1px solid #eee}.t span{font-size:14px;color:#536961}summary{cursor:pointer}details{border-top:1px solid #becdbe;padding-top:15px;margin-top:24px}table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:left;font-size:14px}td,th{overflow-wrap:anywhere;padding:5px 2px;border-bottom:1px solid #ddd}footer{margin-top:30px;font-size:14px}.line{margin-bottom:20px}#title{max-width:29ch}#jump{max-width:64vw}
+@media(max-width:790px){main,aside{grid-template-columns:1fr}select,input{width:100%;flex:auto}.line{justify-content:flex-start}#jump{max-width:none}nav{margin-top:15px}body{font-size:16px}.t{gap:12px}}
+</style>
+<header><span>Смотри дизайн / 07</span><span id=count></span></header>
+<nav><select id=theme aria-label="Тема"></select><select id=kind aria-label="Глубина наблюдения"><option value=all>Вся рабочая выборка</option><option value=pilot>Пилот</option><option value=seen>Два наблюдения</option><option value=responsive>Есть замер двух ширин</option><option value=motion>Есть замер движения</option></select><input type=search placeholder="Сайт, приём, деталь" aria-label="Поиск" id=q></nav>
+<div class=line><select id=jump aria-label="Пара"></select><div><button id=prev aria-label="Назад">←</button> <button id=next aria-label="Дальше">→</button></div></div>
+<div id=spread aria-live=polite></div>
+<footer>Тоновая схема показывает среднюю яркость девяти областей превью. Она не измеряет внимание. Координаты и метрики относятся к тестовому открытию страницы. Превью может показывать другую версию. Для визуального заключения откройте оригиналы.</footer>
+<script>
+const data=/*DATA*/[]
+const $=s=>document.getElementById(s)
+let pairs=[],pos=0
+const groups=new Map(data.map(r=>[r.id,r]))
+const all=data.filter(r=>r.id<r.compare).map(r=>[r,groups.get(r.compare)])
+function el(tag,txt,to){const i=document.createElement(tag);if(txt!==undefined)i.textContent=txt;to.append(i);return i}
+function link(node,url,label){
+ if(!/^https?:\/\//.test(url||''))return
+ const a=el('a',label,node);a.href=url;a.target='_blank';a.rel='noopener noreferrer'
+}
+function panel(main,r){
+ const c=el('article',undefined,main)
+ el('small',r.id+' / '+r.section,c);el('h2',r.name,c)
+ link(c,r.url,'Сайт ↗')
+ if(r.sourceUrl){el('span','　',c);link(c,r.sourceUrl,r.source+' ↗')}
+ const a=el('div',undefined,c);a.className='t'
+ if(r.tonalGrid){
+  const grid=el('div',undefined,a);grid.className='tones';grid.setAttribute('aria-hidden','true')
+  for(const n of r.tonalGrid)el('div',undefined,grid).style.background='rgb('+[n,n,n].join(',')+')'
+ }
+ el('span',r.entry.type+' · '+r.entry.text,a)
+ el('h3','Вопрос к работе',c);el('p',r.question,c)
+ el('h3',r.observation?r.region.kind:'Что ещё проверить',c)
+ el('p',r.observation||'Есть информация из текста. Композицию нужно сверить по изображению.',c)
+ if(r.editorialTest){el('h3','Проба по тексту источника',c);el('p',r.editorialTest,c)}
+ const d=el('details',undefined,c);el('summary','Что удалось измерить  /  '+r.checked,d)
+ if(r.html)el('p','HTML · Заголовки H1 / H2 / H3 — '+r.html.levels.join(' / ')+'. Ссылок — '+r.html.links+', кнопок — '+r.html.buttons+', форм — '+r.html.forms+'.',d)
+ const v=r.capture
+ if(r.region.notice)el('p',r.region.notice,d)
+ if(r.filmstripDelta)el('p','Изменение яркости между четырьмя кадрами. Обычный режим — '+r.filmstripDelta.normal.join(' / ')+'. Сокращённый — '+r.filmstripDelta.reduced.join(' / ')+'.',d)
+ if(!v.d0){el('p','Нет достоверного снимка первого экрана.',d);return}
+ const t=el('table',undefined,d)
+ const header=el('tr',undefined,t)
+ for(const name of ['Ширина','Состояние','Сдвиг','Заголовок'])el('th',name,header)
+ for(const k of ['d0','d1','d2','m0','m1','m2']){
+  if(!v[k])continue
+  const tr=el('tr',undefined,t)
+  for(const val of [v[k].size[0],['Старт','Прокрутка','Tab'][+k[1]],v[k].scroll,v[k].headers.length?v[k].headers[0].px+' px':'—'])el('td',val,tr)
+ }
+ if(v.motion)for(const mode of ['normal','reduced'])el('p',(mode==='normal'?'Обычно':'Сокращённое движение')+' · '+v.motion[mode].map(x=>x.join(' / ')).join(' → '),d)
+ if(v.motion)el('p','Четыре замера прокрутки и количества активных анимаций. Требуется визуальная проверка.',d)
+}
+function show(n){
+ const root=$('spread');root.replaceChildren()
+ $('count').textContent=pairs.length+' из '+all.length+' пар'
+ $('prev').disabled=$('next').disabled=!pairs.length
+ if(!pairs.length){el('h1','Совпадений нет',root);return}
+ pos=(n+pairs.length)%pairs.length;$('jump').selectedIndex=pos
+ const pair=pairs[pos],r=pair[0]
+ el('h1',r.variable,root).id='title'
+ const main=el('main',undefined,root)
+ for(const item of pair)panel(main,item)
+ const aside=el('aside',undefined,root)
+ for(const [name,what] of [['Проверка на своём макете',r.transfer],['Где приём подводит',r.limit]]){
+   const box=el('div',undefined,aside);el('h3',name,box);el('p',what,box)
+ }
+}
+function filter(){
+ const q=$('q').value.trim().toLowerCase(),theme=$('theme').value,k=$('kind').value
+ pairs=all.filter(pair=>(!theme||pair[0].section===theme)&&pair.some(v=>[v.id,v.name,v.variable,v.question,v.observation,v.editorialTest,v.transfer,v.domain].join(' ').toLowerCase().includes(q))&&
+ (k==='all'||k==='pilot'&&pair[0].cohort==='Пилот'||k==='seen'&&pair.every(x=>x.observation)||k==='motion'&&pair.some(x=>x.capture.motion)||k==='responsive'&&pair.some(x=>x.capture.m0&&x.capture.d0)))
+ $('jump').replaceChildren();pairs.forEach(([x,y])=>$('jump').add(new Option(x.id+'　'+x.name+' × '+y.name)))
+ show(0)
+}
+$('theme').add(new Option('Все темы',''))
+for(const name of new Set(data.map(x=>x.section)))$('theme').add(new Option(name,name))
+$('prev').onclick=()=>show(pos-1);$('next').onclick=()=>show(pos+1)
+$('jump').onchange=()=>show($('jump').selectedIndex)
+for(const k of ['theme','kind','q'])$(k).oninput=filter
+filter()
+</script></html>

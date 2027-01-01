@@ -4,7 +4,28 @@
 
 [Установка](#установка-на-mac) / [Анимация и React](#анимация-и-react) / [Как поставить задачу](#дай-ему-задачу) / [Проверка](#проверки-и-сравнение-версий)
 
-## Версия 6.5 · От наблюдения к выбору
+## Версия 7.0 · Сначала задача человека
+
+> $smotri-design Человек выбирает карту для подписки или поездки. Обе уже можно выпустить. Покажи три разных способа объяснить выбор. Проверь, как читается каждый без логотипа, цвета и прокрутки на телефоне.
+
+Первая сцена зависит от решения посетителя. Скилл ищет доказательство в конкретном кадре, различает прямое совпадение и аналогию, предлагает шесть ходов и отбирает три пробы. В подробном разборе видны источник, цитата, граница действия и причина отказа. Для небольшой правки достаточно короткого режима.
+
+[Что проверено в 7.0](PLAN-7.0.md) / [Как смотреть и выбирать](skills/smotri-design/references/eye7.md) / [Команды](skills/smotri-design/references/tools-70.md) / [Протокол с участниками](skills/smotri-design/references/exam7.md)
+
+### Попробовать без установки
+
+~~~bash
+S=skills/smotri-design
+python3 -B "$S/scripts/design.py" plan --brief "$S/references/topay7.json" --sketch cards.html --compact
+python3 -B "$S/scripts/lab.py" fieldbook library.html
+python3 -B "$S/scripts/lab.py" practice7 practice.html
+~~~
+
+Открой cards.html для разбора трёх композиций, library.html для сравнения 144 пар сайтов, practice.html для тренировки. Внутри 120 упражнений и 24 контроля. Можно открыть [исходный тренажёр](skills/smotri-design/references/practice7.html) локально прямо из архива. Для запуска предыдущего планировщика добавь --engine 6.5 без --sketch.
+
+В 12 открытых парах с разными целями число дословных повторов первой сцены снизилось с пяти до нуля. Предпочтения людей и успешность решения задач ещё предстоит измерить.
+
+## Возможности 6.5, сохранённые в 7.0
 
 > $smotri-design Делаем страницу двух виртуальных карт. Первая для подписок, вторая для поездок. Сначала покажи, кому подходит каждая и сколько стоит выпуск. Проверь, можно ли сравнить их до прокрутки на телефоне. Для съёмки используй изображение действия, знак бери из исходника.
 
@@ -210,16 +231,16 @@ open ~/Downloads/Smotri.html
 Если есть доступ к репозиторию и установлен Git, при первой установке выполни
 
 ```bash
-git clone --branch feature/smotri-6-5 https://github.com/teotells/smotri-design.git
+git clone --branch feature/smotri-7-0 https://github.com/teotells/smotri-design.git
 cd smotri-design
 bash install.sh && bash install.sh --check
 ```
 
-Для обновления зайди в существующую папку. Пока 6.5 находится в отдельной ветке, обновляйся из архива этой ветки или после сохранения своих изменений выполни `git fetch origin` и `git switch feature/smotri-6-5`. Если она была скачана под прежним именем `smotr-design`, один раз обнови адрес командой `git remote set-url origin https://github.com/teotells/smotri-design.git`. Затем выполни `git pull --ff-only` и `bash install.sh && bash install.sh --check`.
+Для обновления зайди в существующую папку. Пока 7.0 находится в отдельной ветке, обновляйся из архива этой ветки или после сохранения своих изменений выполни `git fetch origin` и `git switch feature/smotri-7-0`. Если она была скачана под прежним именем `smotr-design`, один раз обнови адрес командой `git remote set-url origin https://github.com/teotells/smotri-design.git`. Затем выполни `git pull --ff-only` и `bash install.sh && bash install.sh --check`.
 
 При смене имени установщик переносит прежний установленный им скилл вместе с локальными правками в `~/Library/Application Support/Smotri Design/Backups/`. Для новой задачи используй `$smotri-design`. Ранее выгруженные JSON-файлы с ответами открываются в новой версии атласа.
 
-Для установки из [ZIP-архива](https://github.com/teotells/smotri-design/archive/refs/heads/feature/smotri-6-5.zip) выполни четыре шага.
+Для установки из [ZIP-архива](https://github.com/teotells/smotri-design/archive/refs/heads/feature/smotri-7-0.zip) выполни четыре шага.
 
 1. Сохрани архив в «Загрузки». Распакуй его двойным щелчком. Если папка уже появилась, распаковку пропусти.
 2. Открой «Терминал». Введи `cd ` с пробелом, перетащи в окно распакованную папку с файлом `install.sh` и нажми Enter.

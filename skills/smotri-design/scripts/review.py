@@ -5,7 +5,16 @@ from pathlib import Path
 from craft import read, ROLES
 
 MENTORS=list(ROLES)
+CRITICAL={'missing','path','covered','focus-cover','clip','overflow','tab','contrast','label'}
+FACETS=['Ясность','Результат действия','Красота','Оригинальность','Характер марки','Исполнение']
 RULES={
+ "path":(1,"Проверка действия не прошла.","Повтори действие, прерывание и возврат без потери данных."),
+ "overflow":(2,"Страница шире окна.","Убери случайную горизонтальную прокрутку."),
+ "tab":(1,"После Tab нет видимого фокуса в документе.","Пройди путь клавиатурой и проверь порядок."),
+ "focus-cover":(1,"Центр фокуса перекрыт или вне окна.","Проверь модальное окно и закреплённые панели."),
+ "contrast":(2,"Цвета текста и фона могут не пройти порог.","Проверь пиксели на реальном фоне и повтори замер."),
+ "label":(1,"Не найдена явная подпись поля.","Проверь доступное имя в дереве доступности."),
+ "reduced":(4,"При сокращённом движении осталась долгая анимация.","Уточни её назначение и проверь статическое чтение."),
  "missing":(1,"Обязательный элемент не найден.","Проверь состояние, селектор и доступность действия."),
  "fold":(1,"Важная для сравнения деталь выходит за границу окна.","Сравни версию с этой деталью у названия до прокрутки."),
  "covered":(1,"Середина элемента может быть закрыта.","Проверь закреплённую панель и перекрытия в кадре."),
@@ -34,7 +43,7 @@ def audit(obs):
             raise ValueError("Неизвестное наблюдение.")
         role,cost,fix=RULES[row["code"]]
         key=row["code"]+"/"+row["at"]
-        findings[key]=dict(id=key,evidence=row,role=MENTORS[role],impact=cost,tryChange=fix,
+        findings[key]=dict(id=key,priority="P0" if row["code"] in CRITICAL else "P1",evidence=row,role=MENTORS[role],impact=cost,tryChange=fix,
                            test="Повтори тот же сценарий в том же окне и рассмотри разницу.")
     return findings
 
@@ -70,13 +79,47 @@ def compare(obs,old=None,notes=None):
     return result
 
 
+def batch(run,before=None):
+    def index(data):
+        if data.get('schema')!='smotri-run-7' or not data.get('items'):raise ValueError('Нужен непустой smotri-run-7.')
+        found={}
+        for item in data['items']:
+            key=tuple(item[k] for k in ('width','height','motion','state'))
+            if key in found:raise ValueError('Повтор состояния.')
+            if key[2] not in ('reduce','no-preference'):raise ValueError('Неизвестный режим движения.')
+            found[key]=item
+        return found
+    data=index(run);old=index(before) if before is not None else {}
+    if old and old.keys()!=data.keys():raise ValueError('Наборы режимов или состояний отличаются.')
+    missing=[];alerts=[];reports=[]
+    for w in (320,390,768,1440):
+        for mode in ('no-preference','reduce'):
+            for st in ('initial','scroll','focus','action','interrupt','return'):
+                if not any((k[0],k[2],k[3])==(w,mode,st) for k in data):missing.append([w,mode,st])
+    for key,item in data.items():
+        report=compare(item,old.get(key))
+        report['motion']=key[2]
+        reports.append(report)
+        for f in report['findings']:
+            if f['priority']=='P0':alerts.append(dict(view=key,id=f['id'],new=bool(old and f['id'] in report['new'])))
+    return dict(schema='smotri-review-7',reports=reports,missing=missing,critical=alerts,
+                decision='проверить блокеры' if alerts else 'неполный прогон' if missing else 'нужен просмотр',
+                manual=FACETS,rollback=any(r['new'] for r in alerts))
+
 def main():
     ap=argparse.ArgumentParser(description="Сверка перед правкой и после неё")
     ap.add_argument("snapshot",type=Path)
     ap.add_argument("--before",type=Path)
     ap.add_argument("--notes",type=Path)
     a=ap.parse_args()
-    try:print(json.dumps(compare(read(a.snapshot),read(a.before) if a.before else None,read(a.notes) if a.notes else None),ensure_ascii=False,indent=2))
+    try:
+        snap=read(a.snapshot)
+        old=read(a.before) if a.before else None
+        if snap.get('schema')=='smotri-run-7':
+            if a.notes:raise ValueError('Замечания привязываются к одному снимку.')
+            report=batch(snap,old)
+        else:report=compare(snap,old,read(a.notes) if a.notes else None)
+        print(json.dumps(report,ensure_ascii=False,indent=2))
     except (ValueError,TypeError,KeyError,AttributeError,OSError,RecursionError) as exc:ap.error(str(exc))
 
 

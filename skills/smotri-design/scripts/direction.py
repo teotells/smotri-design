@@ -9,7 +9,7 @@ import re
 import studio
 
 ROOT = Path(__file__).resolve().parents[1] / "references"
-VERSION = "6.5"
+VERSION = "7.0"
 AXES = studio.AXES
 ALIASES = {
     "табличная сетка": "таблица", "табличный вид": "таблица", "реестр": "таблица",
@@ -318,7 +318,7 @@ class Director:
                 comparisons.append(dict(routes=[other["route"],r["id"]], same=shared,
                                         different=[k for k in AXES if k not in shared], inspect=len(shared)>3))
             ideas.append(idea)
-        result["art"] = dict(version=VERSION, kit=self.kit, goal=goal, fact=fact,
+        result["art"] = dict(version=getattr(self.args,"engine",VERSION), kit=self.kit, goal=goal, fact=fact,
             case=self.case["id"] if self.case else None, ideas=ideas, contrast=pair,
             rationale=self.case["choice"] if self.case and ideas[0]["route"]==self.case["ideas"][0]["route"]
                       else result["directions"][0]["route"].get("when",goal),
@@ -328,7 +328,7 @@ class Director:
 
 
 def show(art):
-    print("\nАрт-дирекция", VERSION, "·", art["goal"])
+    print("\nАрт-дирекция", art.get("version",VERSION), "·", art["goal"])
     for idea in art["ideas"]:
         print("\n"+idea["title"], "["+idea["route"]+"]", "·", idea["style"])
         print(idea["premise"], "·", idea["scene"])

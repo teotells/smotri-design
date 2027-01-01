@@ -52,11 +52,18 @@ def album(seed):
 
 def main():
     parser=argparse.ArgumentParser(description="Визуальная мастерская")
-    parser.add_argument("mode",choices=("pairs","cases","sources","album"))
+    parser.add_argument("mode",choices=("pairs","cases","sources","album","practice7","fieldbook"))
     parser.add_argument("match",nargs="?",default="")
     parser.add_argument("--seed",type=int,default=65)
     a=parser.parse_args()
     try:
+        if a.mode in ("practice7","fieldbook"):
+            if not a.match:parser.error("Укажи путь к новому HTML.")
+            text=(ROOT/(a.mode+".html")).read_text(encoding="utf8")
+            if a.mode=="fieldbook":
+                text=text.replace("/*DATA*/[]",(ROOT/"fieldwork.json").read_text(encoding="utf8").replace("<",r"\u003c"))
+            with Path(a.match).open("x",encoding="utf8") as out:out.write(text)
+            return
         if a.mode=="album":
             if not a.match:parser.error("Укажи путь к новому HTML.")
             with Path(a.match).open("x",encoding="utf8") as out:out.write(album(a.seed))

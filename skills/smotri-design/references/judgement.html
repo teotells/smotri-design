@@ -1,0 +1,47 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Сравнение экранов</title><style>
+*{box-sizing:border-box}body{margin:4%;background:#f6f5ef;font:17px/1.4 system-ui;color:#222}main{max-width:1800px;margin:auto}
+h1{font:normal 40px/1.1 Georgia;max-width:30ch}section{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+img{width:100%;display:block;margin:14px auto}section:last-of-type img{max-width:390px}
+article{text-align:center}label{display:block;margin:18px 0}button,select,input,textarea{font:inherit;padding:10px;max-width:100%}
+textarea{width:100%}form{max-width:650px}button{background:#204435;color:white;border:none;cursor:pointer}select{margin-left:14px}
+@media(max-width:700px){section{grid-template-columns:1fr}select{display:block;margin:4px 0}}
+</style><main><h1></h1><div id=views></div><form>
+<label>Обезличенный код <input name=participant required pattern="[a-zA-Z0-9_\-]{1,48}"></label>
+<label>Роль <select name=role required><option value="">Выберите</option><option value=designer>Дизайнер</option><option value=audience>Участник целевой группы</option></select></label>
+<div id=questions></div>
+<label>Где видна разница<textarea required name=region maxlength=1500></textarea></label>
+<label>Почему так решили<textarea required name=reason maxlength=1500></textarea></label>
+<label>Уверенность от 1 до 5 <input type=number name=confidence required min=1 max=5></label>
+<label><input type=checkbox name=critical> Критическая ошибка факта или действия</label>
+<label><input type=checkbox name=consent required> Согласен на обработку ответов на объявленных условиях</label>
+<button>Скачать ответ</button></form></main>
+<script>
+const data=/*DATA*/{}
+const form=document.querySelector('form')
+document.querySelector('h1').textContent=data.question
+for(const w of [1440,390]){
+ const section=document.createElement('section')
+ data.images[w].forEach((url,i)=>{
+  const card=document.createElement('article'),image=new Image()
+  card.textContent=i?'Б':'А'; image.alt='Вариант '+card.textContent+', ширина '+w;image.src=url
+  card.append(image);section.append(card)
+ })
+ document.getElementById('views').append(section)
+}
+for(const [k,label] of Object.entries({choice:'Что предпочтёте в этой задаче',...data.metrics})){
+ const l=document.createElement('label');l.textContent=label
+ const s=document.createElement('select');s.name=k;s.required=true
+ for(const [key,v] of Object.entries({'':'Выберите',A:'А',B:'Б',tie:'Ничья',neither:'Оба слабы'}))s.add(new Option(v,key))
+ l.append(s);document.getElementById('questions').append(l)
+}
+form.onsubmit=e=>{
+ e.preventDefault()
+ const r=Object.fromEntries(new FormData(form));r.metrics={}
+ for(const k of Object.keys(data.metrics)){r.metrics[k]=r[k];delete r[k]}
+ Object.assign(r,{slot:data.slot,device:'both',consent:true,confidence:+r.confidence,critical:!!r.critical})
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(r)],{type:'application/json'}));a.download='answer-'+data.slot+'.json';a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+</script></html>
