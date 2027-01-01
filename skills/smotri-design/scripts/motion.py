@@ -161,7 +161,7 @@ ACTION_PATTERNS = {
     "steps": r"многошагов|пошагов\w* форм|шаг\w* (?:в )?форм|multi ?step (?:form|wizard)",
     "copy": r"копир\w*|\bcopy(?:ing)?\b|clipboard|буфер обмена",
     "favorite": r"в избранн\w*|закладк\w*|\bfavou?rites?\b|bookmark",
-    "cart": r"добав\w*.{0,35}в корзин|\badd(?:ing)?\b.{0,35}\b(?:cart|basket)\b",
+    "cart": r"от выбора.{0,35}до корзин|добав\w*.{0,35}в корзин|\badd(?:ing)?\b.{0,35}\b(?:cart|basket)\b",
     "save": r"сохран\w* (?:форм|настро|чернов|изменен)|автосохран|\b(?:autosave|save (?:form|draft|changes))\b",
     "upload": r"загруз\w* (?:нов\w* )?(?:файл|фотографи|документ)|выгруз\w* файла|прогресс\w*.{0,24}файл|\bupload\w*\b",
     "skeleton": r"скелетон|плейсхолдер\w* загруз|заглушк\w*.{0,22}загруз|\bskeleton\w*",
@@ -174,7 +174,7 @@ ACTION_PATTERNS = {
     "filter": r"фильтрац|фильтр\w* (?:по |в |для )?(?:спис|товар|каталог|карт|сетк)|filter\w* (?:a )?(?:grid|list|results|products)",
     "flip": r"сортиров\w* (?:спис|таблиц|строк|поиск|выдач)|(?:sort|sorting|reorder) (?:a )?(?:list|table|rows)",
     "badge": r"счетчик\w* (?:непрочитан|сообщен|уведомлен)|unread (?:count|badge)",
-    "chart": r"\bграфик|\bдиаграмм|\bcharts?\b",
+    "chart": r"\bна графике\b|\bграфик(?:и|ов|ом|ами|ах)?\b|\bграфик[аеу] (?:продаж|роста|доход|выруч|цен|данн)|\bдиаграмм|\bcharts?\b",
     "photo-grid": r"лайтбокс|lightbox|(?:раскрыт|просмотр|открыт)\w* (?:фото|снимка|изображен).{0,22}(?:сетк|галере|крупн)",
     "carousel": r"карусел|фотогалере|перелистывани\w* слайд|листать фото|carousel|slideshow",
     "parallax": r"параллакс|parallax",
@@ -471,7 +471,8 @@ def plan(query,kit=None,route=None,topic=None,stack=None,variant=1,exclude=(),re
         raise ValueError("Для печати и финансовых операций выбери композицию основного набора.")
     if scene and pinned and topic and scene["topic"]!=topic:
         raise ValueError("Сценарий отличается от сценария выбранной композиции.")
-    action=action or (None if pinned else action_for(q))
+    # A pinned page layout must not replace an explicit operation.
+    action=action or (None if view or topic else action_for(q))
     if not action and not pinned and guessed=="loading" and not (scene and kit!="motion" and not MOVING.search(q)):
         action="loader"
     # A broad medium like landing page is weaker than the chosen composition.
@@ -482,6 +483,8 @@ def plan(query,kit=None,route=None,topic=None,stack=None,variant=1,exclude=(),re
     open_brief=not task and not kit and (stack or MOVING.search(q))
     if open_brief:
         task=("switch","scroll","page","dialog","type","layout","media","physics","vector")[variant-1]
+    if action and pinned and not critical and not paper:
+        task=data()["actions"][action]["topic"]
     if not task:
         if kit:return None
         if paper or reduced or STATIC.search(q):task="reveal"

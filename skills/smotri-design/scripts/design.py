@@ -192,6 +192,9 @@ def counters(db, studies):
     return {"extra_projects":len(extras),"extra_frames":sum(types.values()),"extra_types":dict(types),
             "catalog_notes":len(load("catalog-notes")),"works":len(w),"frames":sum(bool(x["image"]) for x in w),"studies":len(studies),
             "motion":load("motion")["summary"],
+            "art_direction":{"version":"2.5","cases":len(load("workshop")),
+                             "sketches":sum(len(c["ideas"]) for c in load("workshop")),
+                             "contrasts":len(load("contrasts"))},
             "sources":dict(Counter(x["source"] for x in w)), "kits":len(load("kits")),
             "routes":sum(len(x["routes"]) for x in load("kits")), "styles":len(load("styles")), "elements":len(db["facets"]), "reading_rules":len(load("books"))}
 
@@ -317,11 +320,13 @@ def proposals(args, q, kit, styles, blocked):
     # The subject belongs to the brief even when its usual composition is excluded.
     suggested=[r for r in kit["routes"] if r.get("alternatives") and cues(r)>0]
     subject=min(suggested,key=lambda r:(-fit(r),tie(r))) if suggested else None
+    director = getattr(args, "director", None)
+    authored = director.ideas if director else {}
     routes = []
     for row in kit["routes"]:
         if row["id"] in blocked:
             continue
-        if row["id"]!=args.route and not cues(row) and (row.get("needsCue") or
+        if row["id"]!=args.route and row["id"] not in authored and not cues(row) and (row.get("needsCue") or
                 (kit["id"]=="landing" and overlap(negative,terms(row["cues"])))):
             continue
         r = dict(row,styles=[s for s in row["styles"] if s not in blocked])
@@ -333,7 +338,11 @@ def proposals(args, q, kit, styles, blocked):
     by_fit = sorted(routes,key=lambda r:(-fit(r),tie(r)))
     if args.route and args.route not in {r["id"] for r in routes}:
         raise ValueError("Проверь ID композиции, выбранный кит и исключения.")
-    if kit["id"]=="landing":
+    if kit["id"]=="landing" and authored:
+        alternatives={}
+        routes=rotate(by_fit,args.variant-1)
+        if args.route:routes.sort(key=lambda r:r["id"]!=args.route)
+    elif kit["id"]=="landing":
         first=next((r for r in routes if r["id"]==args.route),by_fit[0])
         if not subject or (args.route and first["id"] not in subject["alternatives"]):
             subject=first
@@ -352,6 +361,14 @@ def proposals(args, q, kit, styles, blocked):
         route.pop("alternatives",None)
         if route["id"] in alternatives:
             route.update(alternatives[route["id"]],adapted=True)
+    if director:
+        routes = director.select(routes, fit)
+        for route in routes:
+            if route["id"] in authored:
+                idea = authored[route["id"]]
+                route.update(name=idea["title"], scene=idea["scene"], narrow=idea["mobile"],
+                             verify=idea["test"], adapted=True)
+
     pool = [s for s in styles if (kit["id"] in s["fits"] or s["id"]==args.style) and s["id"] not in blocked]
     if not pool or args.style in blocked:
         raise ValueError("Выбранный стиль исключён или не осталось подходящих стилей.")
@@ -372,6 +389,11 @@ def proposals(args, q, kit, styles, blocked):
             elif args.variant > 1:
                 first = min(pool,key=lambda s:(-affinity(by_fit[0],s),tie(s)))
                 choices.sort(key=lambda s:s is first)
+        if director and director.rules and not args.style and kit["id"]!="motion":
+            original = choices[0]
+            choices.sort(key=lambda s: (s["id"] in used, -director.score(s["id"])))
+            if original is not choices[0]:
+                director.changes.append(dict(before=original["id"], after=choices[0]["id"], reason="профиль"))
         chosen=choices[0]
         options.append(dict(chosen,route=r))
         used.add(chosen["id"])
@@ -397,6 +419,9 @@ def directions(args,kits,styles,db,studies):
     unknown=blocked-valid-set(by_id)-images-set(getattr(args,"views",()))
     if unknown:
         raise ValueError("Неизвестные исключения — "+", ".join(sorted(unknown)))
+    if getattr(args, "art", False):
+        from direction import Director
+        args.director = Director(args, kit, styles, db, load("screens"), blocked)
     options=proposals(args,q,primary,styles,blocked)
     web=kit in WEB_KITS
     frames=load("screens")
@@ -490,6 +515,11 @@ def interaction_layouts(result, move, args):
         if len(pool)>=3:break
         if key not in omit and key not in pool:pool.append(key)
     choices = rotate(pool, args.variant-1)
+    if getattr(args,"director",None) and args.director.rules and not args.style:
+        original = choices[0]
+        choices.sort(key=lambda k:-args.director.score(k))
+        if choices[0]!=original:
+            args.director.changes.append(dict(before=original,after=choices[0],reason="профиль"))
     if args.style:
         choices = [args.style]+[k for k in choices if k!=args.style]
     layouts = move.pop("layouts")
@@ -620,6 +650,16 @@ def main():
             c.add_argument("--group",choices=["studio","books","kovodstvo"])
             c.add_argument("--limit",type=int,default=4)
         if name=="plan":
+            c.set_defaults(art=True)
+            c.add_argument("--fact", help="Проверенное свойство материала")
+            c.add_argument("--detail", help="Видимая деталь, определяющая композицию")
+            c.add_argument("--goal", help="Главное действие или впечатление")
+            c.add_argument("--profile", type=Path, help="Явно переданный профиль вкуса")
+            c.add_argument("--history", type=Path, help="Журнал принятых решений, только чтение")
+            c.add_argument("--series", action="store_true", help="Сохранить сходство экранов одной серии")
+            c.add_argument("--layouts", type=Path, help="Сравнить геометрию фреймов из layouts.json")
+            c.add_argument("--board", type=Path, help="Подборка кадров из gallery.py")
+            c.add_argument("--art-only", action="store_true", help="Только арт-дирекция без полных карточек")
             c.add_argument("--stack",choices=motion.STACKS,help="Стек для примеров анимации")
             c.add_argument("--reduced",action="store_true",help="Режим без пространственного движения")
             c.add_argument("--style",choices=[s["id"]for s in styles])
@@ -677,7 +717,15 @@ def main():
                     a.kit=motion.kit_for(a.query,a.stack)
                 result=directions(a,kits,styles,db,studies)
                 apply_motion(result,a,motion)
-            except ValueError as error:p.error(str(error))
+                a.director.finish(result)
+                if a.art_only:
+                    if a.json:
+                        print(json.dumps(result["art"],ensure_ascii=False,indent=2))
+                    else:
+                        from direction import show
+                        show(result["art"])
+                    return
+            except (ValueError, OSError, RecursionError) as error:p.error(str(error))
     if a.json or a.cmd=="stats":print(json.dumps(result,ensure_ascii=False,indent=2))
     elif a.cmd in ("kits","styles"):
         if a.id:
@@ -693,6 +741,8 @@ def main():
         if not result:print("Совпадений нет.")
         for b in result:print_book(b)
     elif a.cmd=="plan":
+        from direction import show
+        show(result["art"])
         print(result["workflow"],"\n")
         print(result["actions"],"\n")
         describe(result["kit"])
