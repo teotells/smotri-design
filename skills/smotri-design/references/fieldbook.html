@@ -34,6 +34,7 @@ function panel(main,r){
  el('h3','Вопрос к работе',c);el('p',r.question,c)
  el('h3',r.observation?r.region.kind:'Что ещё проверить',c)
  el('p',r.observation||'Есть информация из текста. Композицию нужно сверить по изображению.',c)
+ if(r.editorialTest){el('h3','Проба по тексту источника',c);el('p',r.editorialTest,c)}
  const d=el('details',undefined,c);el('summary','Что удалось измерить  /  '+r.checked,d)
  if(r.html)el('p','HTML · Заголовки H1 / H2 / H3 — '+r.html.levels.join(' / ')+'. Ссылок — '+r.html.links+', кнопок — '+r.html.buttons+', форм — '+r.html.forms+'.',d)
  const v=r.capture
@@ -68,7 +69,7 @@ function show(n){
 }
 function filter(){
  const q=$('q').value.trim().toLowerCase(),theme=$('theme').value,k=$('kind').value
- pairs=all.filter(pair=>(!theme||pair[0].section===theme)&&pair.some(v=>[v.id,v.name,v.variable,v.question,v.observation,v.transfer,v.domain].join(' ').toLowerCase().includes(q))&&
+ pairs=all.filter(pair=>(!theme||pair[0].section===theme)&&pair.some(v=>[v.id,v.name,v.variable,v.question,v.observation,v.editorialTest,v.transfer,v.domain].join(' ').toLowerCase().includes(q))&&
  (k==='all'||k==='pilot'&&pair[0].cohort==='Пилот'||k==='seen'&&pair.every(x=>x.observation)||k==='motion'&&pair.some(x=>x.capture.motion)||k==='responsive'&&pair.some(x=>x.capture.m0&&x.capture.d0)))
  $('jump').replaceChildren();pairs.forEach(([x,y])=>$('jump').add(new Option(x.id+'　'+x.name+' × '+y.name)))
  show(0)

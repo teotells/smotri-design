@@ -749,7 +749,7 @@ def main():
         rows=[fieldwork.cards()[k.lower()] for k in a.id]
         if a.json:print(json.dumps(rows,ensure_ascii=False,indent=2))
         else:
-            for r in rows:print(r["name"],r["url"],r["observation"] or r["entry"]["text"],r["transfer"],r["limit"],sep="\n")
+            for r in rows:print(r["name"],r["url"],r["observation"] or r["entry"]["text"]+"\n"+r["editorialTest"],r["transfer"],r["limit"],sep="\n")
         return
     if a.cmd in ("kits","styles"):
         options=kits if a.cmd=="kits" else styles

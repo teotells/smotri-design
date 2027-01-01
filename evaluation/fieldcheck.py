@@ -32,7 +32,7 @@ def check():
             assert other['compare']==row['id'] and other['cohort']==row['cohort']
             assert row['entry']['text'] and row['transfer'] and row['limit'] and row['question']
             if row['observation']:assert row['region']['url'] and len(row['tonalGrid'])==9
-            else:assert 'tonalGrid' not in row
+            else:assert 'tonalGrid' not in row and row['editorialTest']
     frames=list(records())
     assert len({(r['id'],r['number'])for r in frames})==len(frames)
     assert all(r['seen'] and r['source']for r in frames)
